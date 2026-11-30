@@ -529,6 +529,28 @@
         ]
       }
     },
+    "Ampelosaurus": {
+      "period": "Late Cretaceous",
+      "age_text": "Late Campanian–Early Maastrichtian",
+      "countries": ["France"],
+      "continents": ["Europe"],
+      "formations": ["Marnes Rouges Inférieures Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-30",
+        "scope": "Ampelosaurus atacis from the Bellevue locality (C3) near Campagne-sur-Aude, Upper Aude Valley, southern France, in the Marnes Rouges Inférieures Formation. Spanish material referred to Ampelosaurus sp. is excluded, and a narrower age (earliest Maastrichtian) is not asserted.",
+        "sources": [
+          {
+            "citation": "Klein et al. (2012), PLoS ONE 7(5):e36907",
+            "url": "https://doi.org/10.1371/journal.pone.0036907"
+          },
+          {
+            "citation": "Poropat et al. (2023), Royal Society Open Science 10(4):221618",
+            "url": "https://doi.org/10.1098/rsos.221618"
+          }
+        ]
+      }
+    },
     "Amtocephale": {
       "period": "Late Cretaceous",
       "age_text": "Late Cretaceous",
@@ -3049,6 +3071,24 @@
         ]
       }
     },
+    "Fosterovenator": {
+      "period": "Late Jurassic",
+      "age_text": "Kimmeridgian–Tithonian",
+      "countries": ["United States"],
+      "continents": ["North America"],
+      "formations": ["Morrison Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-30",
+        "scope": "Fosterovenator churei from Quarry 12, Como Bluff, Wyoming, in the Upper Jurassic Morrison Formation. Its ceratosaurian placement, and whether the paratype fibula belongs to the same taxon, are not asserted.",
+        "sources": [
+          {
+            "citation": "Dalman (2014), Volumina Jurassica 12(2):181–196",
+            "url": "https://vjs.pgi.gov.pl/article/view/26618"
+          }
+        ]
+      }
+    },
     "Fukuipteryx": {
       "period": "Early Cretaceous",
       "age_text": "Aptian",
@@ -3241,6 +3281,24 @@
           {
             "citation": "Lü, Chen, Brusatte, Zhu & Shen (2016), Scientific Reports 6:35780",
             "url": "https://doi.org/10.1038/srep35780"
+          }
+        ]
+      }
+    },
+    "Gasosaurus": {
+      "period": "Middle Jurassic",
+      "age_text": "Middle Jurassic",
+      "countries": ["China"],
+      "continents": ["Asia"],
+      "formations": ["Xiashaximiao Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-30",
+        "scope": "Gasosaurus constructus from the Xiashaximiao (Lower Shaximiao) Formation at Dashanpu, Zigong, Sichuan Province, China. A specific Middle Jurassic stage is not asserted.",
+        "sources": [
+          {
+            "citation": "Brusatte, Benson & Xu (2010), Journal of Iberian Geology 36(2):275–296",
+            "url": "https://doi.org/10.5209/rev_JIGE.2010.v36.n2.12"
           }
         ]
       }
@@ -4319,6 +4377,24 @@
           {
             "citation": "Gallina & Otero (2015), Ameghiniana 52(5):487–501",
             "url": "https://doi.org/10.5710/AMGH.08.06.2015.2911"
+          }
+        ]
+      }
+    },
+    "Lapparentosaurus": {
+      "period": "Middle Jurassic",
+      "age_text": "Bathonian",
+      "countries": ["Madagascar"],
+      "continents": ["Africa"],
+      "formations": ["Isalo III Subgroup"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-30",
+        "scope": "Lapparentosaurus madagascariensis from the Bathonian mixed-facies beds of the Isalo III (Isalo IIIb) unit between Ambondromamy and Ambalanjanakomby, Mahajanga Basin, northwestern Madagascar. Its family-level placement is not asserted.",
+        "sources": [
+          {
+            "citation": "Raveloson, Clark & Rasoamiaramana (2019), Geosciences 9(12):498",
+            "url": "https://doi.org/10.3390/geosciences9120498"
           }
         ]
       }
@@ -6311,6 +6387,28 @@
           {
             "citation": "Lambert et al. (2001), Bulletin de l'Institut royal des Sciences naturelles de Belgique, Sciences de la Terre 71 (suppl.):5–28",
             "url": "https://biblio.naturalsciences.be/rbins-publications/bulletin-of-the-royal-belgian-institute-of-natural-sciences-earth-sciences/71-sup-2001/irscnb_p4087_01ec08x_71-sup_bulletin-1.pdf"
+          }
+        ]
+      }
+    },
+    "Protopteryx": {
+      "period": "Early Cretaceous",
+      "age_text": "Early Cretaceous",
+      "countries": ["China"],
+      "continents": ["Asia"],
+      "formations": ["Huajiying Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-30",
+        "scope": "Protopteryx fengningensis from the Sichakou Sedimentary Member of the Huajiying Formation, Sichakou Basin, Fengning County, Hebei, China, with radiometric ages of about 129-131 Ma for the bird-bearing beds. The Yixian Formation assignment of the original description is not followed, and no stage is asserted because those ages lie close to and on both sides of the Hauterivian-Barremian boundary.",
+        "sources": [
+          {
+            "citation": "Jin et al. (2008), Chinese Science Bulletin 53(18):2820-2827",
+            "url": "https://doi.org/10.1007/s11434-008-0209-5"
+          },
+          {
+            "citation": "Yang et al. (2020), Proceedings of the National Academy of Sciences 117(25):14299-14305",
+            "url": "https://doi.org/10.1073/pnas.1918272117"
           }
         ]
       }
