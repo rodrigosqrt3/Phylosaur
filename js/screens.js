@@ -1517,7 +1517,7 @@ async function ensureMuseumCatalogLineages(catalog) {
 
 async function loadMuseumPaleodataCatalog() {
     if (!museumPaleodataCatalogPromise) {
-        museumPaleodataCatalogPromise = fetch('phylosaur_paleodata.json?v=13')
+        museumPaleodataCatalogPromise = fetch('phylosaur_paleodata.json?v=18')
             .then(response => {
                 if (!response.ok) throw new Error(`Paleodata catalog HTTP ${response.status}`);
                 return response.json();
@@ -1634,7 +1634,13 @@ const MUSEUM_PALEODATA_TERM_KEYS = Object.freeze({
     'Mexico': 'museum.placeMexico',
     'Oceania': 'museum.placeOceania',
     'Thailand': 'museum.placeThailand',
-    'Uzbekistan': 'museum.placeUzbekistan'
+    'Uzbekistan': 'museum.placeUzbekistan',
+    'South Korea': 'museum.placeSouthKorea',
+    'Hungary': 'museum.placeHungary',
+    'Czech Republic': 'museum.placeCzechRepublic',
+    'Romania': 'museum.placeRomania',
+    'Austria': 'museum.placeAustria',
+    'Kazakhstan': 'museum.placeKazakhstan'
 });
 
 function localizeMuseumPaleodataTerm(value) {

@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-11-27",
+  "generated_at": "2026-11-30",
   "description": "Source-verified Museum paleodata. Only records with verification.status equal to source_verified are rendered by the app. Modern countries identify fossil collection locations, not reconstructed Mesozoic geography or a complete biological range.",
   "timeline": {
     "oldest_ma": 251.9,
@@ -43,6 +43,50 @@
           {
             "citation": "D'Emic (2012), Zoological Journal of the Linnean Society 166(3):624–671",
             "url": "https://doi.org/10.1111/j.1096-3642.2012.00853.x"
+          }
+        ]
+      }
+    },
+    "Achelousaurus": {
+      "period": "Late Cretaceous",
+      "age_text": "Campanian",
+      "countries": ["United States"],
+      "continents": ["North America"],
+      "formations": ["Two Medicine Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-29",
+        "scope": "Achelousaurus horneri from the uppermost part of the Campanian Two Medicine Formation (about 20 m below the Bearpaw Formation contact) of northwestern Montana, United States. A late/upper Campanian subdivision and the numerical calibrations are not asserted.",
+        "sources": [
+          {
+            "citation": "Sampson (1995), Journal of Vertebrate Paleontology 15(4):743–760",
+            "url": "https://doi.org/10.1080/02724634.1995.10011259"
+          },
+          {
+            "citation": "Wilson, Ryan & Evans (2020), Royal Society Open Science 7(4):200284",
+            "url": "https://doi.org/10.1098/rsos.200284"
+          }
+        ]
+      }
+    },
+    "Acristavus": {
+      "period": "Late Cretaceous",
+      "age_text": "Campanian",
+      "countries": ["United States"],
+      "continents": ["North America"],
+      "formations": ["Two Medicine Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-30",
+        "scope": "Acristavus gagslarsoni from the lower Two Medicine Formation of Montana, United States (Campanian, ~81–80 Ma). Any material referred from outside Montana (e.g. Utah) is deliberately excluded.",
+        "sources": [
+          {
+            "citation": "Gates, Horner, Hanna & Nelson (2011), Journal of Vertebrate Paleontology 31(4):798–811",
+            "url": "https://doi.org/10.1080/02724634.2011.577854"
+          },
+          {
+            "citation": "Freedman Fowler & Horner (2015), PLOS ONE 10(11):e0141304",
+            "url": "https://doi.org/10.1371/journal.pone.0141304"
           }
         ]
       }
@@ -91,6 +135,24 @@
         ]
       }
     },
+    "Adratiklit": {
+      "period": "Middle Jurassic",
+      "age_text": "Middle Jurassic",
+      "countries": ["Morocco"],
+      "continents": ["Africa"],
+      "formations": ["El Mers Group"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-30",
+        "scope": "Adratiklit boulahfa from the El Mers Group at Boulahfa, south of Boulemane, Fès-Meknès, Middle Atlas, Morocco; the authors date the El Mers Group as Bathonian–Callovian. The type horizon is only 'probably' the Bathonian El Mers II Formation (PBDB suggests El Mers III), so neither a formation within the group nor a narrower stage is asserted.",
+        "sources": [
+          {
+            "citation": "Maidment S.C.R., Raven T.J., Ouarhache D. & Barrett P.M. (2020), Gondwana Research 77:82–97",
+            "url": "https://doi.org/10.1016/j.gr.2019.07.007"
+          }
+        ]
+      }
+    },
     "Aerosteon": {
       "period": "Late Cretaceous",
       "age_text": "Late Cretaceous",
@@ -127,6 +189,32 @@
         ]
       }
     },
+    "Agujaceratops": {
+      "period": "Late Cretaceous",
+      "age_text": "Campanian",
+      "countries": ["United States"],
+      "continents": ["North America"],
+      "formations": ["Aguja Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-29",
+        "scope": "Agujaceratops mariscalensis and A. mavericus from the Aguja Formation of West Texas, United States. Only Campanian is asserted because sources differ on whether the bearing strata are late or lower-to-middle Campanian; Mexican Aguja material is not included.",
+        "sources": [
+          {
+            "citation": "Lehman, Wick & Barnes (2016), Journal of Systematic Palaeontology 15(8):641–674",
+            "url": "https://doi.org/10.1080/14772019.2016.1210683"
+          },
+          {
+            "citation": "Forster, Sereno, Evans & Rowe (1993), Journal of Vertebrate Paleontology 13(2):161–170",
+            "url": "https://doi.org/10.1080/02724634.1993.10011498"
+          },
+          {
+            "citation": "Lehman (1989), Journal of Vertebrate Paleontology 9(2):137–162",
+            "url": "https://doi.org/10.1080/02724634.1989.10011749"
+          }
+        ]
+      }
+    },
     "Agustinia": {
       "period": "Early Cretaceous",
       "age_text": "Albian",
@@ -141,6 +229,28 @@
           {
             "citation": "Bellardini, Coria, Windholz, Martinelli & Baiano (2022), Historical Biology 35(12):2408–2434",
             "url": "https://doi.org/10.1080/08912963.2022.2142911"
+          }
+        ]
+      }
+    },
+    "Ahshislepelta": {
+      "period": "Late Cretaceous",
+      "age_text": "Late Campanian",
+      "countries": ["United States"],
+      "continents": ["North America"],
+      "formations": ["Kirtland Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-29",
+        "scope": "Ahshislepelta minor, holotype SMP VP-1930 (partial postcranial skeleton with osteoderms) from the Hunter Wash Member of the Kirtland Formation at Ah-shi-sle-pah Wash, San Juan Basin, New Mexico, United States, dated by the describers to the Late Campanian. Its exact phylogenetic position within Ankylosauridae is not asserted.",
+        "sources": [
+          {
+            "citation": "Burns & Sullivan (2011), New Mexico Museum of Natural History and Science Bulletin 53:169-178",
+            "url": "https://web.archive.org/web/20110929031510/http://www.robertmsullivanphd.com/uploads/162._Burns_and_Sullivan__Ahshislepelta__COLOR.pdf"
+          },
+          {
+            "citation": "Arbour, Burns, Sullivan, Lucas, Cantrell, Fry & Suazo (2014), PLoS ONE 9(9):e108804",
+            "url": "https://doi.org/10.1371/journal.pone.0108804"
           }
         ]
       }
@@ -167,6 +277,50 @@
           {
             "citation": "Lehman & Coulson (2002), Journal of Paleontology 76(1):156–172",
             "url": "https://doi.org/10.1017/S0022336000017431"
+          }
+        ]
+      }
+    },
+    "Alaskacephale": {
+      "period": "Late Cretaceous",
+      "age_text": "Late Cretaceous",
+      "countries": ["United States"],
+      "continents": ["North America"],
+      "formations": ["Prince Creek Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-29",
+        "scope": "Alaskacephale gangloffi, holotype left squamosal UAM AK-493-V-001 from the Prince Creek Formation (Colville Group), North Slope Borough, Alaska, United States. The describer's 'late Campanian (?early Edmontonian)' age is not asserted because the Prince Creek Formation spans the Campanian–Maastrichtian.",
+        "sources": [
+          {
+            "citation": "Sullivan (2006), New Mexico Museum of Natural History and Science Bulletin 35:347-366",
+            "url": "https://web.archive.org/web/20070927214216/http://www.robertmsullivanphd.com/uploads/130_Sullivan__2006__-Pachycephalosauridae.pdf"
+          }
+        ]
+      }
+    },
+    "Albertaceratops": {
+      "period": "Late Cretaceous",
+      "age_text": "Campanian",
+      "countries": ["Canada"],
+      "continents": ["North America"],
+      "formations": ["Oldman Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-29",
+        "scope": "Albertaceratops nesmoi, holotype skull from the lower part of the Campanian Oldman Formation of southern Alberta, Canada. Montana (Mansfield bonebed, Judith River Formation) material once referred to Albertaceratops is excluded, as it is now Medusaceratops.",
+        "sources": [
+          {
+            "citation": "Ryan (2007), Journal of Paleontology 81(2):376–396",
+            "url": "https://doi.org/10.1666/0022-3360(2007)81[376:ANBCCF]2.0.CO;2"
+          },
+          {
+            "citation": "Evans & Ryan (2015), PLoS ONE 10(7):e0130007",
+            "url": "https://doi.org/10.1371/journal.pone.0130007"
+          },
+          {
+            "citation": "Chiba, Ryan, Fanti, Loewen & Evans (2017), Journal of Paleontology 92(2):272–288",
+            "url": "https://doi.org/10.1017/jpa.2017.62"
           }
         ]
       }
@@ -203,6 +357,54 @@
           {
             "citation": "Eberth & Currie (2010), Canadian Journal of Earth Sciences 47:1119–1143",
             "url": "https://doi.org/10.1139/E10-045"
+          }
+        ]
+      }
+    },
+    "Albinykus": {
+      "period": "Late Cretaceous",
+      "age_text": "Late Cretaceous",
+      "countries": ["Mongolia"],
+      "continents": ["Asia"],
+      "formations": ["Javkhlant Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-30",
+        "scope": "Albinykus baatar from the Khugenetslavkant (= Khugenetjavkhlant) locality, Dornogovi, Mongolia, which Son et al. (2022) explicitly equate with the Yamaceratops type locality in the Javkhlant Formation as redescribed by Eberth et al. (2009). The tentative ?Santonian–Campanian age is not asserted; only Late Cretaceous.",
+        "sources": [
+          {
+            "citation": "Nesbitt, Clarke, Turner & Norell (2011), Journal of Vertebrate Paleontology 31(1):144-153",
+            "url": "https://doi.org/10.1080/02724634.2011.540053"
+          },
+          {
+            "citation": "Eberth et al. (2009), Journal of Vertebrate Paleontology 29(1):295-302",
+            "url": "https://doi.org/10.1080/02724634.2009.10010384"
+          },
+          {
+            "citation": "Son et al. (2022), PeerJ 10:e13176",
+            "url": "https://doi.org/10.7717/peerj.13176"
+          }
+        ]
+      }
+    },
+    "Alectrosaurus": {
+      "period": "Late Cretaceous",
+      "age_text": "Late Cretaceous",
+      "countries": ["China"],
+      "continents": ["Asia"],
+      "formations": ["Iren Dabasu Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-30",
+        "scope": "Alectrosaurus olseni, restricted to the lectotype hindlimb AMNH 6554 from the Iren Dabasu Formation of Inner Mongolia, China. A stage-level age is not asserted because the formation's age is debated (Coniacian–Campanian per Carr versus other estimates), and Mongolian specimens formerly referred to Alectrosaurus, the therizinosaur forelimb syntype and the Iren Dabasu partial skull are excluded.",
+        "sources": [
+          {
+            "citation": "Carr (2022), Journal of Vertebrate Paleontology 42(5):e2199817",
+            "url": "https://doi.org/10.1080/02724634.2023.2199817"
+          },
+          {
+            "citation": "Gilmore (1933), Bulletin of the American Museum of Natural History 67(2):23-78",
+            "url": "https://hdl.handle.net/2246/355"
           }
         ]
       }
@@ -265,6 +467,24 @@
         ]
       }
     },
+    "Alxasaurus": {
+      "period": "Early Cretaceous",
+      "age_text": "Early Cretaceous",
+      "countries": ["China"],
+      "continents": ["Asia"],
+      "formations": ["Bayin Gobi Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-30",
+        "scope": "Alxasaurus elesitaiensis from lacustrine beds of the Bayin Gobi Formation near Elesitai, Alxa Desert, Inner Mongolia, China. The Albian age suggested from associated fauna in the original paper is not asserted because the formation is also cited as Aptian–Albian; only Early Cretaceous is asserted.",
+        "sources": [
+          {
+            "citation": "Russell & Dong (1993), Canadian Journal of Earth Sciences 30(10):2107-2127",
+            "url": "https://doi.org/10.1139/e93-183"
+          }
+        ]
+      }
+    },
     "Amargasaurus": {
       "period": "Early Cretaceous",
       "age_text": "Barremian–Aptian",
@@ -305,6 +525,46 @@
           {
             "citation": "Carvalho, Avilla & Salgado (2003), Cretaceous Research 24(6):697–713",
             "url": "https://doi.org/10.1016/j.cretres.2003.07.005"
+          }
+        ]
+      }
+    },
+    "Amtocephale": {
+      "period": "Late Cretaceous",
+      "age_text": "Late Cretaceous",
+      "countries": ["Mongolia"],
+      "continents": ["Asia"],
+      "formations": ["Baynshire Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-29",
+        "scope": "Amtocephale gobiensis, holotype frontoparietal dome MPC-D 100/1203 from the Baynshire (Bayn Shireh) Formation at Amtgai, southern Gobi Desert, Mongolia. The source gives inconsistent stage ranges (Cenomanian–late Santonian vs Turonian–Santonian), so only Late Cretaceous is asserted.",
+        "sources": [
+          {
+            "citation": "Watabe, Tsogtbaatar & Sullivan (2011), New Mexico Museum of Natural History and Science Bulletin 53:489-497",
+            "url": "https://web.archive.org/web/20110929031439/http://www.robertmsullivanphd.com/uploads/174.Watabe_et_al__Mongolian_pachy_.pdf"
+          }
+        ]
+      }
+    },
+    "Anchiceratops": {
+      "period": "Late Cretaceous",
+      "age_text": "Campanian–Maastrichtian",
+      "countries": ["Canada"],
+      "continents": ["North America"],
+      "formations": ["Horseshoe Canyon Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-29",
+        "scope": "Anchiceratops ornatus from the Horseshoe Canyon Formation of Alberta, Canada, characterised as a late Campanian/early Maastrichtian taxon. Possible referrals from other formations (e.g. Dinosaur Park Formation) and a narrower stage are not asserted.",
+        "sources": [
+          {
+            "citation": "Mallon, Holmes, Eberth, Ryan & Anderson (2011), Journal of Vertebrate Paleontology 31(5):1047–1071",
+            "url": "https://doi.org/10.1080/02724634.2011.601484"
+          },
+          {
+            "citation": "Brown & Henderson (2015), Current Biology 25(12):1641–1648",
+            "url": "https://doi.org/10.1016/j.cub.2015.04.041"
           }
         ]
       }
@@ -363,6 +623,28 @@
           {
             "citation": "Mateus, Jacobs, Schulp, Polcyn, Tavares, Buta Neto, Morais & Antunes (2011), Anais da Academia Brasileira de Ciências 83(1):221-233",
             "url": "https://doi.org/10.1590/S0001-37652011000100012"
+          }
+        ]
+      }
+    },
+    "Animantarx": {
+      "period": "Late Cretaceous",
+      "age_text": "Cenomanian",
+      "countries": ["United States"],
+      "continents": ["North America"],
+      "formations": ["Cedar Mountain Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-29",
+        "scope": "Animantarx ramaljonesi, holotype partial skeleton from the Mussentuchit Member of the Cedar Mountain Formation, central Utah, USA, a member dated as Cenomanian by the cited sources. A numerical age for the holotype site is not asserted.",
+        "sources": [
+          {
+            "citation": "McDonald, Gates, Zanno & Makovicky (2017), PLoS ONE 12(5):e0176896",
+            "url": "https://doi.org/10.1371/journal.pone.0176896"
+          },
+          {
+            "citation": "Zanno, Gates, Avrahami, Tucker & Makovicky (2023), PLoS ONE 18(6):e0286042",
+            "url": "https://doi.org/10.1371/journal.pone.0286042"
           }
         ]
       }
@@ -607,6 +889,24 @@
         ]
       }
     },
+    "Arrhinoceratops": {
+      "period": "Late Cretaceous",
+      "age_text": "Late Cretaceous",
+      "countries": ["Canada"],
+      "continents": ["North America"],
+      "formations": ["Horseshoe Canyon Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-29",
+        "scope": "Arrhinoceratops brachyops from the Upper Cretaceous Horseshoe Canyon Formation of Alberta, Canada (holotype skull and a second referred specimen). A stage-level age is not asserted, and the Utah material once named 'Arrhinoceratops? utahensis' is excluded.",
+        "sources": [
+          {
+            "citation": "Mallon, Holmes, Anderson, Farke & Evans (2014), Canadian Journal of Earth Sciences 51(6):618–634",
+            "url": "https://doi.org/10.1139/cjes-2014-0028"
+          }
+        ]
+      }
+    },
     "Astrophocaudia": {
       "period": "Early Cretaceous",
       "age_text": "Early Cretaceous",
@@ -661,6 +961,28 @@
           {
             "citation": "Baiano et al. (2023), PeerJ 11:e16236",
             "url": "https://doi.org/10.7717/peerj.16236"
+          }
+        ]
+      }
+    },
+    "Australovenator": {
+      "period": "Late Cretaceous",
+      "age_text": "Cenomanian",
+      "countries": ["Australia"],
+      "continents": ["Oceania"],
+      "formations": ["Winton Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-30",
+        "scope": "Australovenator wintonensis, holotype AODF 604 from the Matilda Site (Elderslie station, near Winton) in the Winton Formation of western Queensland, Australia; White et al. (2013) report zircon dating indicating a Cenomanian age (ca. 95 Ma) for the site. The 'latest Albian' age given in the original description is superseded and not asserted.",
+        "sources": [
+          {
+            "citation": "Hocknull et al. (2009), PLoS ONE 4(7):e6190",
+            "url": "https://doi.org/10.1371/journal.pone.0006190"
+          },
+          {
+            "citation": "White et al. (2013), PLoS ONE 8(7):e68649",
+            "url": "https://doi.org/10.1371/journal.pone.0068649"
           }
         ]
       }
@@ -727,6 +1049,28 @@
         ]
       }
     },
+    "Avaceratops": {
+      "period": "Late Cretaceous",
+      "age_text": "Campanian",
+      "countries": ["United States"],
+      "continents": ["North America"],
+      "formations": ["Judith River Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-30",
+        "scope": "Avaceratops lammersi (holotype ANSP 15800) from the Campanian Judith River Formation of Montana, United States. Referred specimens such as MOR 692 ('Avaceratops sp.') and a late/middle Campanian subdivision are not asserted.",
+        "sources": [
+          {
+            "citation": "Penkalski & Dodson (1999), Journal of Vertebrate Paleontology 19(4):692-711",
+            "url": "https://doi.org/10.1080/02724634.1999.10011182"
+          },
+          {
+            "citation": "Lund, O'Connor, Loewen & Jinnah (2016), PLOS ONE 11(5):e0154403",
+            "url": "https://doi.org/10.1371/journal.pone.0154403"
+          }
+        ]
+      }
+    },
     "Avimimus": {
       "period": "Late Cretaceous",
       "age_text": "Late Cretaceous",
@@ -771,6 +1115,32 @@
         ]
       }
     },
+    "Bagaceratops": {
+      "period": "Late Cretaceous",
+      "age_text": "Late Cretaceous",
+      "countries": ["Mongolia"],
+      "continents": ["Asia"],
+      "formations": ["Baruungoyot Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-30",
+        "scope": "Bagaceratops rozhdestvenskyi from the Baruungoyot Formation at Hermiin Tsav (type locality) and Khulsan, Ömnögovi Province, Mongolia. Material from Bayan Mandahu (Inner Mongolia, China) is deliberately excluded, and no stage is asserted.",
+        "sources": [
+          {
+            "citation": "Czepiński (2020), Acta Palaeontologica Polonica 65(3):481–497",
+            "url": "https://doi.org/10.4202/app.00701.2019"
+          },
+          {
+            "citation": "Czepiński (2019), Historical Biology 32(10):1394–1421",
+            "url": "https://doi.org/10.1080/08912963.2019.1593404"
+          },
+          {
+            "citation": "Kim, Yun & Lee (2019), Journal of the Geological Society of Korea 55(2):179–190",
+            "url": "https://doi.org/10.14770/jgsk.2019.55.2.179"
+          }
+        ]
+      }
+    },
     "Baptornis": {
       "period": "Late Cretaceous",
       "age_text": "Late Cretaceous",
@@ -789,6 +1159,28 @@
           {
             "citation": "Bono, Clarke, Tarduno & Brinkman (2016), Scientific Reports 6:38876 (Supplementary Table S1)",
             "url": "https://doi.org/10.1038/srep38876"
+          }
+        ]
+      }
+    },
+    "Barilium": {
+      "period": "Early Cretaceous",
+      "age_text": "Early Cretaceous",
+      "countries": ["United Kingdom"],
+      "continents": ["Europe"],
+      "formations": ["Wealden Group"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-30",
+        "scope": "Barilium dawsoni from the lower Wealden Group (Valanginian) of southern England, United Kingdom, a sympatric contemporary of Hypselospinus fittoni near Hastings. A specific formation is not asserted, and the proposed synonymy of Kukufeldia with Barilium is not used to extend its record.",
+        "sources": [
+          {
+            "citation": "Norman (2010), Zootaxa 2489(1):47–66",
+            "url": "https://doi.org/10.11646/zootaxa.2489.1.3"
+          },
+          {
+            "citation": "Norman (2015), Zoological Journal of the Linnean Society 173(1):92–189",
+            "url": "https://doi.org/10.1111/zoj.12193"
           }
         ]
       }
@@ -829,6 +1221,28 @@
         ]
       }
     },
+    "Barsboldia": {
+      "period": "Late Cretaceous",
+      "age_text": "Late Cretaceous",
+      "countries": ["Mongolia"],
+      "continents": ["Asia"],
+      "formations": ["Nemegt Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-30",
+        "scope": "Barsboldia sicinskii from the Nemegt Formation of Mongolia, rediagnosed as a valid hadrosaurid by Prieto-Márquez (2011). Kobayashi et al. (2019) list it among Maastrichtian Nemegt hadrosaurids, but the stage is not asserted here because the Nemegt age has been debated; subfamily placement (lambeosaurine vs saurolophine) is not asserted.",
+        "sources": [
+          {
+            "citation": "Prieto-Márquez (2011), Journal of Paleontology 85(3):468–477",
+            "url": "https://doi.org/10.1666/10-106.1"
+          },
+          {
+            "citation": "Kobayashi et al. (2019), Scientific Reports 9(1):12389",
+            "url": "https://doi.org/10.1038/s41598-019-48607-1"
+          }
+        ]
+      }
+    },
     "Baryonyx": {
       "period": "Early Cretaceous",
       "age_text": "Barremian",
@@ -843,6 +1257,42 @@
           {
             "citation": "Charig & Milner (1986), Nature 324:359–361",
             "url": "https://doi.org/10.1038/324359a0"
+          }
+        ]
+      }
+    },
+    "Bashanosaurus": {
+      "period": "Middle Jurassic",
+      "age_text": "Middle Jurassic",
+      "countries": ["China"],
+      "continents": ["Asia"],
+      "formations": ["Shaximiao Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-30",
+        "scope": "Bashanosaurus primitivus from the Lower Member of the Shaximiao Formation at Yunyang, Chongqing Municipality, China, dated by U-Pb detrital zircon ages from horizons bounding the holotype quarry. The original paper states a Bajocian age, but because other zircon work on the lower member points to the Bathonian, only a Middle Jurassic age is asserted.",
+        "sources": [
+          {
+            "citation": "Dai H., Li N., Maidment S.C.R., Wei G., Zhou Y., Hu X., Ma Q., Wang X., Hu H. & Peng G. (2021), Journal of Vertebrate Paleontology 41(5): e1995737",
+            "url": "https://doi.org/10.1080/02724634.2021.1995737"
+          }
+        ]
+      }
+    },
+    "Batyrosaurus": {
+      "period": "Late Cretaceous",
+      "age_text": "Santonian–Campanian",
+      "countries": ["Kazakhstan"],
+      "continents": ["Asia"],
+      "formations": ["Bostobe Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-30",
+        "scope": "Batyrosaurus rozhdestvenskyi from the Bostobinskaya Svita (Bostobe Formation) at the Akkurgan locality, Kyzylorda Oblast, Kazakhstan, dated as Santonian–Campanian from paleoflora. A narrower age is not asserted, and Arstanosaurus material is excluded.",
+        "sources": [
+          {
+            "citation": "Godefroit, Escuillié, Bolotsky & Lauters (2012), in Godefroit (ed.) Bernissart Dinosaurs and Early Cretaceous Terrestrial Ecosystems, Indiana University Press:334–358",
+            "url": "https://biblio.naturalsciences.be/library-1/rbins-staff-publications/pdfs/Chapter%2020%20-%20Godefroit%20et%20al.pdf"
           }
         ]
       }
@@ -913,6 +1363,50 @@
         ]
       }
     },
+    "Bonapartesaurus": {
+      "period": "Late Cretaceous",
+      "age_text": "Late Campanian–Early Maastrichtian",
+      "countries": ["Argentina"],
+      "continents": ["South America"],
+      "formations": ["Allen Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-30",
+        "scope": "Bonapartesaurus rionegrensis from the Allen Formation at the Salitral Moreno site, Río Negro, Argentina, dated late Campanian–early Maastrichtian in the original description. A narrower numerical range is not asserted.",
+        "sources": [
+          {
+            "citation": "Cruzado-Caballero & Powell (2017), Journal of Vertebrate Paleontology 37(2):e1289381",
+            "url": "https://doi.org/10.1080/02724634.2017.1289381"
+          },
+          {
+            "citation": "Cruzado-Caballero, Lecuona, Cerda & Díaz-Martínez (2021), Cretaceous Research 124:104800",
+            "url": "https://doi.org/10.1016/j.cretres.2021.104800"
+          }
+        ]
+      }
+    },
+    "Borealopelta": {
+      "period": "Early Cretaceous",
+      "age_text": "Albian",
+      "countries": ["Canada"],
+      "continents": ["North America"],
+      "formations": ["Clearwater Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-29",
+        "scope": "Borealopelta markmitchelli from the Wabiskaw Member of the Clearwater Formation (Albian) of northern Alberta, Canada. A narrower numerical range is not asserted.",
+        "sources": [
+          {
+            "citation": "Brown, Henderson, Vinther, Fletcher, Sistiaga, Herrera & Summons (2017), Current Biology 27(16):2514–2521.e3",
+            "url": "https://doi.org/10.1016/j.cub.2017.06.071"
+          },
+          {
+            "citation": "Brown (2017), PeerJ 5:e4066",
+            "url": "https://doi.org/10.7717/peerj.4066"
+          }
+        ]
+      }
+    },
     "Brachiosaurus": {
       "period": "Late Jurassic",
       "age_text": "Kimmeridgian–Tithonian",
@@ -935,6 +1429,24 @@
         ]
       }
     },
+    "Brachylophosaurus": {
+      "period": "Late Cretaceous",
+      "age_text": "Campanian",
+      "countries": ["Canada", "United States"],
+      "continents": ["North America"],
+      "formations": ["Oldman Formation", "Judith River Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-30",
+        "scope": "Brachylophosaurus canadensis from the middle Oldman Formation of Alberta, Canada, and equivalent beds of the Judith River Formation of Montana, United States (Campanian). \"Brachylophosaurus goodwini\" material is excluded (regarded as Brachylophosaurini indet.).",
+        "sources": [
+          {
+            "citation": "Freedman Fowler & Horner (2015), PLOS ONE 10(11):e0141304",
+            "url": "https://doi.org/10.1371/journal.pone.0141304"
+          }
+        ]
+      }
+    },
     "Brachytrachelopan": {
       "period": "Late Jurassic",
       "age_text": "Late Jurassic",
@@ -949,6 +1461,24 @@
           {
             "citation": "Rauhut, Remes, Fechner, Cladera & Puerta (2005), Nature 435(7042):670-672",
             "url": "https://doi.org/10.1038/nature03623"
+          }
+        ]
+      }
+    },
+    "Breviceratops": {
+      "period": "Late Cretaceous",
+      "age_text": "Late Cretaceous",
+      "countries": ["Mongolia"],
+      "continents": ["Asia"],
+      "formations": ["Baruungoyot Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-30",
+        "scope": "Breviceratops kozlowskii from the Khulsan locality, Baruungoyot Formation, Ömnögovi Province, Mongolia. No stage is asserted because the cited source gives no firm stage for the Baruungoyot Formation.",
+        "sources": [
+          {
+            "citation": "Czepiński (2020), Acta Palaeontologica Polonica 65(3):481–497",
+            "url": "https://doi.org/10.4202/app.00701.2019"
           }
         ]
       }
@@ -1033,6 +1563,24 @@
         ]
       }
     },
+    "Burianosaurus": {
+      "period": "Late Cretaceous",
+      "age_text": "Cenomanian",
+      "countries": ["Czech Republic"],
+      "continents": ["Europe"],
+      "formations": ["Peruc-Korycany Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-30",
+        "scope": "Burianosaurus augustai, known from a single femur from the Korycany Beds of the Peruc-Korycany Formation (upper Cenomanian), Czech Republic. No other material or narrower numerical age is asserted.",
+        "sources": [
+          {
+            "citation": "Madzia, Boyd & Mazuch (2018), Journal of Systematic Palaeontology 16(11):967–979",
+            "url": "https://doi.org/10.1080/14772019.2017.1371258"
+          }
+        ]
+      }
+    },
     "Buriolestes": {
       "period": "Late Triassic",
       "age_text": "Late Carnian",
@@ -1109,6 +1657,28 @@
           {
             "citation": "Sánchez-Hernández & Benton (2014), Acta Palaeontologica Polonica 59(3):581–600",
             "url": "https://doi.org/10.4202/app.2011.0144"
+          }
+        ]
+      }
+    },
+    "Camposaurus": {
+      "period": "Late Triassic",
+      "age_text": "Norian",
+      "countries": ["United States"],
+      "continents": ["North America"],
+      "formations": ["Chinle Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-29",
+        "scope": "Camposaurus arizonensis from the Placerias Quarry, lower Chinle Formation, Arizona, regarded as valid by Ezcurra & Brusatte (2011). The member-level placement (debated) and the narrower early–middle Norian estimate are not asserted.",
+        "sources": [
+          {
+            "citation": "Ezcurra & Brusatte (2011), Palaeontology 54(4):763–772",
+            "url": "https://doi.org/10.1111/j.1475-4983.2011.01069.x"
+          },
+          {
+            "citation": "Nesbitt & Ezcurra (2015), Acta Palaeontologica Polonica 60(3):513–526",
+            "url": "https://doi.org/10.4202/app.00143.2014"
           }
         ]
       }
@@ -1237,6 +1807,28 @@
         ]
       }
     },
+    "Cerasinops": {
+      "period": "Late Cretaceous",
+      "age_text": "Campanian",
+      "countries": ["United States"],
+      "continents": ["North America"],
+      "formations": ["Two Medicine Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-30",
+        "scope": "Cerasinops hodgskissi from the lower Two Medicine Formation (basal Hagans Crossing Member) near Choteau, Montana, United States, of Campanian age. A narrower numerical age is not asserted.",
+        "sources": [
+          {
+            "citation": "Chinnery & Horner (2007), Journal of Vertebrate Paleontology 27(3):625–641",
+            "url": "https://doi.org/10.1671/0272-4634(2007)27[625:ANNDLN]2.0.CO;2"
+          },
+          {
+            "citation": "Rogers, Horner, Ramezani, Roberts & Varricchio (2024), Geological Society of America Bulletin 137(1–2):315–340",
+            "url": "https://doi.org/10.1130/B37498.1"
+          }
+        ]
+      }
+    },
     "Ceratosaurus": {
       "period": "Late Jurassic",
       "age_text": "Kimmeridgian–Tithonian",
@@ -1269,6 +1861,46 @@
           {
             "citation": "Holwerda, Evans & Liston (2019), PeerJ 7:e6404",
             "url": "https://doi.org/10.7717/peerj.6404"
+          }
+        ]
+      }
+    },
+    "Cetiosaurus": {
+      "period": "Middle Jurassic",
+      "age_text": "Bathonian",
+      "countries": ["United Kingdom"],
+      "continents": ["Europe"],
+      "formations": ["Forest Marble Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-30",
+        "scope": "Cetiosaurus oxoniensis, lectotype and paralectotypes from a quarry near Bletchingdon (old Kirtlington) Station, Oxfordshire, England, from Forest Marble (Bathonian) sediments immediately above the Great Oolite, as accepted by Upchurch & Martin (2003). The referred Great Casterton (Rutland) skeleton, which that paper gives as Bajocian and whose formation it does not state, is not included in the age or formation fields.",
+        "sources": [
+          {
+            "citation": "Upchurch & Martin (2003), Journal of Vertebrate Paleontology 23(1):208–231",
+            "url": "https://doi.org/10.1671/0272-4634(2003)23[208:TAATOC]2.0.CO;2"
+          }
+        ]
+      }
+    },
+    "Charonosaurus": {
+      "period": "Late Cretaceous",
+      "age_text": "Maastrichtian",
+      "countries": ["China"],
+      "continents": ["Asia"],
+      "formations": ["Yuliangze Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-30",
+        "scope": "Charonosaurus jiayinensis from the Yuliangze Formation at the Jiayin locality on the Amur (Heilongjiang) River, Heilongjiang Province, China. The age is palynological and not calibrated, so the narrower late Maastrichtian age given in the original description is not asserted.",
+        "sources": [
+          {
+            "citation": "Godefroit, Zan & Jin (2000), Comptes Rendus de l'Académie des Sciences IIA 330(12):875–882",
+            "url": "https://doi.org/10.1016/S1251-8050(00)00214-7"
+          },
+          {
+            "citation": "Godefroit, Hai, Yu & Lauters (2008), Acta Palaeontologica Polonica 53(1):47–74",
+            "url": "https://doi.org/10.4202/app.2008.0103"
           }
         ]
       }
@@ -1313,6 +1945,24 @@
         ]
       }
     },
+    "Chuanqilong": {
+      "period": "Early Cretaceous",
+      "age_text": "Aptian",
+      "countries": ["China"],
+      "continents": ["Asia"],
+      "formations": ["Jiufotang Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-29",
+        "scope": "Chuanqilong chaoyangensis from the Lower Cretaceous (Aptian) Jiufotang Formation at Baishizui Village, Lingyuan City, Liaoning Province, China. A numerical age is not asserted.",
+        "sources": [
+          {
+            "citation": "Han, Zheng, Hu, Xu & Barrett (2014), PLoS ONE 9(8):e104551",
+            "url": "https://doi.org/10.1371/journal.pone.0104551"
+          }
+        ]
+      }
+    },
     "Chupkaornis": {
       "period": "Late Cretaceous",
       "age_text": "Coniacian–Santonian",
@@ -1349,6 +1999,50 @@
           {
             "citation": "Dingus et al. (2008), American Museum Novitates 3616",
             "url": "https://doi.org/10.1206/442.1"
+          }
+        ]
+      }
+    },
+    "Claosaurus": {
+      "period": "Late Cretaceous",
+      "age_text": "Late Cretaceous",
+      "countries": ["United States"],
+      "continents": ["North America"],
+      "formations": ["Niobrara Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-30",
+        "scope": "Claosaurus agilis, known only from holotype YPM 1190 from the Smoky Hill Chalk Member of the Niobrara (Chalk) Formation, Logan County, Kansas, United States. The Late Coniacian age given by Prieto-Márquez et al. (2016) is deliberately not asserted at stage level.",
+        "sources": [
+          {
+            "citation": "Carpenter, Dilkes & Weishampel (1995), Journal of Vertebrate Paleontology 15(2):275–297",
+            "url": "https://doi.org/10.1080/02724634.1995.10011230"
+          },
+          {
+            "citation": "Prieto-Márquez (2011), Zootaxa 2765:61–68",
+            "url": "https://doi.org/10.11646/zootaxa.2765.1.6"
+          },
+          {
+            "citation": "Prieto-Márquez, Erickson & Ebersole (2016), PeerJ 4:e1872",
+            "url": "https://doi.org/10.7717/peerj.1872"
+          }
+        ]
+      }
+    },
+    "Coahuilaceratops": {
+      "period": "Late Cretaceous",
+      "age_text": "Campanian",
+      "countries": ["Mexico"],
+      "continents": ["North America"],
+      "formations": ["Cerro del Pueblo Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-29",
+        "scope": "Coahuilaceratops magnacuerna from the Cerro del Pueblo Formation (base of the Difunta Group, dated late Campanian) in the Parras Basin of southern Coahuila, Mexico. Only Campanian is asserted, following the title of the original description (Loewen et al. 2010), which could not be read directly.",
+        "sources": [
+          {
+            "citation": "Rivera-Sylva, Hedrick & Dodson (2016), PLoS ONE 11(4):e0150529",
+            "url": "https://doi.org/10.1371/journal.pone.0150529"
           }
         ]
       }
@@ -1441,6 +2135,28 @@
         ]
       }
     },
+    "Confuciusornis": {
+      "period": "Early Cretaceous",
+      "age_text": "Early Cretaceous",
+      "countries": ["China"],
+      "continents": ["Asia"],
+      "formations": ["Yixian Formation", "Jiufotang Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-30",
+        "scope": "Confuciusornis sanctus from the Yixian Formation (Sihetun area) and the Jiufotang Formation (Toudaoyingzi, Jianchang) of Liaoning Province, China. The stage is given only as Early Cretaceous because the Yixian age is variously cited (Barremian–Aptian); the abandoned 'Chaomidianzi Formation' name of Chiappe et al. (1999) is not used.",
+        "sources": [
+          {
+            "citation": "Jiang et al. (2017), Nature Communications 8:14779",
+            "url": "https://doi.org/10.1038/ncomms14779"
+          },
+          {
+            "citation": "Miller et al. (2020), Communications Biology 3:519",
+            "url": "https://doi.org/10.1038/s42003-020-01252-1"
+          }
+        ]
+      }
+    },
     "Corythosaurus": {
       "period": "Late Cretaceous",
       "age_text": "Late Campanian",
@@ -1477,6 +2193,28 @@
           {
             "citation": "Smith et al. (2007), Zoological Journal of the Linnean Society 151:377–421",
             "url": "https://experts.umn.edu/en/publications/osteology-of-cryolophosaurus-ellioti-dinosauria-theropoda-from-th/"
+          }
+        ]
+      }
+    },
+    "Cumnoria": {
+      "period": "Late Jurassic",
+      "age_text": "Kimmeridgian",
+      "countries": ["United Kingdom"],
+      "continents": ["Europe"],
+      "formations": ["Kimmeridge Clay Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-30",
+        "scope": "Cumnoria prestwichii (holotype OXFUM J.3303) from the Kimmeridge Clay Formation at Chawley Brick Pit near Cumnor, Oxfordshire, United Kingdom. A narrower ammonite-zone age is not asserted.",
+        "sources": [
+          {
+            "citation": "McDonald (2011), Zootaxa 2783:52–68",
+            "url": "https://doi.org/10.11646/zootaxa.2783.1.4"
+          },
+          {
+            "citation": "Maidment, Chapelle, Bonsor, Button & Barrett (2022), Monographs of the Palaeontographical Society 176(664):1–55",
+            "url": "https://doi.org/10.1080/02693445.2022.2162669"
           }
         ]
       }
@@ -1535,6 +2273,28 @@
           {
             "citation": "Farke & Sertich (2013), PLoS ONE 8(4): e62047",
             "url": "https://doi.org/10.1371/journal.pone.0062047"
+          }
+        ]
+      }
+    },
+    "Dakotadon": {
+      "period": "Early Cretaceous",
+      "age_text": "Early Cretaceous",
+      "countries": ["United States"],
+      "continents": ["North America"],
+      "formations": ["Lakota Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-30",
+        "scope": "Dakotadon lakotaensis, known only from the holotype SDSM 8656 from unit L2 (lower Fuson Member equivalent) of the Lakota Formation, Lawrence County, South Dakota, United States. The late Valanginian–early Barremian age follows the revised biostratigraphic constraint of Boyd & Pagnac (2015); the older Barremian-only estimate is not asserted.",
+        "sources": [
+          {
+            "citation": "Boyd & Pagnac (2015), PeerJ 3:e1263",
+            "url": "https://doi.org/10.7717/peerj.1263"
+          },
+          {
+            "citation": "Weishampel & Bjork (1989), Journal of Vertebrate Paleontology 9(1):56–66",
+            "url": "https://doi.org/10.1080/02724634.1989.10011738"
           }
         ]
       }
@@ -1615,6 +2375,24 @@
           {
             "citation": "Torcida Fernández-Baldor, Canudo, Huerta, Montero, Pereda Suberbiola & Salgado (2011), Acta Palaeontologica Polonica 56(3):535–552",
             "url": "https://doi.org/10.4202/app.2010.0003"
+          }
+        ]
+      }
+    },
+    "Diabloceratops": {
+      "period": "Late Cretaceous",
+      "age_text": "Campanian",
+      "countries": ["United States"],
+      "continents": ["North America"],
+      "formations": ["Wahweap Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-30",
+        "scope": "Diabloceratops eatoni (holotype UMNH VP 16699) from the lower middle member of the middle–late Campanian Wahweap Formation of southern Utah, United States. A narrower stage subdivision or numerical age is not asserted.",
+        "sources": [
+          {
+            "citation": "Lund, O'Connor, Loewen & Jinnah (2016), PLOS ONE 11(5):e0154403",
+            "url": "https://doi.org/10.1371/journal.pone.0154403"
           }
         ]
       }
@@ -1703,6 +2481,64 @@
         ]
       }
     },
+    "Draconyx": {
+      "period": "Late Jurassic",
+      "age_text": "Tithonian",
+      "countries": ["Portugal"],
+      "continents": ["Europe"],
+      "formations": ["Lourinhã Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-30",
+        "scope": "Draconyx loureiroi from the Praia Azul Member of the Lourinhã Formation at Vale de Frades, Lourinhã, Portugal. Rotatori et al. (2022) give a lower Tithonian age, but only 'Tithonian' is asserted.",
+        "sources": [
+          {
+            "citation": "Mateus & Antunes (2001), Annales de Paléontologie 87(1):61–73",
+            "url": "https://doi.org/10.1016/S0753-3969(01)88003-4"
+          },
+          {
+            "citation": "Rotatori, Moreno-Azanza & Mateus (2022), Zoological Journal of the Linnean Society 195(1):125–156",
+            "url": "https://doi.org/10.1093/zoolinnean/zlab113"
+          }
+        ]
+      }
+    },
+    "Dracoraptor": {
+      "period": "Early Jurassic",
+      "age_text": "Early Jurassic",
+      "countries": ["United Kingdom"],
+      "continents": ["Europe"],
+      "formations": ["Blue Lias Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-29",
+        "scope": "Dracoraptor hanigani from the Blue Lias Formation (probably the lower Bull Cliff Member) at Lavernock Point near Cardiff, south Wales, United Kingdom, regarded by the describers as Early Hettangian. The specimen was not found in situ, so the exact bed is not asserted.",
+        "sources": [
+          {
+            "citation": "Martill, Vidovic, Howells & Nudds (2016), PLOS ONE 11(1):e0145713",
+            "url": "https://doi.org/10.1371/journal.pone.0145713"
+          }
+        ]
+      }
+    },
+    "Dracovenator": {
+      "period": "Early Jurassic",
+      "age_text": "Early Jurassic",
+      "countries": ["South Africa"],
+      "continents": ["Africa"],
+      "formations": ["Elliot Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-29",
+        "scope": "Dracovenator regenti, holotype BP/1/5243 from the upper Elliot Formation (Massospondylus Range Zone), farm Upper Drumbo, Barkly East district, Eastern Cape, South Africa. No stage is asserted; the author states the unit may lie anywhere between the Hettangian and Toarcian.",
+        "sources": [
+          {
+            "citation": "Yates (2005), Palaeontologia africana 41:105–122",
+            "url": "http://hdl.handle.net/10539/16005"
+          }
+        ]
+      }
+    },
     "Dreadnoughtus": {
       "period": "Late Cretaceous",
       "age_text": "Campanian–Maastrichtian",
@@ -1761,6 +2597,28 @@
         ]
       }
     },
+    "Dryosaurus": {
+      "period": "Late Jurassic",
+      "age_text": "Late Jurassic",
+      "countries": ["United States"],
+      "continents": ["North America"],
+      "formations": ["Morrison Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-30",
+        "scope": "Dryosaurus altus and D. elderae (the latter from Dinosaur National Monument) from the Upper Jurassic Morrison Formation, United States. The Tanzanian species now placed in Dysalotosaurus and isolated European referrals are excluded, and no stage is asserted.",
+        "sources": [
+          {
+            "citation": "Carpenter & Galton (2018), Geology of the Intermountain West 5:167–207",
+            "url": "https://doi.org/10.31711/giw.v5.pp167-207"
+          },
+          {
+            "citation": "Galton (1981), Paläontologische Zeitschrift 55(3–4):271–312",
+            "url": "https://doi.org/10.1007/bf02988144"
+          }
+        ]
+      }
+    },
     "Dryptosaurus": {
       "period": "Late Cretaceous",
       "age_text": "Maastrichtian",
@@ -1797,6 +2655,24 @@
         ]
       }
     },
+    "Edmontonia": {
+      "period": "Late Cretaceous",
+      "age_text": "Campanian–Maastrichtian",
+      "countries": ["Canada"],
+      "continents": ["North America"],
+      "formations": ["Dinosaur Park Formation", "Horseshoe Canyon Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-30",
+        "scope": "Edmontonia longiceps from the lower Horseshoe Canyon Formation (late Campanian–early Maastrichtian) and E. rugosidens from the middle–upper Campanian Dinosaur Park Formation, both in Alberta, Canada. Referrals from Montana (Two Medicine Formation) and other US units are deliberately excluded.",
+        "sources": [
+          {
+            "citation": "Mallon (2019), Scientific Reports 9:15447",
+            "url": "https://doi.org/10.1038/s41598-019-51709-5"
+          }
+        ]
+      }
+    },
     "Edmontosaurus": {
       "period": "Late Cretaceous",
       "age_text": "Late Campanian–Maastrichtian",
@@ -1815,6 +2691,28 @@
           {
             "citation": "Xing, Mallon & Currie (2017), PLOS ONE 12:e0175253",
             "url": "https://doi.org/10.1371/journal.pone.0175253"
+          }
+        ]
+      }
+    },
+    "Einiosaurus": {
+      "period": "Late Cretaceous",
+      "age_text": "Campanian",
+      "countries": ["United States"],
+      "continents": ["North America"],
+      "formations": ["Two Medicine Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-29",
+        "scope": "Einiosaurus procurvicornis from the Campanian Two Medicine Formation of northwestern Montana, United States. A late/upper Campanian subdivision and the numerical calibrations are not asserted.",
+        "sources": [
+          {
+            "citation": "Sampson (1995), Journal of Vertebrate Paleontology 15(4):743–760",
+            "url": "https://doi.org/10.1080/02724634.1995.10011259"
+          },
+          {
+            "citation": "Wilson, Ryan & Evans (2020), Royal Society Open Science 7(4):200284",
+            "url": "https://doi.org/10.1098/rsos.200284"
           }
         ]
       }
@@ -1881,6 +2779,24 @@
         ]
       }
     },
+    "Enigmacursor": {
+      "period": "Late Jurassic",
+      "age_text": "Kimmeridgian–Tithonian",
+      "countries": ["United States"],
+      "continents": ["North America"],
+      "formations": ["Morrison Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-29",
+        "scope": "Enigmacursor mollyborthwickae, holotype NHMUK PV R 39000 from the Upper Jurassic (Kimmeridgian–Tithonian) Morrison Formation at Skull Creek Estates, Moffat County, Colorado. A narrower age within the formation is not asserted.",
+        "sources": [
+          {
+            "citation": "Maidment & Barrett (2025), Royal Society Open Science 12(6):242195",
+            "url": "https://doi.org/10.1098/rsos.242195"
+          }
+        ]
+      }
+    },
     "Eoalulavis": {
       "period": "Early Cretaceous",
       "age_text": "Barremian",
@@ -1903,6 +2819,28 @@
         ]
       }
     },
+    "Eocursor": {
+      "period": "Late Triassic",
+      "age_text": "Late Triassic",
+      "countries": ["South Africa"],
+      "continents": ["Africa"],
+      "formations": ["Elliot Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-30",
+        "scope": "Eocursor parvus from the lower Elliot Formation (Late Triassic) of South Africa. A specific stage is not asserted because the age of the lower Elliot Formation is debated.",
+        "sources": [
+          {
+            "citation": "Butler, Smith & Norman (2007), Proceedings of the Royal Society B 274(1621):2041–2046",
+            "url": "https://doi.org/10.1098/rspb.2007.0367"
+          },
+          {
+            "citation": "Butler (2010), Zoological Journal of the Linnean Society 160(4):648–684",
+            "url": "https://doi.org/10.1111/j.1096-3642.2009.00631.x"
+          }
+        ]
+      }
+    },
     "Eodromaeus": {
       "period": "Late Triassic",
       "age_text": "Carnian",
@@ -1917,6 +2855,50 @@
           {
             "citation": "Martinez, Sereno, Alcober, Colombi, Renne, Montañez & Currie (2011), Science 331(6014):206-210",
             "url": "https://doi.org/10.1126/science.1198467"
+          }
+        ]
+      }
+    },
+    "Eoenantiornis": {
+      "period": "Early Cretaceous",
+      "age_text": "Early Cretaceous",
+      "countries": ["China"],
+      "continents": ["Asia"],
+      "formations": ["Yixian Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-30",
+        "scope": "Eoenantiornis buhleri, holotype IVPP V11537 from shales of the lower Yixian Formation at Heitizigou, Shangyuan, Beipiao, Liaoning Province, China. Only an Early Cretaceous age is asserted (the original paper said Late Jurassic or Early Cretaceous; the 2005 redescription treats it as Early Cretaceous); no stage is asserted.",
+        "sources": [
+          {
+            "citation": "Hou, Martin, Zhou & Feduccia (1999), Vertebrata PalAsiatica 37(2):88-95",
+            "url": "https://www.vertpala.ac.cn/EN/Y1999/V37/I02/88"
+          },
+          {
+            "citation": "Zhou, Chiappe & Zhang (2005), Canadian Journal of Earth Sciences 42(7):1331-1338",
+            "url": "https://doi.org/10.1139/e05-038"
+          }
+        ]
+      }
+    },
+    "Eolambia": {
+      "period": "Late Cretaceous",
+      "age_text": "Cenomanian",
+      "countries": ["United States"],
+      "continents": ["North America"],
+      "formations": ["Cedar Mountain Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-30",
+        "scope": "Eolambia caroljonesa, all known material from the Mussentuchit Member (lower Cenomanian) of the Cedar Mountain Formation, Emery County, Utah, United States. No occurrence outside this member is asserted.",
+        "sources": [
+          {
+            "citation": "McDonald, Bird, Kirkland & Dodson (2012), PLoS ONE 7(10):e45712",
+            "url": "https://doi.org/10.1371/journal.pone.0045712"
+          },
+          {
+            "citation": "McDonald, Gates, Zanno & Makovicky (2017), PLoS ONE 12(5):e0176896",
+            "url": "https://doi.org/10.1371/journal.pone.0176896"
           }
         ]
       }
@@ -1939,6 +2921,24 @@
           {
             "citation": "Sereno, Martínez & Alcober (2012), Journal of Vertebrate Paleontology 32(sup1):83–179",
             "url": "https://doi.org/10.1080/02724634.2013.820113"
+          }
+        ]
+      }
+    },
+    "Eotriceratops": {
+      "period": "Late Cretaceous",
+      "age_text": "Maastrichtian",
+      "countries": ["Canada"],
+      "continents": ["North America"],
+      "formations": ["Horseshoe Canyon Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-29",
+        "scope": "Eotriceratops xerinsularis from the uppermost Horseshoe Canyon Formation (between the Carbon and Thompson coal seams) of Alberta, Canada, inferred age 67.6–68.0 Ma. Because the specimen sits near the early/late Maastrichtian boundary, only 'Maastrichtian' is asserted.",
+        "sources": [
+          {
+            "citation": "Wu, Brinkman, Eberth & Braman (2007), Canadian Journal of Earth Sciences 44(9):1243–1265",
+            "url": "https://doi.org/10.1139/e07-011"
           }
         ]
       }
@@ -1979,6 +2979,32 @@
           {
             "citation": "Arbour & Currie (2013), PLoS ONE 8(5):e62421",
             "url": "https://doi.org/10.1371/journal.pone.0062421"
+          }
+        ]
+      }
+    },
+    "Europasaurus": {
+      "period": "Late Jurassic",
+      "age_text": "Kimmeridgian",
+      "countries": ["Germany"],
+      "continents": ["Europe"],
+      "formations": ["Süntel Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-30",
+        "scope": "Europasaurus holgeri, known only from bed 83 of the Langenberg Quarry near Goslar, Lower Saxony, Germany, in shallow-marine carbonates assigned to the Süntel Formation and dated to the Kimmeridgian. Whether the bed is middle or lower upper Kimmeridgian is not asserted.",
+        "sources": [
+          {
+            "citation": "Schade, Knötschke, Hörnig, Paetzel & Stumpf (2022), eLife 11:e82190",
+            "url": "https://doi.org/10.7554/eLife.82190"
+          },
+          {
+            "citation": "Evers & Wings (2020), PeerJ 8:e8437",
+            "url": "https://doi.org/10.7717/peerj.8437"
+          },
+          {
+            "citation": "Régent, Wiersma-Weyand, Wings, Knötschke & Sander (2024), PeerJ 12:e17764",
+            "url": "https://doi.org/10.7717/peerj.17764"
           }
         ]
       }
@@ -2059,6 +3085,24 @@
           {
             "citation": "Azuma, Xu, Shibata, Kawabe, Miyata & Imai (2016), Scientific Reports 6: 20478",
             "url": "https://doi.org/10.1038/srep20478"
+          }
+        ]
+      }
+    },
+    "Fukuisaurus": {
+      "period": "Early Cretaceous",
+      "age_text": "Early Cretaceous",
+      "countries": ["Japan"],
+      "continents": ["Asia"],
+      "formations": ["Kitadani Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-30",
+        "scope": "Fukuisaurus tetoriensis from the Lower Cretaceous Kitadani Formation (Tetori Group) of Fukui Prefecture, Japan. No stage is asserted, because the literature dates the Kitadani Formation as either Barremian or Aptian.",
+        "sources": [
+          {
+            "citation": "Kobayashi & Azuma (2003), Journal of Vertebrate Paleontology 23(1):166–175",
+            "url": "https://doi.org/10.1671/0272-4634(2003)23[166:ANIDOF]2.0.CO;2"
           }
         ]
       }
@@ -2197,6 +3241,24 @@
           {
             "citation": "Lü, Chen, Brusatte, Zhu & Shen (2016), Scientific Reports 6:35780",
             "url": "https://doi.org/10.1038/srep35780"
+          }
+        ]
+      }
+    },
+    "Gastonia": {
+      "period": "Early Cretaceous",
+      "age_text": "Early Cretaceous",
+      "countries": ["United States"],
+      "continents": ["North America"],
+      "formations": ["Cedar Mountain Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-30",
+        "scope": "Gastonia burgei and G. lorriemcwhinneyae from the Lower Cretaceous Cedar Mountain Formation of Utah, United States. Member-level placement and a stage are not asserted because the ages of the Cedar Mountain members are debated.",
+        "sources": [
+          {
+            "citation": "Kinneer, Carpenter & Shaw (2016), Neues Jahrbuch für Geologie und Paläontologie – Abhandlungen 282(1):37–80",
+            "url": "https://doi.org/10.1127/njgpa/2016/0605"
           }
         ]
       }
@@ -2343,6 +3405,46 @@
         ]
       }
     },
+    "Gryphoceratops": {
+      "period": "Late Cretaceous",
+      "age_text": "Late Cretaceous",
+      "countries": ["Canada"],
+      "continents": ["North America"],
+      "formations": ["Milk River Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-30",
+        "scope": "Gryphoceratops morrisoni from the Deadhorse Coulee Member of the Milk River Formation of Alberta, Canada, with a minimum age of about 83.7 Ma. A stage-level age (Santonian vs. Campanian) is not asserted.",
+        "sources": [
+          {
+            "citation": "Ryan, Evans, Currie, Brown & Brinkman (2012), Cretaceous Research 35:69-80",
+            "url": "https://doi.org/10.1016/j.cretres.2011.11.018"
+          },
+          {
+            "citation": "Arbour & Evans (2019), PeerJ 7:e7926",
+            "url": "https://doi.org/10.7717/peerj.7926"
+          }
+        ]
+      }
+    },
+    "Gryposaurus": {
+      "period": "Late Cretaceous",
+      "age_text": "Campanian",
+      "countries": ["United States"],
+      "continents": ["North America"],
+      "formations": ["Kaiparowits Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-30",
+        "scope": "Gryposaurus monumentensis from the late Campanian Kaiparowits Formation of southern Utah, United States. Records of other Gryposaurus species from Alberta (Canada) and Montana, and the possible Texas record, are deliberately not listed because their formations were not confirmed from an accessible cited source.",
+        "sources": [
+          {
+            "citation": "Gates & Sampson (2007), Zoological Journal of the Linnean Society 151(2):351–376",
+            "url": "https://doi.org/10.1111/j.1096-3642.2007.00349.x"
+          }
+        ]
+      }
+    },
     "Guaibasaurus": {
       "period": "Late Triassic",
       "age_text": "Norian",
@@ -2379,6 +3481,28 @@
           {
             "citation": "Xu et al. (2006), Nature 439:715–718",
             "url": "https://doi.org/10.1038/nature04511"
+          }
+        ]
+      }
+    },
+    "Hadrosaurus": {
+      "period": "Late Cretaceous",
+      "age_text": "Campanian",
+      "countries": ["United States"],
+      "continents": ["North America"],
+      "formations": ["Woodbury Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-30",
+        "scope": "Hadrosaurus foulkii, known only from the holotype (ANSP 10005 and associated elements) from the Woodbury Formation (Campanian) at Haddonfield, New Jersey, United States. Prieto-Márquez et al. (2006) regarded it as a nomen dubium, but Prieto-Márquez (2011) provided a revised diagnosis; other material once referred to Hadrosaurus is excluded.",
+        "sources": [
+          {
+            "citation": "Prieto-Márquez, Weishampel & Horner (2006), Acta Palaeontologica Polonica 51(1):77–98",
+            "url": "https://www.app.pan.pl/archive/published/app51/app51-077.pdf"
+          },
+          {
+            "citation": "Prieto-Márquez (2011), Zootaxa 2765(1)",
+            "url": "https://doi.org/10.11646/zootaxa.2765.1.6"
           }
         ]
       }
@@ -2431,6 +3555,24 @@
         ]
       }
     },
+    "Haya": {
+      "period": "Late Cretaceous",
+      "age_text": "Late Cretaceous",
+      "countries": ["Mongolia"],
+      "continents": ["Asia"],
+      "formations": ["Javkhlant Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-29",
+        "scope": "Haya griva from the Khugenetslavkant and Zos Canyon localities (Javkhlant Formation and equivalent beds) of the Gobi Desert, Mongolia. No stage-level age is asserted.",
+        "sources": [
+          {
+            "citation": "Barta & Norell (2021), Bulletin of the American Museum of Natural History 445(1):1–112",
+            "url": "https://doi.org/10.1206/0003-0090.445.1.1"
+          }
+        ]
+      }
+    },
     "Herrerasaurus": {
       "period": "Late Triassic",
       "age_text": "Carnian",
@@ -2471,6 +3613,46 @@
         ]
       }
     },
+    "Hesperosaurus": {
+      "period": "Late Jurassic",
+      "age_text": "Late Jurassic",
+      "countries": ["United States"],
+      "continents": ["North America"],
+      "formations": ["Morrison Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-29",
+        "scope": "Hesperosaurus mjosi from the Upper Jurassic Morrison Formation of the western United States, including specimens from the Howe Ranch, Wyoming, and Montana. Its generic separation from Stegosaurus (as 'Stegosaurus mjosi') is debated and not asserted, and a stage-level age is not asserted.",
+        "sources": [
+          {
+            "citation": "Saitta (2015), PLOS ONE 10(4):e0123503",
+            "url": "https://doi.org/10.1371/journal.pone.0123503"
+          },
+          {
+            "citation": "Woodruff, Trexler & Maidment (2019), Acta Palaeontologica Polonica 64(3):461-480",
+            "url": "https://doi.org/10.4202/app.00585.2018"
+          }
+        ]
+      }
+    },
+    "Heterodontosaurus": {
+      "period": "Early Jurassic",
+      "age_text": "Early Jurassic",
+      "countries": ["South Africa"],
+      "continents": ["Africa"],
+      "formations": ["Elliot Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-29",
+        "scope": "Heterodontosaurus tucki from the upper Elliot Formation of the Transkei (Herschel) District, South Africa, including the skeleton SAM-PK-K1332 from Voyizane. Possible occurrences in the Clarens Formation are deliberately excluded, and no stage is asserted because the age of these units is debated.",
+        "sources": [
+          {
+            "citation": "Sereno (2012), ZooKeys 226:1–225",
+            "url": "https://doi.org/10.3897/zookeys.226.2840"
+          }
+        ]
+      }
+    },
     "Hollanda": {
       "period": "Late Cretaceous",
       "age_text": "Late Cretaceous",
@@ -2493,6 +3675,24 @@
         ]
       }
     },
+    "Homalocephale": {
+      "period": "Late Cretaceous",
+      "age_text": "Late Cretaceous",
+      "countries": ["Mongolia"],
+      "continents": ["Asia"],
+      "formations": ["Nemegt Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-29",
+        "scope": "Homalocephale calathocercos, known from its holotype, from the Nemegt Formation of Mongolia. A stage-level age is not asserted because the Nemegt Formation's age is debated; the proposal that it is an immature Prenocephale is not addressed.",
+        "sources": [
+          {
+            "citation": "Evans, Brown, Ryan & Tsogtbaatar (2011), Journal of Vertebrate Paleontology 31(1):84–92",
+            "url": "https://doi.org/10.1080/02724634.2011.546287"
+          }
+        ]
+      }
+    },
     "Hulsanpes": {
       "period": "Late Cretaceous",
       "age_text": "Late Cretaceous",
@@ -2507,6 +3707,90 @@
           {
             "citation": "Cau & Madzia (2018), PeerJ 6:e4868",
             "url": "https://doi.org/10.7717/peerj.4868"
+          }
+        ]
+      }
+    },
+    "Hungarosaurus": {
+      "period": "Late Cretaceous",
+      "age_text": "Santonian",
+      "countries": ["Hungary"],
+      "continents": ["Europe"],
+      "formations": ["Csehbánya Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-29",
+        "scope": "Hungarosaurus tormai from the Upper Cretaceous (Santonian) Csehbánya Formation at the Iharkút vertebrate site, Bakony Mountains, western Hungary. A narrower age is not asserted.",
+        "sources": [
+          {
+            "citation": "Ősi (2005), Journal of Vertebrate Paleontology 25(2):370-383",
+            "url": "https://doi.org/10.1671/0272-4634(2005)025[0370:htanad]2.0.co;2"
+          },
+          {
+            "citation": "Ősi, Magyar, Rosta & Vickaryous (2021), PeerJ 9:e11010",
+            "url": "https://doi.org/10.7717/peerj.11010"
+          }
+        ]
+      }
+    },
+    "Hylaeosaurus": {
+      "period": "Early Cretaceous",
+      "age_text": "Early Cretaceous",
+      "countries": ["United Kingdom"],
+      "continents": ["Europe"],
+      "formations": ["Grinstead Clay Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-30",
+        "scope": "Hylaeosaurus armatus, holotype NHMUK PV OR3775, from Tilgate Forest near Cuckfield, West Sussex, United Kingdom, in the Grinstead Clay Formation (Valanginian), following the revision by Raven et al. (2020). Tentative referrals (Bückeberg Formation of Germany, the Burgos osteoderm, and other Tilgate specimens) are excluded.",
+        "sources": [
+          {
+            "citation": "Raven, Barrett, Pond & Maidment (2020), Journal of Vertebrate Paleontology 40(4):e1826956",
+            "url": "https://doi.org/10.1080/02724634.2020.1826956"
+          }
+        ]
+      }
+    },
+    "Hypacrosaurus": {
+      "period": "Late Cretaceous",
+      "age_text": "Maastrichtian",
+      "countries": ["Canada"],
+      "continents": ["North America"],
+      "formations": ["Horseshoe Canyon Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-30",
+        "scope": "Hypacrosaurus altispinus (type species) from the Horseshoe Canyon Formation of Alberta, Canada, which Evans (2010) constrains to about 70.44–67 Ma, with the holotype quarry of early Maastrichtian age. H. stebingeri (Two Medicine and Oldman formations) is excluded because Sharpe & Brown (2026) transferred it to Corythosaurus.",
+        "sources": [
+          {
+            "citation": "Evans (2010), Zoological Journal of the Linnean Society 159(2):398–434",
+            "url": "https://doi.org/10.1111/j.1096-3642.2009.00611.x"
+          },
+          {
+            "citation": "Sharpe & Brown (2026), Canadian Journal of Earth Sciences 63:1–20",
+            "url": "https://doi.org/10.1139/cjes-2025-0094"
+          }
+        ]
+      }
+    },
+    "Hypselospinus": {
+      "period": "Early Cretaceous",
+      "age_text": "Early Cretaceous",
+      "countries": ["United Kingdom"],
+      "continents": ["Europe"],
+      "formations": ["Hastings Group"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-30",
+        "scope": "Hypselospinus fittoni from the lower Wealden (Hastings Group, Valanginian) quarries near Hastings, southern England, United Kingdom. A specific formation within the Hastings Group is not asserted.",
+        "sources": [
+          {
+            "citation": "Norman (2010), Zootaxa 2489(1):47–66",
+            "url": "https://doi.org/10.11646/zootaxa.2489.1.3"
+          },
+          {
+            "citation": "Norman (2015), Zoological Journal of the Linnean Society 173(1):92–189",
+            "url": "https://doi.org/10.1111/zoj.12193"
           }
         ]
       }
@@ -2665,6 +3949,24 @@
         ]
       }
     },
+    "Jainosaurus": {
+      "period": "Late Cretaceous",
+      "age_text": "Maastrichtian",
+      "countries": ["India"],
+      "continents": ["Asia"],
+      "formations": ["Lameta Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-30",
+        "scope": "Jainosaurus septentrionalis, lectotype braincase (GSI K27/497) and type series from the 'Sauropod bed' of the Lameta Formation at Bara Simla, Jabalpur, Madhya Pradesh, India, with a referred braincase (ISI R162) from the same locality; Wilson et al. (2009) treat the infratrappean Lameta beds as Maastrichtian. Humeri from Gujarat, Chhota Simla and Balochistan (Pakistan), described only as 'likely' belonging to the species, are excluded.",
+        "sources": [
+          {
+            "citation": "Wilson, D'Emic, Curry Rogers, Mohabey & Sen (2009), Contributions from the Museum of Paleontology, University of Michigan 32(2):17–40",
+            "url": "https://hdl.handle.net/2027.42/63584"
+          }
+        ]
+      }
+    },
     "Jaklapallisaurus": {
       "period": "Late Triassic",
       "age_text": "Norian",
@@ -2709,6 +4011,50 @@
         ]
       }
     },
+    "Jeholosaurus": {
+      "period": "Early Cretaceous",
+      "age_text": "Early Cretaceous",
+      "countries": ["China"],
+      "continents": ["Asia"],
+      "formations": ["Yixian Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-29",
+        "scope": "Jeholosaurus shangyuanensis from the Lower Cretaceous Yixian Formation of Liaoning, China. No stage-level age is asserted.",
+        "sources": [
+          {
+            "citation": "Barrett & Han (2009), Zootaxa 2072:31–55",
+            "url": "https://doi.org/10.11646/zootaxa.2072.1.2"
+          },
+          {
+            "citation": "Han, Barrett, Butler & Xu (2012), Journal of Vertebrate Paleontology 32(6):1370–1395",
+            "url": "https://doi.org/10.1080/02724634.2012.694385"
+          }
+        ]
+      }
+    },
+    "Jeyawati": {
+      "period": "Late Cretaceous",
+      "age_text": "Turonian",
+      "countries": ["United States"],
+      "continents": ["North America"],
+      "formations": ["Moreno Hill Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-30",
+        "scope": "Jeyawati rugoculus, holotype MSM P4166 from the middle Turonian Moreno Hill Formation of New Mexico, United States. No other occurrence is asserted.",
+        "sources": [
+          {
+            "citation": "McDonald, Wolfe & Kirkland (2010), Journal of Vertebrate Paleontology 30(3):799–812",
+            "url": "https://doi.org/10.1080/02724631003763516"
+          },
+          {
+            "citation": "McDonald, Bird, Kirkland & Dodson (2012), PLoS ONE 7(10):e45712",
+            "url": "https://doi.org/10.1371/journal.pone.0045712"
+          }
+        ]
+      }
+    },
     "Jianchangosaurus": {
       "period": "Early Cretaceous",
       "age_text": "Early Cretaceous",
@@ -2741,6 +4087,24 @@
           {
             "citation": "Ren, Wang, Ji, Guo & Ji (2024), Historical Biology 37(3):465-478",
             "url": "https://doi.org/10.1080/08912963.2024.2309287"
+          }
+        ]
+      }
+    },
+    "Judiceratops": {
+      "period": "Late Cretaceous",
+      "age_text": "Campanian",
+      "countries": ["United States"],
+      "continents": ["North America"],
+      "formations": ["Judith River Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-29",
+        "scope": "Judiceratops tigris from the middle Campanian Judith River Formation of Montana, United States. Member-level stratigraphy and a numerical age are not asserted.",
+        "sources": [
+          {
+            "citation": "Longrich (2013), Bulletin of the Peabody Museum of Natural History 54(1):51–65",
+            "url": "https://doi.org/10.3374/014.054.0103"
           }
         ]
       }
@@ -2789,6 +4153,24 @@
         ]
       }
     },
+    "Kamuysaurus": {
+      "period": "Late Cretaceous",
+      "age_text": "Early Maastrichtian",
+      "countries": ["Japan"],
+      "continents": ["Asia"],
+      "formations": ["Hakobuchi Formation", "Yezo Group"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-30",
+        "scope": "Kamuysaurus japonicus from the marine outer-shelf deposits of the Hakobuchi Formation (Yezo Group), Hobetsu area of Mukawa, Hokkaido, Japan, dated early Maastrichtian. A narrower numerical range is not asserted.",
+        "sources": [
+          {
+            "citation": "Kobayashi et al. (2019), Scientific Reports 9(1):12389",
+            "url": "https://doi.org/10.1038/s41598-019-48607-1"
+          }
+        ]
+      }
+    },
     "Karongasaurus": {
       "period": "Early Cretaceous",
       "age_text": "Early Cretaceous",
@@ -2825,6 +4207,46 @@
           {
             "citation": "Bussert, Heinrich & Aberhan (2009), Fossil Record 12(2):141–174",
             "url": "https://doi.org/10.1002/mmng.200900004"
+          }
+        ]
+      }
+    },
+    "Koreanosaurus": {
+      "period": "Late Cretaceous",
+      "age_text": "Late Cretaceous",
+      "countries": ["South Korea"],
+      "continents": ["Asia"],
+      "formations": ["Seonso Conglomerate"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-29",
+        "scope": "Koreanosaurus boseongensis from the Seonso Conglomerate at Boseong site 5, southern coast of the Korean Peninsula, South Korea. The original description gives a queried ?Santonian–Campanian age, so no stage is asserted.",
+        "sources": [
+          {
+            "citation": "Huh, Lee, Kim, Lim & Godefroit (2011), Neues Jahrbuch für Geologie und Paläontologie - Abhandlungen 259(1):1–24",
+            "url": "https://doi.org/10.1127/0077-7749/2010/0102"
+          },
+          {
+            "citation": "Boyd (2015), PeerJ 3:e1523",
+            "url": "https://doi.org/10.7717/peerj.1523"
+          }
+        ]
+      }
+    },
+    "Koshisaurus": {
+      "period": "Early Cretaceous",
+      "age_text": "Early Cretaceous",
+      "countries": ["Japan"],
+      "continents": ["Asia"],
+      "formations": ["Kitadani Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-30",
+        "scope": "Koshisaurus katsuyama from the Lower Cretaceous Kitadani Formation, Fukui Prefecture, Japan. A stage-level age (Barremian–Aptian range discussed in the literature) is not asserted.",
+        "sources": [
+          {
+            "citation": "Shibata & Azuma (2015), Zootaxa 3914(4):421–440",
+            "url": "https://doi.org/10.11646/zootaxa.3914.4.3"
           }
         ]
       }
@@ -2883,6 +4305,46 @@
         ]
       }
     },
+    "Laplatasaurus": {
+      "period": "Late Cretaceous",
+      "age_text": "Campanian",
+      "countries": ["Argentina"],
+      "continents": ["South America"],
+      "formations": ["Anacleto Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-30",
+        "scope": "Laplatasaurus araukanicus, restricted to the lectotype (right tibia MLP-CS 1128 and right fibula MLP-CS 1127) from about 3 km west of Cinco Saltos, Río Negro Province, Argentina, whose approximate stratigraphic position Gallina & Otero (2015) place at the top of the Anacleto Formation (early Campanian). All material previously referred to the species, and older stratigraphic assignments of the site, are excluded.",
+        "sources": [
+          {
+            "citation": "Gallina & Otero (2015), Ameghiniana 52(5):487–501",
+            "url": "https://doi.org/10.5710/AMGH.08.06.2015.2911"
+          }
+        ]
+      }
+    },
+    "Leaellynasaura": {
+      "period": "Early Cretaceous",
+      "age_text": "Early Cretaceous",
+      "countries": ["Australia"],
+      "continents": ["Oceania"],
+      "formations": ["Eumeralla Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-30",
+        "scope": "Leaellynasaura amicagraphica, based on the holotype NMV P185991 from the Slippery Rock site, Dinosaur Cove, Eumeralla Formation (Otway Basin), Victoria, Australia. The referral of associated postcranial material is uncertain and not relied upon; the early Albian age given by Herne et al. (2019) is not asserted because other estimates extend into the late Aptian.",
+        "sources": [
+          {
+            "citation": "Rich, Galton & Vickers-Rich (2010), Alcheringa 34(3):385–396",
+            "url": "https://doi.org/10.1080/03115518.2010.489404"
+          },
+          {
+            "citation": "Herne, Nair, Evans & Tait (2019), Journal of Paleontology 93(3):543–584",
+            "url": "https://doi.org/10.1017/jpa.2018.95"
+          }
+        ]
+      }
+    },
     "Lectavis": {
       "period": "Late Cretaceous",
       "age_text": "Maastrichtian",
@@ -2919,6 +4381,46 @@
         ]
       }
     },
+    "Lepidus": {
+      "period": "Late Triassic",
+      "age_text": "Late Triassic",
+      "countries": ["United States"],
+      "continents": ["North America"],
+      "formations": ["Dockum Group"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-29",
+        "scope": "Lepidus praecisio from Dockum Site 7 (TMM 41936) near the Otis Chalk localities, low in the Dockum Group, Howard County, Texas. No formation-level unit is asserted because the authors state the correlation is unresolved, and no stage is asserted because they give the age only as probably older than ~223 Ma or at youngest early Norian.",
+        "sources": [
+          {
+            "citation": "Nesbitt & Ezcurra (2015), Acta Palaeontologica Polonica 60(3):513–526",
+            "url": "https://doi.org/10.4202/app.00143.2014"
+          }
+        ]
+      }
+    },
+    "Leptoceratops": {
+      "period": "Late Cretaceous",
+      "age_text": "Maastrichtian",
+      "countries": ["Canada", "United States"],
+      "continents": ["North America"],
+      "formations": ["Scollard Formation", "Hell Creek Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-30",
+        "scope": "Leptoceratops gracilis from the Maastrichtian Scollard Formation (formerly upper Edmonton Formation) of Alberta, Canada, and the Hell Creek Formation of southeastern Montana, United States. Pinyon Conglomerate and 'Lance' Formation (Wyoming) referrals and an early/late Maastrichtian subdivision are not asserted.",
+        "sources": [
+          {
+            "citation": "Arbour & Evans (2019), PeerJ 7:e7926",
+            "url": "https://doi.org/10.7717/peerj.7926"
+          },
+          {
+            "citation": "Russell (1970), Canadian Journal of Earth Sciences 7(1):181-184",
+            "url": "https://doi.org/10.1139/e70-014"
+          }
+        ]
+      }
+    },
     "Leptorhynchos": {
       "period": "Late Cretaceous",
       "age_text": "Late Campanian",
@@ -2933,6 +4435,28 @@
           {
             "citation": "Longrich, Barnes, Clark & Millar (2013), Bulletin of the Peabody Museum of Natural History 54(1):23–49",
             "url": "https://doi.org/10.3374/014.054.0102"
+          }
+        ]
+      }
+    },
+    "Lesothosaurus": {
+      "period": "Early Jurassic",
+      "age_text": "Early Jurassic",
+      "countries": ["Lesotho"],
+      "continents": ["Africa"],
+      "formations": ["Elliot Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-29",
+        "scope": "Lesothosaurus diagnosticus from the upper Elliot Formation of Lesotho, including the syntypes and the Likhoele Mountain specimen. Referrals from South Africa and the Clarens Formation are deliberately excluded, and no stage is asserted.",
+        "sources": [
+          {
+            "citation": "Porro, Witmer & Barrett (2015), PeerJ 3:e1494",
+            "url": "https://doi.org/10.7717/peerj.1494"
+          },
+          {
+            "citation": "Sciscio, Knoll, Bordy, de Kock & Redelstorff (2017), PeerJ 5:e3054",
+            "url": "https://doi.org/10.7717/peerj.3054"
           }
         ]
       }
@@ -2995,6 +4519,24 @@
           {
             "citation": "Bonaparte, González Riga & Apesteguía (2006), Cretaceous Research 27(3):364-376",
             "url": "https://doi.org/10.1016/j.cretres.2005.07.004"
+          }
+        ]
+      }
+    },
+    "Liliensternus": {
+      "period": "Late Triassic",
+      "age_text": "Norian",
+      "countries": ["Germany"],
+      "continents": ["Europe"],
+      "formations": ["Arnstadt Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-29",
+        "scope": "Liliensternus liliensterni syntypes (MB.R.2175) from the top of the Arnstadt Formation (Middle Keuper) at Grosser Gleichberg near Hildburghausen, Thuringia, Germany, dated to the Norian (Sevatian). Unpublished Trossingen Formation material from Bavaria referred to 'L. liliensterni or a closely related taxon' is deliberately excluded.",
+        "sources": [
+          {
+            "citation": "Sues & Schoch (2025), Fossil Record 28(2):411-483",
+            "url": "https://doi.org/10.3897/fr.28.164405"
           }
         ]
       }
@@ -3137,6 +4679,28 @@
         ]
       }
     },
+    "Lucianovenator": {
+      "period": "Late Triassic",
+      "age_text": "Late Triassic",
+      "countries": ["Argentina"],
+      "continents": ["South America"],
+      "formations": ["Quebrada del Barro Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-29",
+        "scope": "Lucianovenator bonoi from the Quebrada del Barro Formation of the Marayes–El Carrizal Basin, San Juan Province, Argentina, retained in that formation by the 2021 stratigraphic revision of the basin. The age rests on vertebrate biostratigraphy only; the narrower late Norian–Rhaetian estimate and any numerical range are not asserted.",
+        "sources": [
+          {
+            "citation": "Martínez & Apaldetti (2017), Ameghiniana 54(5):488–505",
+            "url": "https://doi.org/10.5710/AMGH.09.04.2017.3065"
+          },
+          {
+            "citation": "Colombi, Santi Malnis, Martínez, Drovandi, Correa & Soria (2021), Revista de la Asociación Geológica Argentina 78(4):449–486",
+            "url": "https://revista.geologica.org.ar/raga/article/view/515"
+          }
+        ]
+      }
+    },
     "Lufengosaurus": {
       "period": "Early Jurassic",
       "age_text": "Early Jurassic",
@@ -3195,6 +4759,24 @@
         ]
       }
     },
+    "Magnapaulia": {
+      "period": "Late Cretaceous",
+      "age_text": "Late Campanian",
+      "countries": ["Mexico"],
+      "continents": ["North America"],
+      "formations": ["El Gallo Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-30",
+        "scope": "Magnapaulia laticaudus from late Campanian strata of the El Gallo Formation (El Disecado Member) at LACM locality 7253 near El Rosario, Baja California, Mexico. The indeterminate lambeosaurine ischium from the La Bocana Roja Formation is excluded.",
+        "sources": [
+          {
+            "citation": "Prieto-Márquez, Chiappe & Joshi (2012), PLoS ONE 7(6):e38207",
+            "url": "https://doi.org/10.1371/journal.pone.0038207"
+          }
+        ]
+      }
+    },
     "Maiasaura": {
       "period": "Late Cretaceous",
       "age_text": "Late Campanian",
@@ -3213,6 +4795,24 @@
           {
             "citation": "Woodward et al. (2015), Paleobiology 41:503–527",
             "url": "https://doi.org/10.1017/pab.2015.19"
+          }
+        ]
+      }
+    },
+    "Maip": {
+      "period": "Late Cretaceous",
+      "age_text": "Maastrichtian",
+      "countries": ["Argentina"],
+      "continents": ["South America"],
+      "formations": ["Chorrillo Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-30",
+        "scope": "Maip macrothorax, holotype MPM 21545 from the Maastrichtian Chorrillo Formation at La Anita Farm, about 30 km SW of El Calafate, Santa Cruz Province, Argentina. A sub-stage age is not asserted.",
+        "sources": [
+          {
+            "citation": "Aranciaga Rolando, Motta, Agnolín, Manabe, Tsuihiji & Novas (2022), Scientific Reports 12:6318",
+            "url": "https://doi.org/10.1038/s41598-022-09272-z"
           }
         ]
       }
@@ -3257,6 +4857,50 @@
         ]
       }
     },
+    "Manidens": {
+      "period": "Early Jurassic",
+      "age_text": "Early Jurassic",
+      "countries": ["Argentina"],
+      "continents": ["South America"],
+      "formations": ["Cañadón Asfalto Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-29",
+        "scope": "Manidens condorensis from the Cañadón Asfalto Formation of Patagonia, Argentina, which the describing team now places in the upper Lower Jurassic. The Middle Jurassic age given in the 2011 original description is superseded, and no stage is asserted.",
+        "sources": [
+          {
+            "citation": "Becerra, Pol, Porro, Paulina-Carabajal & Rauhut (2022), Journal of Vertebrate Paleontology 42(3):e2181087",
+            "url": "https://doi.org/10.1080/02724634.2023.2181087"
+          },
+          {
+            "citation": "Becerra, Pol, Cerda, Porro & Rauhut (2025), Papers in Palaeontology 11(6):e70053",
+            "url": "https://doi.org/10.1002/spp2.70053"
+          }
+        ]
+      }
+    },
+    "Mantellisaurus": {
+      "period": "Early Cretaceous",
+      "age_text": "Barremian–Aptian",
+      "countries": ["United Kingdom"],
+      "continents": ["Europe"],
+      "formations": ["Wealden Group"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-30",
+        "scope": "Mantellisaurus atherfieldensis, based on the holotype NHMUK PV R5764 from the Barremian/Aptian (upper Wealden Group) of the Isle of Wight, United Kingdom. Belgian (Bernissart) material whose referral is debated (Dollodon) and a specific formation within the Wealden Group are not asserted.",
+        "sources": [
+          {
+            "citation": "Bonsor, Lockwood, Leite, Scott-Murray & Maidment (2023), Monographs of the Palaeontographical Society 177(665):1–63",
+            "url": "https://doi.org/10.1080/02693445.2023.2234156"
+          },
+          {
+            "citation": "Norman (2010), Zootaxa 2489(1):47–66",
+            "url": "https://doi.org/10.11646/zootaxa.2489.1.3"
+          }
+        ]
+      }
+    },
     "Mapusaurus": {
       "period": "Late Cretaceous",
       "age_text": "Cenomanian–Turonian",
@@ -3279,6 +4923,28 @@
           {
             "citation": "Garrido (2010), Revista del Museo Argentino de Ciencias Naturales 12:121–177",
             "url": "https://doi.org/10.22179/revmacn.12.239"
+          }
+        ]
+      }
+    },
+    "Marshosaurus": {
+      "period": "Late Jurassic",
+      "age_text": "Late Jurassic",
+      "countries": ["United States"],
+      "continents": ["North America"],
+      "formations": ["Morrison Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-30",
+        "scope": "Marshosaurus bicentesimus, type specimen (a left ilium) and referred material from the Cleveland-Lloyd Dinosaur Quarry collection, Upper Jurassic Morrison Formation of east-central Utah, United States. Later referrals from Dinosaur National Monument and a stage-level age are not asserted.",
+        "sources": [
+          {
+            "citation": "Madsen (1976), Utah Geology 3(1):51-60",
+            "url": "https://doi.org/10.34191/ug-3-1_51"
+          },
+          {
+            "citation": "Peterson, Warnock, Eberhart, Clawson & Noto (2017), PeerJ 5:e3368",
+            "url": "https://doi.org/10.7717/peerj.3368"
           }
         ]
       }
@@ -3337,6 +5003,28 @@
           {
             "citation": "Griffin, Wynd, Munyikwa, Broderick, Zondo, Tolan, Langer, Nesbitt & Taruvinga (2022), Nature 609(7926):313-319",
             "url": "https://doi.org/10.1038/s41586-022-05133-x"
+          }
+        ]
+      }
+    },
+    "Medusaceratops": {
+      "period": "Late Cretaceous",
+      "age_text": "Campanian",
+      "countries": ["United States"],
+      "continents": ["North America"],
+      "formations": ["Judith River Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-29",
+        "scope": "Medusaceratops lokii from the Mansfield bonebed in the Campanian Judith River Formation of Montana, United States, as revised to a centrosaurine by Chiba et al. (2017). A narrower numerical age is not asserted.",
+        "sources": [
+          {
+            "citation": "Chiba, Ryan, Fanti, Loewen & Evans (2017), Journal of Paleontology 92(2):272–288",
+            "url": "https://doi.org/10.1017/jpa.2017.62"
+          },
+          {
+            "citation": "Loewen et al. (2024), PeerJ 12:e17224",
+            "url": "https://doi.org/10.7717/peerj.17224"
           }
         ]
       }
@@ -3407,6 +5095,24 @@
         ]
       }
     },
+    "Metriacanthosaurus": {
+      "period": "Late Jurassic",
+      "age_text": "Oxfordian",
+      "countries": ["United Kingdom"],
+      "continents": ["Europe"],
+      "formations": ["Oxford Clay Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-30",
+        "scope": "Metriacanthosaurus parkeri, holotype OUMNH J.12144, from the Upper Oxford Clay (part of the Oxford Clay Formation) about 1.5 miles north of Weymouth, Dorset, United Kingdom, dated by an attached Gryphaea dilatata as Lower Oxfordian (Walker 1964). A precise member or ammonite zone is not asserted, and only the stage is given because the exact horizon of the 19th-century find is uncertain.",
+        "sources": [
+          {
+            "citation": "Walker (1964), Philosophical Transactions of the Royal Society of London B 248(744):53-134",
+            "url": "https://doi.org/10.1098/rstb.1964.0009"
+          }
+        ]
+      }
+    },
     "Microraptor": {
       "period": "Early Cretaceous",
       "age_text": "Aptian",
@@ -3447,6 +5153,28 @@
           {
             "citation": "Costa & Mateus (2019), PLOS ONE 14(11):e0224263",
             "url": "https://doi.org/10.1371/journal.pone.0224263"
+          }
+        ]
+      }
+    },
+    "Mochlodon": {
+      "period": "Late Cretaceous",
+      "age_text": "Santonian–Campanian",
+      "countries": ["Hungary", "Austria"],
+      "continents": ["Europe"],
+      "formations": ["Csehbánya Formation", "Grünbach Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-30",
+        "scope": "Mochlodon vorosi from the Santonian Csehbánya Formation at Iharkút, Hungary, and Mochlodon suessi from the lower Campanian Grünbach Formation (Gosau Group) at Muthmannsdorf, Austria. Referrals of Romanian rhabdodontid material to Mochlodon are excluded.",
+        "sources": [
+          {
+            "citation": "Ősi, Prondvai, Butler & Weishampel (2012), PLoS ONE 7(9):e44318",
+            "url": "https://doi.org/10.1371/journal.pone.0044318"
+          },
+          {
+            "citation": "Czepiński & Madzia (2025), Scientific Reports 15:15209",
+            "url": "https://doi.org/10.1038/s41598-025-98083-z"
           }
         ]
       }
@@ -3567,6 +5295,24 @@
           {
             "citation": "Royo-Torres, Cobos, Mocho & Alcalá (2020), Zoological Journal of the Linnean Society 191(1):201-227",
             "url": "https://doi.org/10.1093/zoolinnean/zlaa091"
+          }
+        ]
+      }
+    },
+    "Nasutoceratops": {
+      "period": "Late Cretaceous",
+      "age_text": "Late Campanian",
+      "countries": ["United States"],
+      "continents": ["North America"],
+      "formations": ["Kaiparowits Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-30",
+        "scope": "Nasutoceratops titusi from the middle unit of the upper Campanian Kaiparowits Formation, Grand Staircase-Escalante National Monument, southern Utah, United States (holotype and referred specimens from the same interval). A narrower numerical age is not asserted.",
+        "sources": [
+          {
+            "citation": "Sampson, Lund, Loewen, Farke & Clayton (2013), Proceedings of the Royal Society B 280(1766):20131186",
+            "url": "https://doi.org/10.1098/rspb.2013.1186"
           }
         ]
       }
@@ -3761,6 +5507,24 @@
         ]
       }
     },
+    "Notohypsilophodon": {
+      "period": "Late Cretaceous",
+      "age_text": "Late Cretaceous",
+      "countries": ["Argentina"],
+      "continents": ["South America"],
+      "formations": ["Bajo Barreal Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-29",
+        "scope": "Notohypsilophodon comodorensis from the Bajo Barreal Formation of central Patagonia, Argentina. Ibiricu et al. give a Cenomanian age, but other works give wider ranges for the formation, so only Late Cretaceous is asserted.",
+        "sources": [
+          {
+            "citation": "Ibiricu, Martínez, Luna & Casal (2014), Zootaxa 3786(4):401–422",
+            "url": "https://doi.org/10.11646/zootaxa.3786.4.1"
+          }
+        ]
+      }
+    },
     "Olorotitan": {
       "period": "Late Cretaceous",
       "age_text": "Maastrichtian",
@@ -3779,6 +5543,68 @@
           {
             "citation": "Godefroit, Bolotsky & Bolotsky (2012), Acta Palaeontologica Polonica 57(3):527–560",
             "url": "https://doi.org/10.4202/app.2011.0051"
+          }
+        ]
+      }
+    },
+    "Ornitholestes": {
+      "period": "Late Jurassic",
+      "age_text": "Kimmeridgian–Tithonian",
+      "countries": ["United States"],
+      "continents": ["North America"],
+      "formations": ["Morrison Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-30",
+        "scope": "Ornitholestes hermanni, based on the holotype AMNH 619 from the Upper Jurassic Morrison Formation of Wyoming, United States; the Kimmeridgian–Tithonian age is the range Rauhut (2003) gives for the species. Referrals of other material (including the questionably referred manus and Utah/Colorado occurrences) and a narrower age are not asserted.",
+        "sources": [
+          {
+            "citation": "Rauhut (2003), The interrelationships and evolution of basal theropod dinosaurs. Special Papers in Palaeontology 69:1–213",
+            "url": "https://doi.org/10.5281/zenodo.3382576"
+          }
+        ]
+      }
+    },
+    "Orodromeus": {
+      "period": "Late Cretaceous",
+      "age_text": "Campanian",
+      "countries": ["United States"],
+      "continents": ["North America"],
+      "formations": ["Two Medicine Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-29",
+        "scope": "Orodromeus makelai from the upper Two Medicine Formation of Montana, United States, of Campanian age. A narrower numerical range is not asserted.",
+        "sources": [
+          {
+            "citation": "Horner & Weishampel (1988), Nature 332(6161):256–257",
+            "url": "https://doi.org/10.1038/332256a0"
+          },
+          {
+            "citation": "Boyd (2015), PeerJ 3:e1523",
+            "url": "https://doi.org/10.7717/peerj.1523"
+          }
+        ]
+      }
+    },
+    "Osmakasaurus": {
+      "period": "Early Cretaceous",
+      "age_text": "Early Cretaceous",
+      "countries": ["United States"],
+      "continents": ["North America"],
+      "formations": ["Lakota Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-30",
+        "scope": "Osmakasaurus depressus (formerly Camptosaurus depressus) from the Lakota Formation at Calico Canyon, Black Hills, South Dakota, United States. A stage-level age is not asserted.",
+        "sources": [
+          {
+            "citation": "McDonald (2011), Zootaxa 2783(1):52–68",
+            "url": "https://doi.org/10.11646/zootaxa.2783.1.4"
+          },
+          {
+            "citation": "Boyd & Pagnac (2015), PeerJ 3:e1263",
+            "url": "https://doi.org/10.7717/peerj.1263"
           }
         ]
       }
@@ -3925,6 +5751,64 @@
         ]
       }
     },
+    "Panamericansaurus": {
+      "period": "Late Cretaceous",
+      "age_text": "Campanian–Maastrichtian",
+      "countries": ["Argentina"],
+      "continents": ["South America"],
+      "formations": ["Allen Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-30",
+        "scope": "Panamericansaurus schroederi, holotype MUCPv-417 from the Allen Formation (Malargüe Group) about 3 km west of San Patricio del Chañar, Neuquén Province, Argentina. The original description gives inconsistent ages (Campanian, late Campanian, early Campanian–Maastrichtian) and cites early Maastrichtian to late Campanian–early Maastrichtian ages for the formation, so only the broad Campanian–Maastrichtian range is asserted.",
+        "sources": [
+          {
+            "citation": "Calvo & Porfiri (2010), Brazilian Geographical Journal: Geosciences and Humanities Research Medium 1(1):100–115",
+            "url": "https://seer.ufu.br/index.php/braziliangeojournal/article/view/8170"
+          }
+        ]
+      }
+    },
+    "Panguraptor": {
+      "period": "Early Jurassic",
+      "age_text": "Early Jurassic",
+      "countries": ["China"],
+      "continents": ["Asia"],
+      "formations": ["Lufeng Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-29",
+        "scope": "Panguraptor lufengensis, holotype LFGT-0103 from the Shawan Member of the Lufeng Formation, Lufeng, Yunnan, China. No stage-level age is asserted (the member is undated radiometrically).",
+        "sources": [
+          {
+            "citation": "Zhang, Dong, Wang, You & Wang (2026), Swiss Journal of Palaeontology 145:723–750",
+            "url": "https://doi.org/10.3897/sjp.145.185485"
+          }
+        ]
+      }
+    },
+    "Panoplosaurus": {
+      "period": "Late Cretaceous",
+      "age_text": "Late Campanian",
+      "countries": ["Canada"],
+      "continents": ["North America"],
+      "formations": ["Dinosaur Park Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-29",
+        "scope": "Panoplosaurus mirus from the Dinosaur Park Formation (upper Campanian) of Alberta, Canada, listed in megaherbivore assemblage zone MAZ-1b. Referrals from other formations are not asserted.",
+        "sources": [
+          {
+            "citation": "Mallon (2019), Scientific Reports 9:15447",
+            "url": "https://doi.org/10.1038/s41598-019-51709-5"
+          },
+          {
+            "citation": "Mallon & Anderson (2014), PLoS ONE 9(6):e98605",
+            "url": "https://doi.org/10.1371/journal.pone.0098605"
+          }
+        ]
+      }
+    },
     "Panphagia": {
       "period": "Late Triassic",
       "age_text": "Carnian",
@@ -3983,6 +5867,24 @@
         ]
       }
     },
+    "Paranthodon": {
+      "period": "Early Cretaceous",
+      "age_text": "Early Cretaceous",
+      "countries": ["South Africa"],
+      "continents": ["Africa"],
+      "formations": ["Kirkwood Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-29",
+        "scope": "Paranthodon africanus, holotype NHMUK R47338 from the upper Kirkwood Formation at Bushmans River, Algoa Basin, Eastern Cape Province, South Africa, of early Early Cretaceous age. The possible Berriasian–Valanginian age is given only tentatively by the source and is not asserted.",
+        "sources": [
+          {
+            "citation": "Raven & Maidment (2018), PeerJ 6:e4529",
+            "url": "https://doi.org/10.7717/peerj.4529"
+          }
+        ]
+      }
+    },
     "Parasaurolophus": {
       "period": "Late Cretaceous",
       "age_text": "Late Campanian",
@@ -4001,6 +5903,28 @@
           {
             "citation": "Gates, Evans & Sertich (2021), PeerJ 9:e10669",
             "url": "https://doi.org/10.7717/peerj.10669"
+          }
+        ]
+      }
+    },
+    "Parksosaurus": {
+      "period": "Late Cretaceous",
+      "age_text": "Early Maastrichtian",
+      "countries": ["Canada"],
+      "continents": ["North America"],
+      "formations": ["Horseshoe Canyon Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-29",
+        "scope": "Parksosaurus warreni from the Tolman Member of the Horseshoe Canyon Formation (Edmonton Group) of Alberta, Canada, dated to the lower Maastrichtian. A narrower numerical range is not asserted.",
+        "sources": [
+          {
+            "citation": "Sues, Evans, Galton & Brown (2023), Cretaceous Research 141:105369",
+            "url": "https://doi.org/10.1016/j.cretres.2022.105369"
+          },
+          {
+            "citation": "Boyd (2015), PeerJ 3:e1523",
+            "url": "https://doi.org/10.7717/peerj.1523"
           }
         ]
       }
@@ -4085,6 +6009,24 @@
         ]
       }
     },
+    "Pegomastax": {
+      "period": "Early Jurassic",
+      "age_text": "Early Jurassic",
+      "countries": ["South Africa"],
+      "continents": ["Africa"],
+      "formations": ["Elliot Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-29",
+        "scope": "Pegomastax africanus from the upper section of the Elliot Formation at Voyizane, Transkei (Herschel) District, South Africa. Sereno gives Hettangian–Sinemurian, but the stage age of the upper Elliot Formation is debated, so only Early Jurassic is asserted.",
+        "sources": [
+          {
+            "citation": "Sereno (2012), ZooKeys 226:1–225",
+            "url": "https://doi.org/10.3897/zookeys.226.2840"
+          }
+        ]
+      }
+    },
     "Pelecanimimus": {
       "period": "Early Cretaceous",
       "age_text": "Early Cretaceous",
@@ -4107,6 +6049,24 @@
           {
             "citation": "Calvo-Pérez & Cuesta (2026), Spanish Journal of Palaeontology",
             "url": "https://doi.org/10.7203/sjp.33856"
+          }
+        ]
+      }
+    },
+    "Pentaceratops": {
+      "period": "Late Cretaceous",
+      "age_text": "Late Campanian",
+      "countries": ["United States"],
+      "continents": ["North America"],
+      "formations": ["Fruitland Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-29",
+        "scope": "Pentaceratops sternbergii, holotype AMNH 6325, from the upper Campanian Fruitland Formation of the San Juan Basin, New Mexico, United States (AMNH 1624 and 1625 are referred only as cf. P. sternbergii). Kirtland Formation specimens formerly referred to Pentaceratops and the Canadian species P. aquilonius are excluded.",
+        "sources": [
+          {
+            "citation": "Fowler & Freedman Fowler (2020), PeerJ 8:e9251",
+            "url": "https://doi.org/10.7717/peerj.9251"
           }
         ]
       }
@@ -4151,6 +6111,46 @@
         ]
       }
     },
+    "Pinacosaurus": {
+      "period": "Late Cretaceous",
+      "age_text": "Campanian",
+      "countries": ["Mongolia"],
+      "continents": ["Asia"],
+      "formations": ["Djadokhta Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-30",
+        "scope": "Pinacosaurus grangeri, holotype AMNH 6523 from the Djadokhta Formation at Shabarakh Usu (Flaming Cliffs), Mongolia, a formation Hill et al. (2003) call Middle Campanian. Chinese material (Bayan Mandahu, P. mephistocephalus) and a narrower age are deliberately not asserted.",
+        "sources": [
+          {
+            "citation": "Hill, Witmer & Norell (2003), American Museum Novitates 3395:1–29",
+            "url": "https://doi.org/10.1206/0003-0082(2003)395<0001:ANSOPG>2.0.CO;2"
+          }
+        ]
+      }
+    },
+    "Pisanosaurus": {
+      "period": "Late Triassic",
+      "age_text": "Late Carnian",
+      "countries": ["Argentina"],
+      "continents": ["South America"],
+      "formations": ["Ischigualasto Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-29",
+        "scope": "Pisanosaurus mertii, holotype PVL 2577 from the Ischigualasto Formation at Hoyada del Cerro Las Lajas, La Rioja Province, Argentina, constrained to ca. 229 Ma (latest Carnian). Its ornithischian versus non-dinosaurian dinosauriform affinity is debated and is not asserted.",
+        "sources": [
+          {
+            "citation": "Desojo et al. (2020), Scientific Reports 10:12782",
+            "url": "https://doi.org/10.1038/s41598-020-67854-1"
+          },
+          {
+            "citation": "Agnolín & Rozadilla (2018), Journal of Systematic Palaeontology 16(10):853–879",
+            "url": "https://doi.org/10.1080/14772019.2017.1352623"
+          }
+        ]
+      }
+    },
     "Plateosaurus": {
       "period": "Late Triassic",
       "age_text": "Norian",
@@ -4173,6 +6173,28 @@
         ]
       }
     },
+    "Polacanthus": {
+      "period": "Early Cretaceous",
+      "age_text": "Barremian",
+      "countries": ["United Kingdom"],
+      "continents": ["Europe"],
+      "formations": ["Wessex Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-29",
+        "scope": "Polacanthus foxii, known with confidence only from the holotype NHMUK R175 from the Barremian Wessex Formation of the Isle of Wight, England. Referred specimens (including the Valanginian Bexhill skeleton), Spanish material and North American referrals are deliberately excluded.",
+        "sources": [
+          {
+            "citation": "Raven, Barrett, Pond & Maidment (2020), Journal of Vertebrate Paleontology 40(4):e1826956",
+            "url": "https://doi.org/10.1080/02724634.2020.1826956"
+          },
+          {
+            "citation": "Kirkland, Alcalá, Loewen, Espílez, Mampel & Wiersma (2013), PLoS ONE 8(12):e80405",
+            "url": "https://doi.org/10.1371/journal.pone.0080405"
+          }
+        ]
+      }
+    },
     "Potamornis": {
       "period": "Late Cretaceous",
       "age_text": "Late Cretaceous",
@@ -4191,6 +6213,82 @@
           {
             "citation": "Bell & Chiappe (2020), Life 10(5):62",
             "url": "https://doi.org/10.3390/life10050062"
+          }
+        ]
+      }
+    },
+    "Powellvenator": {
+      "period": "Late Triassic",
+      "age_text": "Norian",
+      "countries": ["Argentina"],
+      "continents": ["South America"],
+      "formations": ["Los Colorados Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-29",
+        "scope": "Powellvenator podocitus from the middle Norian Los Colorados Formation of the Ischigualasto-Villa Unión Basin, northwestern Argentina. A numerical age is not asserted.",
+        "sources": [
+          {
+            "citation": "Ezcurra (2017), Ameghiniana 54(5):506-538",
+            "url": "https://doi.org/10.5710/AMGH.04.08.2017.3100"
+          }
+        ]
+      }
+    },
+    "Prenoceratops": {
+      "period": "Late Cretaceous",
+      "age_text": "Campanian",
+      "countries": ["United States"],
+      "continents": ["North America"],
+      "formations": ["Two Medicine Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-30",
+        "scope": "Prenoceratops pieganensis from a bonebed in the upper Two Medicine Formation (Campanian) of Montana, United States. Material reported from the Oldman Formation of Alberta is deliberately excluded.",
+        "sources": [
+          {
+            "citation": "Chinnery (2004), Journal of Vertebrate Paleontology 24(3):572-590",
+            "url": "https://doi.org/10.1671/0272-4634(2004)024[0572:DOPPGE]2.0.CO;2"
+          },
+          {
+            "citation": "Arbour & Evans (2019), PeerJ 7:e7926",
+            "url": "https://doi.org/10.7717/peerj.7926"
+          }
+        ]
+      }
+    },
+    "Procompsognathus": {
+      "period": "Late Triassic",
+      "age_text": "Norian",
+      "countries": ["Germany"],
+      "continents": ["Europe"],
+      "formations": ["Löwenstein Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-29",
+        "scope": "Procompsognathus triassicus, holotype partial postcranial skeleton SMNS 12591 from the Middle Stubensandstein of the Löwenstein Formation at the Weisser Steinbruch near Pfaffenhofen, Baden-Württemberg, Germany, of Norian age. Cranial material historically assigned to the species does not belong to it and is excluded.",
+        "sources": [
+          {
+            "citation": "Sues & Schoch (2025), Fossil Record 28(2):411-483",
+            "url": "https://doi.org/10.3897/fr.28.164405"
+          }
+        ]
+      }
+    },
+    "Prosaurolophus": {
+      "period": "Late Cretaceous",
+      "age_text": "Campanian",
+      "countries": ["Canada", "United States"],
+      "continents": ["North America"],
+      "formations": ["Dinosaur Park Formation", "Two Medicine Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-30",
+        "scope": "Prosaurolophus maximus from the Dinosaur Park Formation of Alberta, Canada, plus the Two Medicine Formation material of Montana, United States, originally named P. blackfeetensis (both Campanian). Whether P. blackfeetensis is a distinct species or a synonym of P. maximus is not asserted.",
+        "sources": [
+          {
+            "citation": "McGarrity, Campione & Evans (2013), Zoological Journal of the Linnean Society 167(4):531–568",
+            "url": "https://doi.org/10.1111/zoj.12009"
           }
         ]
       }
@@ -4239,6 +6337,28 @@
           {
             "citation": "Napoli et al. (2019), American Museum Novitates 3932:1–36",
             "url": "https://doi.org/10.1206/3932.1"
+          }
+        ]
+      }
+    },
+    "Qianjiangsaurus": {
+      "period": "Late Cretaceous",
+      "age_text": "Late Cretaceous",
+      "countries": ["China"],
+      "continents": ["Asia"],
+      "formations": ["Zhengyang Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-30",
+        "scope": "Qianjiangsaurus changshengi, holotype CLGRP V00016 and referred skull CIP V0002 from the uppermost Zhengyang Formation, Qianjiang District, Chongqing, China. The approximately 84 Ma age, based on unpublished data, is not asserted as a stage.",
+        "sources": [
+          {
+            "citation": "Dai, Ma, Xiong, Lin, Zeng, Tan, Wang, Zhang & Xing (2025), Cretaceous Research 166:105995",
+            "url": "https://doi.org/10.1016/j.cretres.2024.105995"
+          },
+          {
+            "citation": "Ma, Ma, Tan, Chen, Lin, Xiao, Dai, Wei, Mallon, Wang, Yao, Zou & Xing (2026), Biology 15(8):615",
+            "url": "https://doi.org/10.3390/biology15080615"
           }
         ]
       }
@@ -4399,6 +6519,28 @@
         ]
       }
     },
+    "Ratchasimasaurus": {
+      "period": "Early Cretaceous",
+      "age_text": "Early Cretaceous",
+      "countries": ["Thailand"],
+      "continents": ["Asia"],
+      "formations": ["Khok Kruat Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-30",
+        "scope": "Ratchasimasaurus suranareae, known only from the holotype left dentary NRRU-A2064 from the Khok Kruat Formation, Nakhon Ratchasima Province, Thailand. The traditionally accepted Aptian age of the formation is not asserted as a stage because it rests on indirect biostratigraphic evidence.",
+        "sources": [
+          {
+            "citation": "Shibata, Jintasakul & Azuma (2011), Acta Geologica Sinica (English Edition) 85(5):969–976",
+            "url": "https://doi.org/10.1111/j.1755-6724.2011.00530.x"
+          },
+          {
+            "citation": "Shibata, Jintasakul, Azuma & You (2015), PLoS ONE 10(12):e0145904",
+            "url": "https://doi.org/10.1371/journal.pone.0145904"
+          }
+        ]
+      }
+    },
     "Rebbachisaurus": {
       "period": "Late Cretaceous",
       "age_text": "Cenomanian",
@@ -4417,6 +6559,42 @@
           {
             "citation": "Ibrahim et al. (2020), ZooKeys 928:1–216",
             "url": "https://doi.org/10.3897/zookeys.928.47517"
+          }
+        ]
+      }
+    },
+    "Regaliceratops": {
+      "period": "Late Cretaceous",
+      "age_text": "Maastrichtian",
+      "countries": ["Canada"],
+      "continents": ["North America"],
+      "formations": ["St. Mary River Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-29",
+        "scope": "Regaliceratops peterhewsi from the uppermost St. Mary River Formation (Maastrichtian) of southwestern Alberta, Canada. An early/late Maastrichtian subdivision is not asserted.",
+        "sources": [
+          {
+            "citation": "Brown & Henderson (2015), Current Biology 25(12):1641–1648",
+            "url": "https://doi.org/10.1016/j.cub.2015.04.041"
+          }
+        ]
+      }
+    },
+    "Rhinorex": {
+      "period": "Late Cretaceous",
+      "age_text": "Campanian",
+      "countries": ["United States"],
+      "continents": ["North America"],
+      "formations": ["Neslen Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-30",
+        "scope": "Rhinorex condrupus from the Upper Cretaceous Neslen Formation of central Utah, United States, described from the Campanian (estuarine sediments dated at approximately 75 Ma). A narrower stage subdivision is not asserted.",
+        "sources": [
+          {
+            "citation": "Gates & Scheetz (2014), Journal of Systematic Palaeontology 13(8):711–725",
+            "url": "https://doi.org/10.1080/14772019.2014.950614"
           }
         ]
       }
@@ -4479,6 +6657,28 @@
           {
             "citation": "Souza-Júnior et al. (2023), Papéis Avulsos de Zoologia 63:e202363019",
             "url": "https://doi.org/10.11606/1807-0205/2023.63.019"
+          }
+        ]
+      }
+    },
+    "Saichania": {
+      "period": "Late Cretaceous",
+      "age_text": "Late Cretaceous",
+      "countries": ["Mongolia"],
+      "continents": ["Asia"],
+      "formations": ["Barun Goyot Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-30",
+        "scope": "Saichania chulsanensis, holotype MPC 100/151 from Khulsan, and referred material from the Baruungoyot (Barun Goyot) Formation of the Gobi Desert, Mongolia, to which the genus appears restricted. A stage-level age is not asserted because the formation's age is debated.",
+        "sources": [
+          {
+            "citation": "Arbour, Lech-Hernes, Guldberg, Hurum & Currie (2013), Acta Palaeontologica Polonica 58(1):55-64",
+            "url": "https://doi.org/10.4202/app.2011.0081"
+          },
+          {
+            "citation": "Carpenter, Hayashi, Kobayashi, Maryańska, Barsbold, Sato & Obata (2011), Palaeontographica Abteilung A 294(1-3):1-61",
+            "url": "https://doi.org/10.1127/pala/294/2011/1"
           }
         ]
       }
@@ -4555,6 +6755,24 @@
           {
             "citation": "Rowe, Sues & Reisz (2011; online 2010), Proceedings of the Royal Society B 278(1708):1044-1053",
             "url": "https://doi.org/10.1098/rspb.2010.1867"
+          }
+        ]
+      }
+    },
+    "Sarcosaurus": {
+      "period": "Early Jurassic",
+      "age_text": "Early Jurassic",
+      "countries": ["United Kingdom"],
+      "continents": ["Europe"],
+      "formations": ["Scunthorpe Mudstone Formation", "Blue Lias Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-29",
+        "scope": "Sarcosaurus woodi, holotype from the bucklandi Zone of the Scunthorpe Mudstone Formation (lowermost Sinemurian) at Barrow upon Soar, Leicestershire, with referred specimens from the Blue Lias Formation (upper Hettangian and lowermost Sinemurian) of Wilmcote, Warwickshire, England. 'S. andrewsi' is treated as a junior synonym and the genus's exact phylogenetic position is not asserted.",
+        "sources": [
+          {
+            "citation": "Ezcurra, Butler, Maidment, Sansom, Meade & Radley (2021), Zoological Journal of the Linnean Society 191(1):113-149",
+            "url": "https://doi.org/10.1093/zoolinnean/zlaa054"
           }
         ]
       }
@@ -4675,6 +6893,24 @@
         ]
       }
     },
+    "Segisaurus": {
+      "period": "Early Jurassic",
+      "age_text": "Early Jurassic",
+      "countries": ["United States"],
+      "continents": ["North America"],
+      "formations": ["Navajo Sandstone"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-29",
+        "scope": "Segisaurus halli, known only from the holotype from the Navajo Sandstone of Arizona. No stage-level age is asserted.",
+        "sources": [
+          {
+            "citation": "Carrano, Hutchinson & Sampson (2005), Journal of Vertebrate Paleontology 25(4):835–849",
+            "url": "https://doi.org/10.1671/0272-4634(2005)025[0835:NIOSHA]2.0.CO;2"
+          }
+        ]
+      }
+    },
     "Segnosaurus": {
       "period": "Late Cretaceous",
       "age_text": "Late Cretaceous",
@@ -4693,6 +6929,28 @@
         ]
       }
     },
+    "Shantungosaurus": {
+      "period": "Late Cretaceous",
+      "age_text": "Late Cretaceous",
+      "countries": ["China"],
+      "continents": ["Asia"],
+      "formations": ["Wangshi Group"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-30",
+        "scope": "Shantungosaurus giganteus from the Upper Cretaceous Wangshi Group of Zhucheng (with some elements from Laiyang), Shandong Province, China. A formation within the group (Xingezhuang vs Hongtuya is reported inconsistently) and a stage-level age are not asserted.",
+        "sources": [
+          {
+            "citation": "Zhang, Wang, Wang, Jiang, Cheng, Li & Qiu (2019), Anais da Academia Brasileira de Ciências 91(suppl 2)",
+            "url": "https://doi.org/10.1590/0001-3765201720160920"
+          },
+          {
+            "citation": "Xing, Zhao, Wang, Li, Chen, Mallon, Zhang & Xu (2014), Acta Geologica Sinica (English Edition) 88(6):1623–1652",
+            "url": "https://doi.org/10.1111/1755-6724.12334"
+          }
+        ]
+      }
+    },
     "Siats": {
       "period": "Late Cretaceous",
       "age_text": "Cenomanian",
@@ -4707,6 +6965,46 @@
           {
             "citation": "Zanno & Makovicky (2013), Nature Communications 4:2827",
             "url": "https://doi.org/10.1038/ncomms3827"
+          }
+        ]
+      }
+    },
+    "Sierraceratops": {
+      "period": "Late Cretaceous",
+      "age_text": "Campanian–Maastrichtian",
+      "countries": ["United States"],
+      "continents": ["North America"],
+      "formations": ["Hall Lake Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-29",
+        "scope": "Sierraceratops turneri from the Hall Lake Formation of south-central New Mexico, United States, dated by the describing authors as latest Campanian–Maastrichtian. A narrower stage or numerical age is not asserted.",
+        "sources": [
+          {
+            "citation": "Dalman, Lucas, Jasinski & Longrich (2022), Cretaceous Research 130:105034",
+            "url": "https://doi.org/10.1016/j.cretres.2021.105034"
+          }
+        ]
+      }
+    },
+    "Sinoceratops": {
+      "period": "Late Cretaceous",
+      "age_text": "Late Cretaceous",
+      "countries": ["China"],
+      "continents": ["Asia"],
+      "formations": ["Wangshi Group"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-30",
+        "scope": "Sinoceratops zhuchengensis from bone-beds of the Upper Cretaceous Wangshi Group at the Zangjiazhuang locality, Zhucheng, Shandong Province, China. A formation within the group and a stage-level age are not asserted.",
+        "sources": [
+          {
+            "citation": "Xu, Wang, Zhao & Li (2010), Chinese Science Bulletin 55(16):1631-1635",
+            "url": "https://doi.org/10.1007/s11434-009-3614-5"
+          },
+          {
+            "citation": "He, Makovicky, Wang, Chen, Sullivan, Han & Xu (2015), PLOS ONE 10(12):e0144148",
+            "url": "https://doi.org/10.1371/journal.pone.0144148"
           }
         ]
       }
@@ -4773,6 +7071,32 @@
           {
             "citation": "Smithwick et al. (2017), Current Biology 27(21):3337–3343",
             "url": "https://doi.org/10.1016/j.cub.2017.09.032"
+          }
+        ]
+      }
+    },
+    "Sinosaurus": {
+      "period": "Early Jurassic",
+      "age_text": "Early Jurassic",
+      "countries": ["China"],
+      "continents": ["Asia"],
+      "formations": ["Lufeng Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-30",
+        "scope": "Sinosaurus triassicus (the type species) from the Lower Jurassic Lufeng Formation (formerly called the Lower Lufeng Formation) of Lufeng, Yunnan, China, including a referred skull found near the holotype locality. A stage-level age is not asserted, and the referral of other crested theropod material (e.g. 'Dilophosaurus sinensis') is not asserted.",
+        "sources": [
+          {
+            "citation": "Zhang, Wang & You (2023), Historical Biology 36(4):857–871",
+            "url": "https://doi.org/10.1080/08912963.2023.2190760"
+          },
+          {
+            "citation": "Xing, Bell, Rothschild, Ran, Zhang, Dong, Zhang & Currie (2013), Chinese Science Bulletin 58(16):1931–1935",
+            "url": "https://doi.org/10.1007/s11434-013-5765-7"
+          },
+          {
+            "citation": "Zhang, You, Wang & Chatterjee (2018), Scientific Reports 8:13464",
+            "url": "https://doi.org/10.1038/s41598-018-31874-9"
           }
         ]
       }
@@ -4883,6 +7207,28 @@
         ]
       }
     },
+    "Stegoceras": {
+      "period": "Late Cretaceous",
+      "age_text": "Campanian",
+      "countries": ["Canada"],
+      "continents": ["North America"],
+      "formations": ["Dinosaur Park Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-29",
+        "scope": "Stegoceras validum from the Belly River Group of Alberta, Canada, with all specimens with reasonably precise locality data (including the type locality) from the Campanian Dinosaur Park Formation. Possible Oldman Formation provenance of historical specimens and other species such as S. novomexicanum are not asserted.",
+        "sources": [
+          {
+            "citation": "Schott, Evans, Goodwin, Horner, Brown & Longrich (2011), PLoS ONE 6(6):e21092",
+            "url": "https://doi.org/10.1371/journal.pone.0021092"
+          },
+          {
+            "citation": "Sullivan (2003), Journal of Vertebrate Paleontology 23(1):181–207",
+            "url": "https://doi.org/10.1671/0272-4634(2003)23[181:ROTDSL]2.0.CO;2"
+          }
+        ]
+      }
+    },
     "Stegosaurus": {
       "period": "Late Jurassic",
       "age_text": "Kimmeridgian–Tithonian",
@@ -4919,6 +7265,24 @@
           {
             "citation": "van der Reest & Currie (2017), Canadian Journal of Earth Sciences 54(9):919-935",
             "url": "https://doi.org/10.1139/cjes-2017-0031"
+          }
+        ]
+      }
+    },
+    "Stenopelix": {
+      "period": "Early Cretaceous",
+      "age_text": "Early Cretaceous",
+      "countries": ["Germany"],
+      "continents": ["Europe"],
+      "formations": ["Obernkirchen Sandstone"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-30",
+        "scope": "Stenopelix valdensis, holotype GZG 741/2 from the Obernkirchen Sandstone (Berriasian) near Bückeburg, Lower Saxony, Germany. Its placement within Marginocephalia is left open, as in the source.",
+        "sources": [
+          {
+            "citation": "Butler & Sullivan (2009), Acta Palaeontologica Polonica 54(1):21–34",
+            "url": "https://doi.org/10.4202/app.2009.0104"
           }
         ]
       }
@@ -5025,6 +7389,28 @@
         ]
       }
     },
+    "Talarurus": {
+      "period": "Late Cretaceous",
+      "age_text": "Late Cretaceous",
+      "countries": ["Mongolia"],
+      "continents": ["Asia"],
+      "formations": ["Bayanshiree Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-29",
+        "scope": "Talarurus plicatospineus from the Bayanshiree (Bayn Shire) Formation of Mongolia, given as Cenomanian–Santonian by the cited source. A narrower age (e.g. Cenomanian–Turonian from caliche U–Pb dating) is not asserted.",
+        "sources": [
+          {
+            "citation": "Park, Lee, Currie, Ryan, Bell, Sissons, Koppelhus, Barsbold, Lee & Kim (2021), Scientific Reports 11:4101",
+            "url": "https://doi.org/10.1038/s41598-021-83568-4"
+          },
+          {
+            "citation": "Park, Lee, Currie, Kobayashi, Koppelhus, Barsbold, Mateus, Lee & Kim (2020), Cretaceous Research 108:104340",
+            "url": "https://doi.org/10.1016/j.cretres.2019.104340"
+          }
+        ]
+      }
+    },
     "Talos": {
       "period": "Late Cretaceous",
       "age_text": "Late Campanian",
@@ -5101,6 +7487,46 @@
         ]
       }
     },
+    "Tarchia": {
+      "period": "Late Cretaceous",
+      "age_text": "Late Cretaceous",
+      "countries": ["Mongolia"],
+      "continents": ["Asia"],
+      "formations": ["Baruungoyot Formation", "Nemegt Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-29",
+        "scope": "Tarchia kielanae from the Baruungoyot Formation and Tarchia teresae and Tarchia tumanovae from the Nemegt Formation of Mongolia. Species-level taxonomy (including the status of T. gigantea and Minotaurasaurus) and a stage-level age are deliberately not asserted.",
+        "sources": [
+          {
+            "citation": "Park, Lee, Currie, Ryan, Bell, Sissons, Koppelhus, Barsbold, Lee & Kim (2021), Scientific Reports 11:4101",
+            "url": "https://doi.org/10.1038/s41598-021-83568-4"
+          },
+          {
+            "citation": "Park, Lee, Kobayashi, Jacobs, Barsbold, Lee, Kim, Song & Polcyn (2021), Scientific Reports 11:22928",
+            "url": "https://doi.org/10.1038/s41598-021-02273-4"
+          }
+        ]
+      }
+    },
+    "Tatankacephalus": {
+      "period": "Early Cretaceous",
+      "age_text": "Early Cretaceous",
+      "countries": ["United States"],
+      "continents": ["North America"],
+      "formations": ["Cloverly Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-29",
+        "scope": "Tatankacephalus cooneyorum from the Lower Cretaceous Cloverly Formation of central Montana, United States. No stage is asserted, and its family placement (ankylosaurid vs. nodosaurid) is not addressed.",
+        "sources": [
+          {
+            "citation": "Parsons & Parsons (2009), Canadian Journal of Earth Sciences 46(10):721–738",
+            "url": "https://doi.org/10.1139/e09-045"
+          }
+        ]
+      }
+    },
     "Tawa": {
       "period": "Late Triassic",
       "age_text": "Late Triassic",
@@ -5115,6 +7541,28 @@
           {
             "citation": "Nesbitt, Smith, Irmis, Turner, Downs & Norell (2009), Science 326(5959):1530-1533",
             "url": "https://doi.org/10.1126/science.1180350"
+          }
+        ]
+      }
+    },
+    "Telmatosaurus": {
+      "period": "Late Cretaceous",
+      "age_text": "Maastrichtian",
+      "countries": ["Romania"],
+      "continents": ["Europe"],
+      "formations": ["Sânpetru Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-30",
+        "scope": "Telmatosaurus transsylvanicus from the Maastrichtian Sânpetru (Sînpetru) Formation of the Haţeg Basin, Romania, including the referred lower jaws LPB (FGGUB) R.1305 from the Sibişel valley. Other Haţeg Basin units and isolated or tentatively referred specimens are deliberately not listed.",
+        "sources": [
+          {
+            "citation": "Dumbravă, Rothschild, Weishampel, Csiki-Sava, Andrei, Acheson & Codrea (2016), Scientific Reports 6:29271",
+            "url": "https://doi.org/10.1038/srep29271"
+          },
+          {
+            "citation": "Augustin, Dumbravă, Bastiaans & Csiki-Sava (2023), PalZ 97(1):129–145",
+            "url": "https://doi.org/10.1007/s12542-022-00621-x"
           }
         ]
       }
@@ -5217,6 +7665,24 @@
         ]
       }
     },
+    "Tlatolophus": {
+      "period": "Late Cretaceous",
+      "age_text": "Late Campanian",
+      "countries": ["Mexico"],
+      "continents": ["North America"],
+      "formations": ["Cerro del Pueblo Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-30",
+        "scope": "Tlatolophus galorum from the upper Campanian Cerro del Pueblo Formation of Coahuila, northern Mexico. A narrower numerical age is not asserted.",
+        "sources": [
+          {
+            "citation": "Ramírez Velasco et al. (2021), Cretaceous Research 126:104884",
+            "url": "https://doi.org/10.1016/j.cretres.2021.104884"
+          }
+        ]
+      }
+    },
     "Tongtianlong": {
       "period": "Late Cretaceous",
       "age_text": "Maastrichtian",
@@ -5231,6 +7697,28 @@
           {
             "citation": "Lü, Chen, Brusatte, Zhu & Shen (2016), Scientific Reports 6:35780",
             "url": "https://doi.org/10.1038/srep35780"
+          }
+        ]
+      }
+    },
+    "Torosaurus": {
+      "period": "Late Cretaceous",
+      "age_text": "Late Maastrichtian",
+      "countries": ["United States"],
+      "continents": ["North America"],
+      "formations": ["Lance Formation", "Hell Creek Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-30",
+        "scope": "Torosaurus latus, including the holotype YPM 1830 from the Lance Formation of Wyoming and specimens from the Hell Creek Formation of Montana and South Dakota, United States. The possible Frenchman Formation (Saskatchewan) specimen, other tentative referrals, 'T.' utahensis, and the proposed synonymy with Triceratops are not asserted.",
+        "sources": [
+          {
+            "citation": "McDonald, Campbell & Thomas (2016), PLOS ONE 11(3):e0151453",
+            "url": "https://doi.org/10.1371/journal.pone.0151453"
+          },
+          {
+            "citation": "Longrich & Field (2012), PLoS ONE 7(2):e32623",
+            "url": "https://doi.org/10.1371/journal.pone.0032623"
           }
         ]
       }
@@ -5323,6 +7811,64 @@
         ]
       }
     },
+    "Tsintaosaurus": {
+      "period": "Late Cretaceous",
+      "age_text": "Campanian",
+      "countries": ["China"],
+      "continents": ["Asia"],
+      "formations": ["Jingangkou Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-30",
+        "scope": "Tsintaosaurus spinorhinus from the Jingangkou Formation (Wangshi Group) near Chingkankou, south of Laiyang, Shandong Province, China. The 'Lower Campanian' refinement given by Prieto-Márquez & Wagner is not asserted, and material formerly referred to Tanius is excluded.",
+        "sources": [
+          {
+            "citation": "Prieto-Márquez & Wagner (2013), PLoS ONE 8(11):e82268",
+            "url": "https://doi.org/10.1371/journal.pone.0082268"
+          }
+        ]
+      }
+    },
+    "Turanoceratops": {
+      "period": "Late Cretaceous",
+      "age_text": "Turonian",
+      "countries": ["Uzbekistan"],
+      "continents": ["Asia"],
+      "formations": ["Bissekty Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-30",
+        "scope": "Turanoceratops tardabilis from the Bissekty Formation (Turonian) at Dzharakuduk, central Kyzylkum Desert, Uzbekistan. The braincase once referred to it (now titanosaurian) is excluded, and its ceratopsid status is not asserted.",
+        "sources": [
+          {
+            "citation": "Sues & Averianov (2009), Naturwissenschaften 96(5):645–652",
+            "url": "https://doi.org/10.1007/s00114-009-0518-9"
+          },
+          {
+            "citation": "Sues, Averianov, Ridgely & Witmer (2015), Journal of Vertebrate Paleontology 35(1):e889145",
+            "url": "https://doi.org/10.1080/02724634.2014.889145"
+          }
+        ]
+      }
+    },
+    "Tylocephale": {
+      "period": "Late Cretaceous",
+      "age_text": "Late Cretaceous",
+      "countries": ["Mongolia"],
+      "continents": ["Asia"],
+      "formations": ["Barun Goyot Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-29",
+        "scope": "Tylocephale gilmorei, known only from the holotype incomplete skull Z. Pal. MgD-I/105 from the Barun Goyot Formation at Khulsan, Gobi Desert, Mongolia. The source considers the formation probably late Campanian but possibly early Maastrichtian, so only Late Cretaceous is asserted.",
+        "sources": [
+          {
+            "citation": "Sullivan (2006), New Mexico Museum of Natural History and Science Bulletin 35:347-366",
+            "url": "https://web.archive.org/web/20070927214216/http://www.robertmsullivanphd.com/uploads/130_Sullivan__2006__-Pachycephalosauridae.pdf"
+          }
+        ]
+      }
+    },
     "Tyrannosaurus": {
       "period": "Late Cretaceous",
       "age_text": "Late Maastrichtian",
@@ -5349,6 +7895,32 @@
           {
             "citation": "Sampson & Loewen (2005), Journal of Vertebrate Paleontology 25(2):469–472",
             "url": "https://doi.org/10.1671/0272-4634(2005)025[0469:TRFTUC]2.0.CO;2"
+          }
+        ]
+      }
+    },
+    "Tyrannotitan": {
+      "period": "Early Cretaceous",
+      "age_text": "Albian",
+      "countries": ["Argentina"],
+      "continents": ["South America"],
+      "formations": ["Cerro Barcino Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-30",
+        "scope": "Tyrannotitan chubutensis from the upper Cerro Castaño Member of the Cerro Barcino Formation (Chubut Group) at Estancia La Juanita, near Paso de Indios, Chubut Province, Argentina; U-Pb dating by Krause et al. (2020) confines the Cerro Castaño Member largely to the Albian. The Aptian age of the original description is superseded and not asserted.",
+        "sources": [
+          {
+            "citation": "Novas, de Valais, Vickers-Rich & Rich (2005), Naturwissenschaften 92(5):226-230",
+            "url": "https://doi.org/10.1007/s00114-005-0623-3"
+          },
+          {
+            "citation": "Canale, Novas & Pol (2015), Historical Biology 27(1):1-32",
+            "url": "https://doi.org/10.1080/08912963.2013.861830"
+          },
+          {
+            "citation": "Krause et al. (2020), Gondwana Research 80:33-49",
+            "url": "https://doi.org/10.1016/j.gr.2019.10.005"
           }
         ]
       }
@@ -5405,6 +7977,46 @@
         ]
       }
     },
+    "Unescoceratops": {
+      "period": "Late Cretaceous",
+      "age_text": "Campanian",
+      "countries": ["Canada"],
+      "continents": ["North America"],
+      "formations": ["Dinosaur Park Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-30",
+        "scope": "Unescoceratops koppelhusae from the lower Dinosaur Park Formation (Campanian) of Alberta, Canada. A numerical age is not asserted.",
+        "sources": [
+          {
+            "citation": "Ryan, Evans, Currie, Brown & Brinkman (2012), Cretaceous Research 35:69-80",
+            "url": "https://doi.org/10.1016/j.cretres.2011.11.018"
+          },
+          {
+            "citation": "Arbour & Evans (2019), PeerJ 7:e7926",
+            "url": "https://doi.org/10.7717/peerj.7926"
+          }
+        ]
+      }
+    },
+    "Utahceratops": {
+      "period": "Late Cretaceous",
+      "age_text": "Late Campanian",
+      "countries": ["United States"],
+      "continents": ["North America"],
+      "formations": ["Kaiparowits Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-29",
+        "scope": "Utahceratops gettyi from the late Campanian Kaiparowits Formation, Grand Staircase-Escalante National Monument, southern Utah, United States. A narrower numerical range is not asserted.",
+        "sources": [
+          {
+            "citation": "Sampson, Loewen, Farke, Roberts, Forster, Smith & Titus (2010), PLoS ONE 5(9):e12292",
+            "url": "https://doi.org/10.1371/journal.pone.0012292"
+          }
+        ]
+      }
+    },
     "Utahraptor": {
       "period": "Early Cretaceous",
       "age_text": "Early Cretaceous",
@@ -5423,6 +8035,28 @@
           {
             "citation": "Joeckel et al. (2023), Geosciences 13(2):32",
             "url": "https://doi.org/10.3390/geosciences13020032"
+          }
+        ]
+      }
+    },
+    "Vagaceratops": {
+      "period": "Late Cretaceous",
+      "age_text": "Late Campanian",
+      "countries": ["Canada"],
+      "continents": ["North America"],
+      "formations": ["Dinosaur Park Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-29",
+        "scope": "Vagaceratops irvinensis (originally Chasmosaurus irvinensis) from the upper part of the Dinosaur Park Formation, late Campanian, of Alberta, Canada. A numerical age is not asserted.",
+        "sources": [
+          {
+            "citation": "Holmes, Forster, Ryan & Shepherd (2001), Canadian Journal of Earth Sciences 38(10):1423–1438",
+            "url": "https://doi.org/10.1139/e01-036"
+          },
+          {
+            "citation": "Sampson, Loewen, Farke, Roberts, Forster, Smith & Titus (2010), PLoS ONE 5(9):e12292",
+            "url": "https://doi.org/10.1371/journal.pone.0012292"
           }
         ]
       }
@@ -5529,6 +8163,24 @@
         ]
       }
     },
+    "Xenoceratops": {
+      "period": "Late Cretaceous",
+      "age_text": "Campanian",
+      "countries": ["Canada"],
+      "continents": ["North America"],
+      "formations": ["Foremost Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-30",
+        "scope": "Xenoceratops foremostensis (holotype CMN 53282) from the middle Campanian Foremost Formation of Alberta, Canada. A numerical age and member-level stratigraphy are not asserted.",
+        "sources": [
+          {
+            "citation": "Ryan, Evans & Shepherd (2012), Canadian Journal of Earth Sciences 49(10):1251-1262",
+            "url": "https://doi.org/10.1139/e2012-056"
+          }
+        ]
+      }
+    },
     "Xenoposeidon": {
       "period": "Early Cretaceous",
       "age_text": "Berriasian–Valanginian",
@@ -5605,6 +8257,42 @@
         ]
       }
     },
+    "Xuwulong": {
+      "period": "Early Cretaceous",
+      "age_text": "Early Cretaceous",
+      "countries": ["China"],
+      "continents": ["Asia"],
+      "formations": ["Xinminpu Group"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-30",
+        "scope": "Xuwulong yueluni, known from the holotype articulated skeleton from the Early Cretaceous Xinminpu Group of the Yujingzi Basin, Jiuquan area, Gansu Province, China. A stage-level age is not asserted.",
+        "sources": [
+          {
+            "citation": "You, Li & Liu (2011), Acta Geologica Sinica (English Edition) 85(1):51–57",
+            "url": "https://doi.org/10.1111/j.1755-6724.2011.00377.x"
+          }
+        ]
+      }
+    },
+    "Yamatosaurus": {
+      "period": "Late Cretaceous",
+      "age_text": "Early Maastrichtian",
+      "countries": ["Japan"],
+      "continents": ["Asia"],
+      "formations": ["Kita-ama Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-30",
+        "scope": "Yamatosaurus izanagii from the upper Kita-ama Formation (Izumi Group) at Yura Town, Sumoto City, Awaji Island, Hyogo Prefecture, Japan, dated to the early Maastrichtian (71.94–71.69 Ma). No other occurrences are asserted.",
+        "sources": [
+          {
+            "citation": "Kobayashi, Takasaki, Kubota & Fiorillo (2021), Scientific Reports 11:8547",
+            "url": "https://doi.org/10.1038/s41598-021-87719-5"
+          }
+        ]
+      }
+    },
     "Yixianornis": {
       "period": "Early Cretaceous",
       "age_text": "Early Cretaceous",
@@ -5641,6 +8329,32 @@
         ]
       }
     },
+    "Yunnanosaurus": {
+      "period": "Early Jurassic",
+      "age_text": "Early Jurassic",
+      "countries": ["China"],
+      "continents": ["Asia"],
+      "formations": ["Lufeng Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-30",
+        "scope": "Yunnanosaurus huangi (the type species) from the Dark Red Beds of the Lufeng Formation (the former 'Lower Lufeng Formation'), Lower Jurassic, near Lufeng, Yunnan, China. Other referred species (e.g. Y. youngi), tentatively referred specimens and any stage-level age are not asserted.",
+        "sources": [
+          {
+            "citation": "Young (1942), Bulletin of the Geological Society of China 22(1-2):63-104",
+            "url": "https://doi.org/10.1111/j.1755-6724.1942.mp221-2005.x"
+          },
+          {
+            "citation": "Barrett, Upchurch, Zhou & Wang (2007), Zoological Journal of the Linnean Society 150(2):319-341",
+            "url": "https://doi.org/10.1111/j.1096-3642.2007.00290.x"
+          },
+          {
+            "citation": "Zhang, You, Wang & Chatterjee (2018), Scientific Reports 8:13464",
+            "url": "https://doi.org/10.1038/s41598-018-31874-9"
+          }
+        ]
+      }
+    },
     "Yutyrannus": {
       "period": "Early Cretaceous",
       "age_text": "Early Cretaceous",
@@ -5659,6 +8373,138 @@
           {
             "citation": "Zhong et al. (2021), National Science Review 8(6):nwab063",
             "url": "https://doi.org/10.1093/nsr/nwab063"
+          }
+        ]
+      }
+    },
+    "Zalmoxes": {
+      "period": "Late Cretaceous",
+      "age_text": "Maastrichtian",
+      "countries": ["Romania"],
+      "continents": ["Europe"],
+      "formations": ["Sânpetru Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-30",
+        "scope": "Zalmoxes robustus and Z. shqiperorum, whose holotypes and the Nălaţ-Vad material come from the Maastrichtian Sânpetru (Sînpetru) Formation of the Haţeg Basin, Romania. Historical referrals of isolated rhabdodontid remains from other Transylvanian units (e.g. Densuş-Ciula Formation), now considered possibly distinct taxa, are deliberately excluded, as is a narrower age within the Maastrichtian.",
+        "sources": [
+          {
+            "citation": "Weishampel, Jianu, Csiki & Norman (2003), Journal of Systematic Palaeontology 1(2):65–123",
+            "url": "https://doi.org/10.1017/S1477201903001032"
+          },
+          {
+            "citation": "Godefroit, Codrea & Weishampel (2009), Geodiversitas 31(3):525–553",
+            "url": "https://doi.org/10.5252/g2009n3a3"
+          },
+          {
+            "citation": "Czepiński & Madzia (2025), Scientific Reports 15:15209",
+            "url": "https://doi.org/10.1038/s41598-025-98083-z"
+          }
+        ]
+      }
+    },
+    "Zephyrosaurus": {
+      "period": "Early Cretaceous",
+      "age_text": "Early Cretaceous",
+      "countries": ["United States"],
+      "continents": ["North America"],
+      "formations": ["Cloverly Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-29",
+        "scope": "Zephyrosaurus schaffi from the Little Sheep Member of the Cloverly Formation, United States. Boyd lists it as Aptian, but the Cloverly Formation is often given as Aptian–Albian, so only Early Cretaceous is asserted.",
+        "sources": [
+          {
+            "citation": "Boyd (2015), PeerJ 3:e1523",
+            "url": "https://doi.org/10.7717/peerj.1523"
+          },
+          {
+            "citation": "Zanno, Gates, Avrahami, Tucker & Makovicky (2023), PLOS ONE 18(6):e0286042",
+            "url": "https://doi.org/10.1371/journal.pone.0286042"
+          }
+        ]
+      }
+    },
+    "Zhuchengceratops": {
+      "period": "Late Cretaceous",
+      "age_text": "Late Cretaceous",
+      "countries": ["China"],
+      "continents": ["Asia"],
+      "formations": ["Wangshi Group"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-30",
+        "scope": "Zhuchengceratops inexpectus from the Upper Cretaceous Wangshi Group at the Kugou locality, Zhucheng, Shandong Province, China. A formation within the group, a stage-level age and possible synonymy with Ischioceratops are not asserted.",
+        "sources": [
+          {
+            "citation": "Xu, Wang, Zhao, Sullivan & Chen (2010), PLoS ONE 5(11):e13835",
+            "url": "https://doi.org/10.1371/journal.pone.0013835"
+          },
+          {
+            "citation": "He, Makovicky, Wang, Chen, Sullivan, Han & Xu (2015), PLOS ONE 10(12):e0144148",
+            "url": "https://doi.org/10.1371/journal.pone.0144148"
+          }
+        ]
+      }
+    },
+    "Ziapelta": {
+      "period": "Late Cretaceous",
+      "age_text": "Late Campanian",
+      "countries": ["United States"],
+      "continents": ["North America"],
+      "formations": ["Kirtland Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-29",
+        "scope": "Ziapelta sanjuanensis, holotype from the De-na-zin Member of the Kirtland Formation (Upper Campanian, Kirtlandian) at Hunter Wash, San Juan County, New Mexico, USA. Other referred material is not asserted.",
+        "sources": [
+          {
+            "citation": "Arbour, Burns, Sullivan, Lucas, Cantrell, Fry & Suazo (2014), PLoS ONE 9(9):e108804",
+            "url": "https://doi.org/10.1371/journal.pone.0108804"
+          }
+        ]
+      }
+    },
+    "Zuniceratops": {
+      "period": "Late Cretaceous",
+      "age_text": "Turonian",
+      "countries": ["United States"],
+      "continents": ["North America"],
+      "formations": ["Moreno Hill Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-30",
+        "scope": "Zuniceratops christopheri from the lower Moreno Hill Formation, Zuni Basin, west-central New Mexico, United States, of Turonian age. A narrower numerical age (detrital-zircon maximum depositional age of 90.9 Ma) is not asserted as the age of the fossil.",
+        "sources": [
+          {
+            "citation": "Farke, Maxwell, Cifelli & Wedel (2014), PLoS ONE 9(12):e112055",
+            "url": "https://doi.org/10.1371/journal.pone.0112055"
+          },
+          {
+            "citation": "Cilliers, Tucker, Crowley & Zanno (2021), PeerJ 9:e10948",
+            "url": "https://doi.org/10.7717/peerj.10948"
+          }
+        ]
+      }
+    },
+    "Zupaysaurus": {
+      "period": "Late Triassic",
+      "age_text": "Late Triassic",
+      "countries": ["Argentina"],
+      "continents": ["South America"],
+      "formations": ["Los Colorados Formation"],
+      "verification": {
+        "status": "source_verified",
+        "reviewed_at": "2026-11-29",
+        "scope": "Zupaysaurus rougieri, holotype PULR-076 from the upper levels of the Los Colorados Formation at Quebrada de los Jachaleros, La Rioja Province, Argentina. No stage is asserted because the original description discusses a Norian versus Rhaetian age without resolving it.",
+        "sources": [
+          {
+            "citation": "Arcucci & Coria (2003), Ameghiniana 40(2):217–228",
+            "url": "https://www.ameghiniana.org.ar/index.php/ameghiniana/article/view/955"
+          },
+          {
+            "citation": "Ezcurra & Novas (2007), Historical Biology 19(1):35–72",
+            "url": "https://doi.org/10.1080/08912960600845791"
           }
         ]
       }
