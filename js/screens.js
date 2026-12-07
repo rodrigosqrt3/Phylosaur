@@ -1028,6 +1028,12 @@ function ensureMathRenderer() {
     return mathRendererPromise;
 }
 
+function scrollToAboutSection(link) {
+    const id = String(link?.getAttribute('href') || '').replace(/^#/, '');
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    return false;
+}
+
 async function showAbout() {
     setAppRoute('/about');
     setHeaderControls('about');
@@ -1048,13 +1054,21 @@ async function showAbout() {
         if (!article) throw new Error('About content is unavailable.');
         article.querySelector('h2')?.remove();
         article.querySelectorAll('script').forEach(script => script.remove());
+        // Same layout as about.html: section list beside the text. The links scroll
+        // in place, because a plain "#section" hash would replace the app route.
+        const sectionLinks = Array.from(aboutDocument.querySelectorAll?.('.info-nav a') || [])
+            .map(link => link.outerHTML.replace('<a ', '<a onclick="return scrollToAboutSection(this)" '))
+            .join('');
         if (!isCurrentRequest()) return;
 
         appContent.innerHTML = `
-            <div class="game-card about-screen">
-                <h2 class="screen-title about-screen-title">${t('about.title')}</h2>
-                <div class="about-screen-body">${article.innerHTML}</div>
-                <button class="btn-new-game" onclick="navigateToAppRoute('/')">${t('about.return')}</button>
+            <div class="info-shell about-screen">
+                <nav class="info-nav" aria-label="${t('about.pageNavigation')}">${sectionLinks}</nav>
+                <main class="info-page about-screen-body">
+                    <h2 class="screen-title about-screen-title">${t('about.title')}</h2>
+                    ${article.innerHTML}
+                    <button class="btn-new-game" onclick="navigateToAppRoute('/')">${t('about.return')}</button>
+                </main>
             </div>`;
         aboutCard = appContent.firstElementChild;
         focusAppScreenHeading();
@@ -1146,21 +1160,15 @@ function showInteractiveTutorial() {
 }
 
 function generateGuessHistogram(wonResults) {
-    const buckets = Array.from({ length: 9 }, (_, index) => ({
-        label: index < 8 ? String(index + 1) : '9+',
-        count: 0
-    }));
-
-    (wonResults || []).forEach(result => {
-        const guesses = Number(result.guess_count || 0);
-        if (!Number.isFinite(guesses) || guesses < 1) return;
-        buckets[Math.min(guesses, 9) - 1].count += 1;
-    });
-
-    const total = buckets.reduce((sum, bucket) => sum + bucket.count, 0);
-    if (total === 0) {
+    const guessCounts = (wonResults || [])
+        .map(result => Number(result.guess_count || 0))
+        .filter(guesses => Number.isFinite(guesses) && guesses >= 1)
+        .map(guesses => Math.floor(guesses));
+    if (guessCounts.length === 0) {
         return `<p class="empty-stats">${t('stats.histogramEmpty')}</p>`;
     }
+    const buckets = buildGuessHistogramBuckets(guessCounts);
+    const total = guessCounts.length;
 
     const largest = Math.max(...buckets.map(bucket => bucket.count), 1);
     return `
@@ -1185,6 +1193,31 @@ function generateGuessHistogram(wonResults) {
             }).join('')}
         </div>
     `;
+}
+
+// Bins follow the player's own wins: one bar per guess count up to 15, then
+// equal-width ranges (2, 3, 5, 10...) so there are at most ~15 bars, and a final
+// "N+" bar only for the outliers above the 95th percentile.
+function buildGuessHistogramBuckets(guessCounts) {
+    const sorted = [...guessCounts].sort((a, b) => a - b);
+    const max = sorted[sorted.length - 1];
+    const p95 = sorted[Math.floor(0.95 * (sorted.length - 1))];
+    const MAX_BARS = 15;
+    let top = max <= MAX_BARS ? Math.max(max, 6) : Math.max(MAX_BARS, p95);
+    const step = top <= MAX_BARS ? 1
+        : ([2, 3, 4, 5, 10, 20, 25, 50, 100].find(size => Math.ceil(top / size) <= MAX_BARS)
+            || Math.ceil(top / MAX_BARS));
+    top = Math.ceil(top / step) * step;
+    const buckets = Array.from({ length: top / step }, (_, index) => {
+        const low = index * step + 1;
+        const high = (index + 1) * step;
+        return { low, high, label: step === 1 ? String(low) : `${low}–${high}`, count: 0 };
+    });
+    if (max > top) buckets.push({ low: top + 1, high: Infinity, label: `${top + 1}+`, count: 0 });
+    sorted.forEach(guesses => {
+        buckets.find(bucket => guesses >= bucket.low && guesses <= bucket.high).count += 1;
+    });
+    return buckets;
 }
 
 function generateDifficultyStats(difficultyHistory) {
@@ -1793,7 +1826,7 @@ function renderMuseumPaleodata(record, timeline = {}) {
 
 async function loadMuseumOverrideCatalog() {
     if (!museumOverrideCatalogPromise) {
-        museumOverrideCatalogPromise = fetch('phylosaur_media_overrides.json?v=46')
+        museumOverrideCatalogPromise = fetch('phylosaur_media_overrides.json?v=47')
             .then(response => {
                 if (!response.ok) throw new Error(`Media overrides HTTP ${response.status}`);
                 return response.json();
@@ -2602,8 +2635,13 @@ async function showMuseumEntry(name, { step = 0, ghost = null } = {}) {
         if (!isCurrentEntry()) return;
         const description = overlay.querySelector('.museum-entry-description');
         if (description) {
-            description.textContent = wikiInfo?.description
-                || t('museum.noSummary');
+            // Scientific names keep the italics Wikipedia gave them.
+            if (wikiInfo?.description && wikiInfo.italicTerms?.length) {
+                description.innerHTML = renderEncyclopediaHtml(wikiInfo.description, wikiInfo.italicTerms);
+            } else {
+                description.textContent = wikiInfo?.description
+                    || t('museum.noSummary');
+            }
         }
 
         const readMoreSlot = overlay.querySelector('.museum-entry-read-more-slot');
@@ -2893,6 +2931,8 @@ async function showMuseum() {
         ]);
         if (ownerChanged()) return showMuseum();
         if (!isCurrentRequest()) return;
+        // Analytics only: a failed count must never block the Museum.
+        callGameApi('museum_view').catch(() => {});
         fullDatabase = catalogDatabase;
         museumDiscoveryRecords = discoveryRecords;
         if (!currentUserId) synchronizeGuestAchievements();
@@ -2921,7 +2961,7 @@ async function showMuseum() {
                     <div class="museum-progress-bar">
                         <div class="museum-progress-fill" style="width: ${totalPercent}%;"></div>
                     </div>
-                    <div style="font-size:0.85em; color:var(--color-muted); font-style:italic;">
+                    <div style="font-size:0.85em; color:var(--color-muted); font-family:var(--font-text);">
                         ${t('museum.unlockCopy')}
                     </div>
                     <button type="button" class="btn-hint cladogram-open-button" onclick="showCladogram({ focus: '' })">
@@ -3137,7 +3177,7 @@ async function showAnalyticsDashboard(days = 30) {
         const height = Math.max(3, Math.round((Number(day.started || 0) / maxStarted) * 100));
         const date = new Date(`${day.date}T00:00:00Z`).toLocaleDateString(
             currentLocale === 'pt-BR' ? 'pt-BR' : currentLocale,
-            { month: 'short', day: 'numeric', timeZone: 'UTC' }
+            { month: 'numeric', day: 'numeric', timeZone: 'UTC' }
         );
         return `<div class="analytics-chart-column" title="${escapeChallengeHtml(t('analytics.daySummary', {
             date, games: day.started, visitors: day.visitors
@@ -3228,8 +3268,8 @@ async function showAnalyticsDashboard(days = 30) {
     const retention = summary.retention;
     const percentOf = (part, whole) => whole > 0 ? `${Math.round((part / whole) * 100)}%` : '–';
     const retentionSection = retention ? `
-        <section class="analytics-section analytics-retention">
-            <h3>${t('analytics.retentionTitle')}</h3>
+        <section class="stats-section analytics-section analytics-retention">
+            <h3 class="stats-section-title">${t('analytics.retentionTitle')}</h3>
             <p class="analytics-section-note">${t('analytics.retentionCopy')}</p>
             <div class="analytics-metrics">
                 ${analyticsMetricCard(t('analytics.retentionNextDay'), percentOf(retention.nextDay.returned, retention.nextDay.eligible), t('analytics.retentionSample', { count: retention.nextDay.eligible }))}
@@ -3241,8 +3281,8 @@ async function showAnalyticsDashboard(days = 30) {
         </section>` : '';
 
     const allTimeSection = `
-        <section class="analytics-section analytics-all-time">
-            <h3>${t('analytics.allTimeTitle')}</h3>
+        <section class="stats-section analytics-section analytics-all-time">
+            <h3 class="stats-section-title">${t('analytics.allTimeTitle')}</h3>
             ${allTime ? `
             <p class="analytics-section-note">${t('analytics.allTimeCopy')}</p>
             <div class="analytics-metrics">
@@ -3257,21 +3297,21 @@ async function showAnalyticsDashboard(days = 30) {
 
     appContent.innerHTML = `
     <div class="game-card analytics-dashboard">
-        <div class="analytics-header">
+        <header class="analytics-header stats-header">
             <div>
-                <div class="friends-kicker">${t('analytics.private')}</div>
-                <h2>${t('analytics.title')}</h2>
-                <p>${t('analytics.privacyCopy')}</p>
+                <p class="stats-section-kicker">${t('analytics.private')}</p>
+                <h2 class="screen-title">${t('analytics.title')}</h2>
+                <p class="screen-subtitle stats-subtitle">${t('analytics.privacyCopy')}</p>
             </div>
             <div class="analytics-range" role="group" aria-label="${t('analytics.period')}">
                 ${[7, 30, 90].map(period => `<button class="btn-hint btn-header ${period === data.days ? 'active' : ''}" aria-pressed="${period === data.days}" onclick="showAnalyticsDashboard(${period})">${t('analytics.days', { count: period })}</button>`).join('')}
             </div>
-        </div>
+        </header>
 
         ${allTimeSection}
 
-        <section class="analytics-section">
-        <h3>${t('analytics.days', { count: data.days })}</h3>
+        <section class="stats-section analytics-section">
+        <h3 class="stats-section-title">${t('analytics.days', { count: data.days })}</h3>
         <div class="analytics-metrics">
             ${analyticsMetricCard(t('analytics.uniqueVisitors'), summary.uniqueVisitors, t('analytics.untrackedSessions', { count: summary.untrackedSessions || 0 }))}
             ${analyticsMetricCard(t('analytics.gamesStarted'), summary.totalSessions)}
@@ -3284,44 +3324,47 @@ async function showAnalyticsDashboard(days = 30) {
             ${analyticsMetricCard(t('analytics.highestStreak'), summary.highestBestStreak, summary.highestStreakPlayer ? `@${summary.highestStreakPlayer}` : t('analytics.noStreak'))}
             ${analyticsMetricCard(t('analytics.anonymousSessions'), summary.anonymousSessions)}
             ${analyticsMetricCard(t('analytics.friendChallenges'), summary.challengesCreated, t('analytics.joins', { count: summary.challengeJoins }))}
-            ${analyticsMetricCard(t('analytics.museumViews'), summary.museumViews)}
+            ${analyticsMetricCard(t('analytics.museumViews'),
+                summary.museumViewsExcludingAdmin ?? summary.museumViews,
+                summary.museumViewsExcludingAdmin == null ? ''
+                    : t('analytics.museumViewsWithAdmin', { count: summary.museumViews ?? 0 }))}
         </div>
         </section>
 
         ${retentionSection}
 
-        <section class="analytics-section">
-            <h3>${t('analytics.registeredPlayers')}</h3>
+        <section class="stats-section analytics-section">
+            <h3 class="stats-section-title">${t('analytics.registeredPlayers')}</h3>
             <div class="analytics-players">${playerRows || `<p class="empty-state">${t('analytics.noPlayerStats')}</p>`}</div>
             ${(data.registeredPlayers || []).length >= 100
                 ? `<p class="analytics-section-note">${t('analytics.firstAccounts')}</p>`
                 : ''}
         </section>
 
-        <section class="analytics-section">
-            <h3>${t('analytics.gamesByDay')}</h3>
+        <section class="stats-section analytics-section">
+            <h3 class="stats-section-title">${t('analytics.gamesByDay')}</h3>
             <div class="analytics-chart">${chart}</div>
         </section>
 
         <div class="analytics-two-column">
-            <section class="analytics-section">
-                <h3>${t('analytics.byLevel')}</h3>
+            <section class="stats-section analytics-section">
+                <h3 class="stats-section-title">${t('analytics.byLevel')}</h3>
                 <div class="analytics-breakdown">${difficultyRows || `<p class="empty-state">${t('analytics.noGames')}</p>`}</div>
             </section>
-            <section class="analytics-section">
-                <h3>${t('analytics.byMode')}</h3>
+            <section class="stats-section analytics-section">
+                <h3 class="stats-section-title">${t('analytics.byMode')}</h3>
                 <div class="analytics-breakdown">${modeRows || `<p class="empty-state">${t('analytics.noGames')}</p>`}</div>
             </section>
         </div>
 
-        <section class="analytics-section analytics-languages">
-            <h3>${t('analytics.byLanguage')}</h3>
+        <section class="stats-section analytics-section analytics-languages">
+            <h3 class="stats-section-title">${t('analytics.byLanguage')}</h3>
             <p class="analytics-section-note">${t('analytics.languageCopy')}</p>
             <div class="analytics-breakdown">${languageRows || `<p class="empty-state">${t('analytics.noGames')}</p>`}</div>
         </section>
 
-        <section class="analytics-section">
-            <h3>${t('analytics.recentActivity')}</h3>
+        <section class="stats-section analytics-section">
+            <h3 class="stats-section-title">${t('analytics.recentActivity')}</h3>
             <div class="analytics-activity">${activityRows || `<p class="empty-state">${t('analytics.noActivity')}</p>`}</div>
         </section>
 

@@ -1771,7 +1771,7 @@ async function showDailyCuriosity(button = null) {
             : t('home.curiosity'),
         message: summary ? `
             ${image}
-            <p class="curiosity-text">${escapeHtml(summary)}</p>
+            <p class="curiosity-text">${renderEncyclopediaHtml(summary, info.italicTerms)}</p>
             ${info.isLanguageFallback ? `<p class="encyclopedia-language-note">${t('encyclopedia.englishFallback')}</p>` : ''}
             <div class="curiosity-discoveries" data-curiosity-discoveries></div>
             <a href="${escapeHtml(info.url)}" target="_blank" rel="noopener" class="clade-link">${t('tree.encyclopedia')}</a>

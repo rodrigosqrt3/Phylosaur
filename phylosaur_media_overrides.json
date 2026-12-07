@@ -1,5 +1,5 @@
 {
-  "version": 43,
+  "version": 44,
   "description": "Manually reviewed media choices that take priority over automatic sources.",
   "taxa": {
     "Ajnabia": {
@@ -1602,6 +1602,26 @@
       "license": "CC BY-SA 4.0",
       "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
       "usage_terms": "Creative Commons Attribution-Share Alike 4.0",
+      "source": "wikimedia"
+    },
+    "Linhevenator": {
+      "file_title": "File:Linhevenator Reconstruction.png",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Linhevenator_Reconstruction.png/960px-Linhevenator_Reconstruction.png",
+      "file_page": "https://commons.wikimedia.org/wiki/File:Linhevenator_Reconstruction.png",
+      "artist": "BipedalSarcopterygian201.3",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "usage_terms": "Creative Commons Attribution-Share Alike 4.0",
+      "source": "wikimedia"
+    },
+    "Falcarius": {
+      "file_title": "File:Falcarius Restoration.png",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Falcarius_Restoration.png/960px-Falcarius_Restoration.png",
+      "file_page": "https://commons.wikimedia.org/wiki/File:Falcarius_Restoration.png",
+      "artist": "PaleoNeolitic",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0",
+      "usage_terms": "Creative Commons Attribution 4.0",
       "source": "wikimedia"
     }
   }

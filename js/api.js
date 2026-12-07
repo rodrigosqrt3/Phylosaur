@@ -305,8 +305,10 @@ async function fetchWikipediaInfo(cladeName) {
     const loadPages = async (language, titles) => {
       const parameters = new URLSearchParams({
         action: 'query', titles: titles.join('|'), redirects: '1',
+        // HTML (not plain text) intro: it keeps the editors' italics for scientific
+        // names, and cleanEncyclopediaExtract strips everything else.
         prop: 'pageimages|extracts|pageprops|langlinks',
-        pithumbsize: '300', exintro: '1', explaintext: '1',
+        pithumbsize: '300', exintro: '1',
         lllang: wikiLanguage, lllimit: '1', format: 'json', origin: '*'
       });
       const data = await readJson(`https://${language}.wikipedia.org/w/api.php?${parameters}`);
@@ -337,15 +339,19 @@ async function fetchWikipediaInfo(cladeName) {
       return pages.find(page => scientificNames(page).includes(taxonName))
         || pages.find(page => scientificNames(page).some(isOwnBinomial)) || null;
     };
-    const toSummary = (page, language) => page?.extract?.trim() ? {
-      title: page.title,
-      url: `https://${language}.wikipedia.org/wiki/${encodeURIComponent(page.title.replace(/ /g, '_'))}`,
-      image: page.thumbnail?.source || null,
-      description: page.extract,
-      language,
-      wikidataId: page.pageprops.wikibase_item,
-      isLanguageFallback: language !== wikiLanguage
-    } : null;
+    const toSummary = (page, language) => {
+      const cleaned = cleanEncyclopediaExtract(page?.extract);
+      return cleaned.text ? {
+        title: page.title,
+        url: `https://${language}.wikipedia.org/wiki/${encodeURIComponent(page.title.replace(/ /g, '_'))}`,
+        image: page.thumbnail?.source || null,
+        description: cleaned.text,
+        italicTerms: cleaned.italicTerms,
+        language,
+        wikidataId: page.pageprops.wikibase_item,
+        isLanguageFallback: language !== wikiLanguage
+      } : null;
+    };
 
     // A controlled disambiguation title covers genera such as Balaur, without
     // admitting unrelated search results. Unconfirmed synonyms fail closed.
@@ -379,6 +385,93 @@ async function fetchWikipediaInfo(cladeName) {
     if (wikipediaInfoCache.get(cacheKey) === request) wikipediaInfoCache.delete(cacheKey);
   });
   return request;
+}
+
+// Wikipedia intro HTML -> clean plain text, plus the phrases its editors set in
+// italics (genus and species names, Latin words). String-only, so it runs
+// without a DOM, and plain-text input passes through unchanged.
+const ENCYCLOPEDIA_ITALIC_OPEN = '';
+const ENCYCLOPEDIA_ITALIC_CLOSE = '';
+
+function decodeEncyclopediaEntities(text) {
+  const named = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', ndash: '–', mdash: '—' };
+  return text.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (match, code) => {
+    if (code[0] !== '#') return named[code.toLowerCase()] ?? match;
+    const point = code[1].toLowerCase() === 'x' ? parseInt(code.slice(2), 16) : parseInt(code.slice(1), 10);
+    return Number.isInteger(point) && point > 0 && point <= 0x10FFFF ? String.fromCodePoint(point) : match;
+  });
+}
+
+function cleanEncyclopediaExtract(raw) {
+  const open = ENCYCLOPEDIA_ITALIC_OPEN;
+  const close = ENCYCLOPEDIA_ITALIC_CLOSE;
+  let depth = 0;
+  let marked = String(raw || '')
+    .replace(/[]/g, '')
+    .replace(/<!--[\s\S]*?-->/g, '')
+    .replace(/<(style|script)\b[\s\S]*?<\/\1\s*>/gi, '')
+    .replace(/<(\/?)([a-z][a-z0-9]*)\b[^>]*>/gi, (_tag, closing, name) => {
+      const tag = name.toLowerCase();
+      if (tag === 'i' || tag === 'em') {
+        if (closing) return depth > 0 && --depth === 0 ? close : '';
+        return depth++ === 0 ? open : '';
+      }
+      return tag === 'p' || tag === 'br' || tag === 'li' ? '\n' : '';
+    });
+  if (depth > 0) marked += close;
+  marked = decodeEncyclopediaEntities(marked)
+    .replace(/[​‌‍⁠﻿]/g, '')
+    .replace(/[ \t  -   ]+/g, ' ')
+    // English respelled pronunciations, e.g. "try-SERR-ə-tops".
+    .replace(new RegExp(`${open}[a-zəæɪʊʌɒɔɛ]*(?:-[a-zəæɪʊʌɒɔɛ]*)*-?[A-Z]{2,}[A-Za-zəæɪʊʌɒɔɛ]*(?:-[A-Za-zəæɪʊʌɒɔɛ]*)*${close}`, 'g'),
+      term => (term.includes('-') ? '' : term))
+    .replace(new RegExp(`${open}\\s*${close}`, 'g'), '')
+    .replace(new RegExp(` +${close}`, 'g'), `${close} `)
+    .replace(new RegExp(`${open} +`, 'g'), ` ${open}`)
+    // The pronunciation (IPA and audio) is dropped from extracts, leaving "()",
+    // "( ; lit. ...)" or "(；…)": remove empty brackets and dangling separators.
+    .replace(/[(（][\s;；,，:、]*[)）]/g, '')
+    .replace(/([(（])[ ;；,，:、]+/g, '$1')
+    .replace(/[ ;；,，:、]+([)）])/g, '$1')
+    .replace(/ +([,.;:!?)\]）、。，；：])/g, '$1')
+    .replace(/(\S) +(["”’])(?=[\s,.;:)!?]|$)/g, '$1$2')
+    // Typographic quotes: the text face (IM Fell) draws the ASCII " and ' as
+    // old-style marks that read as reversed quotes, e.g. "bird mimic".
+    .replace(new RegExp(`(^|[\\s(\\[{\\u2013\\u2014/${open}])"`, 'g'), '$1“')
+    .replace(/"/g, '”')
+    .replace(new RegExp(`(^|[\\s(\\[{\\u2013\\u2014/${open}])'`, 'g'), '$1‘')
+    .replace(/'/g, '’')
+    .replace(/ *\n[\s]*/g, '\n')
+    .replace(/ {2,}/g, ' ')
+    .trim();
+  const text = marked.replace(/[]/g, '').trim();
+  const italicTerms = [...new Set([...marked.matchAll(/([^]+)/g)]
+    .map(match => match[1].replace(/\s+/g, ' ').trim())
+    .filter(term => term.length > 1 && term.length <= 80))];
+  return { text, italicTerms };
+}
+
+// Escaped HTML for an encyclopedia text, with the given terms in italics
+// (whole words only, longest first). Safe for innerHTML.
+function renderEncyclopediaHtml(text, italicTerms = []) {
+  const escape = value => String(value).replace(/[&<>"']/g, character =>
+    ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]);
+  const source = String(text || '');
+  const terms = [...new Set(Array.isArray(italicTerms) ? italicTerms : [])]
+    .filter(term => typeof term === 'string' && term.trim())
+    .sort((a, b) => b.length - a.length);
+  if (!terms.length) return escape(source);
+  const pattern = new RegExp(terms.map(term => term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'), 'g');
+  const isWordCharacter = character => /[A-Za-z0-9À-ÖØ-öø-ÿ]/.test(character || '');
+  let html = '';
+  let last = 0;
+  for (const match of source.matchAll(pattern)) {
+    const end = match.index + match[0].length;
+    if (isWordCharacter(source[match.index - 1]) || isWordCharacter(source[end])) continue;
+    html += `${escape(source.slice(last, match.index))}<i>${escape(match[0])}</i>`;
+    last = end;
+  }
+  return html + escape(source.slice(last));
 }
 
 async function fetchWikimediaImage(taxonName) {

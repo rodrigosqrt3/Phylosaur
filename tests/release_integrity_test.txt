@@ -762,14 +762,14 @@ Deno.test("About page reuses the game's header, theme switch and glass language 
   const worker = Deno.readTextFileSync(localSourceLayout ? "game/sw_service_worker.txt" : "sw.js");
   for (const [name, html] of [["About", about], ["game", index]]) {
     assert(html.includes('class="site-header"') && html.includes('id="language-select"')
-        && html.includes('id="theme-toggle"') && html.includes('src="js/shell.js?v=304"')
-        && html.indexOf('src="js/i18n.js?v=304"') < html.indexOf('src="js/shell.js?v=304"'),
+        && html.includes('id="theme-toggle"') && html.includes('src="js/shell.js?v=315"')
+        && html.indexOf('src="js/i18n.js?v=315"') < html.indexOf('src="js/shell.js?v=315"'),
       `${name} must share the header controls and load shell.js after i18n.js.`);
   }
   assert(about.includes("watchGlassSelects()") && about.includes("applyTheme(savedTheme"),
     "The About page must initialise the shared theme and glass select code.");
   assert(!about.includes('class="info-header"'), "The About page must not keep its own header design.");
-  assert(worker.includes('"./js/shell.js?v=304"'), "shell.js must be precached for offline use.");
+  assert(worker.includes('"./js/shell.js?v=315"'), "shell.js must be precached for offline use.");
 });
 
 Deno.test("a missing or incomplete locale falls back to English instead of showing keys", () => {
@@ -957,7 +957,7 @@ const germanAnalyticsKeys = ["analytics.daily", "analytics.practice", "analytics
     "analytics.gamesCompleted", "analytics.completion", "analytics.wins", "analytics.completedWinRate",
     "analytics.averageGuesses", "analytics.averageHints", "analytics.newAccounts", "analytics.registeredAccounts",
     "analytics.activeAccounts", "analytics.highestStreak", "analytics.noStreak", "analytics.anonymousSessions",
-    "analytics.friendChallenges", "analytics.joins", "analytics.museumViews", "analytics.registeredPlayers",
+    "analytics.friendChallenges", "analytics.joins", "analytics.museumViews", "analytics.museumViewsWithAdmin", "analytics.registeredPlayers",
     "analytics.noPlayerStats", "analytics.firstAccounts", "analytics.gamesByDay", "analytics.byLevel",
     "analytics.byMode", "analytics.noGames", "analytics.recentActivity", "analytics.noActivity",
     "analytics.partialData", "analytics.generated"];
@@ -1327,8 +1327,8 @@ const germanAnalyticsKeys = ["analytics.daily", "analytics.practice", "analytics
     "Language changes must explicitly reload while preserving the current hash route.");
   assert(!styleSource.includes('html[lang="ja"] body'),
     "Japanese typography must remain on the shared stylesheet defaults.");
-  assert(htmlSource.indexOf('src="js/state.js?v=304"') < htmlSource.indexOf('src="js/i18n.js?v=304"') &&
-    htmlSource.indexOf('src="js/i18n.js?v=304"') < htmlSource.indexOf('src="js/api.js?v=304"') &&
+  assert(htmlSource.indexOf('src="js/state.js?v=315"') < htmlSource.indexOf('src="js/i18n.js?v=315"') &&
+    htmlSource.indexOf('src="js/i18n.js?v=315"') < htmlSource.indexOf('src="js/api.js?v=315"') &&
     htmlSource.includes('id="language-select"') &&
     htmlSource.includes('value="pt-BR"') && htmlSource.includes('value="es"')
     && htmlSource.includes('value="ja"') && htmlSource.includes('value="fr"')
@@ -1344,21 +1344,21 @@ const germanAnalyticsKeys = ["analytics.daily", "analytics.practice", "analytics
     htmlSource.includes("document.documentElement.dataset.theme = 'light'") &&
     htmlSource.includes("document.body.classList.add('light-mode')") &&
     htmlSource.indexOf("localStorage.getItem('phylosaur-theme')") <
-      htmlSource.indexOf('rel="stylesheet" href="style.css?v=304"'),
+      htmlSource.indexOf('rel="stylesheet" href="style.css?v=315"'),
     "The saved light theme must be applied before the stylesheet can paint the page.");
   assert(htmlSource.includes('<select id="language-select" data-localization-ignore') &&
     !htmlSource.includes('translate="no"'),
     "The app localizer must leave language names in the selector unchanged.");
-  assert(workerSource.includes('"./js/i18n.js?v=304"'),
+  assert(workerSource.includes('"./js/i18n.js?v=315"'),
     "The localization module must be available offline.");
   const aboutShell = Deno.readTextFileSync(localSourceLayout ? "game/about_html.txt" : "about.html");
   for (const code of localeNames) {
-    const tag = `src="js/locales/${code}.js?v=304"`;
+    const tag = `src="js/locales/${code}.js?v=315"`;
     assert(htmlSource.includes(tag) && aboutShell.includes(tag)
-        && htmlSource.indexOf(tag) < htmlSource.indexOf('src="js/i18n.js?v=304"')
-        && aboutShell.indexOf(tag) < aboutShell.indexOf('src="js/i18n.js?v=304"'),
+        && htmlSource.indexOf(tag) < htmlSource.indexOf('src="js/i18n.js?v=315"')
+        && aboutShell.indexOf(tag) < aboutShell.indexOf('src="js/i18n.js?v=315"'),
       `Locale ${code} must load before i18n.js on both pages.`);
-    assert(workerSource.includes(`"./js/locales/${code}.js?v=304"`),
+    assert(workerSource.includes(`"./js/locales/${code}.js?v=315"`),
       `Locale ${code} must be precached for offline play.`);
   }
   assert(styleSource.includes(".header-theme-switch") &&
@@ -1553,6 +1553,30 @@ Deno.test("Wikipedia follows legitimate translated titles and taxon redirects by
   exactFirst.state.entities.Q9 = exactFirst.entity("Tawa");
   assert((await exactFirst.fetchWikipediaInfo("Tawa"))?.title === "Tawa",
     "An exact genus match must win over a species article.");
+});
+
+Deno.test("Wikipedia summaries drop pronunciation debris and keep scientific names in italics", () => {
+  const source = Deno.readTextFileSync(`${javascriptRoot}/api.${javascriptExtension}`);
+  const helpers = source.slice(source.indexOf("const ENCYCLOPEDIA_ITALIC_OPEN"),
+    source.indexOf("async function fetchWikimediaImage("));
+  const { cleanEncyclopediaExtract, renderEncyclopediaHtml } = new Function(
+    `${helpers}; return { cleanEncyclopediaExtract, renderEncyclopediaHtml };`)();
+  const html = `<p class="mw-empty-elt">\n</p><p><i><b>Velociraptor</b></i> (<span></span>; <abbr title="literal translation">lit.</abbr><span> </span>'swift thief') is a genus. `
+    + `<i><b>Triceratops</b></i> (<i>try-SERR-ə-tops</i>; lit. 'three-horned face'). The type species is <i><b>V. mongoliensis</b></i>, `
+    + `called "<b><i lang="de">Urvogel</i></b>&#8202;" by some &amp; <script>alert(1)</script>never <b>Theropoda</b>.</p>`;
+  const cleaned = cleanEncyclopediaExtract(html);
+  // Straight quotes become typographic: IM Fell draws ASCII " and ' as reversed marks.
+  assert(cleaned.text === `Velociraptor (lit. ‘swift thief’) is a genus. Triceratops (lit. ‘three-horned face’). The type species is V. mongoliensis, called “Urvogel” by some & never Theropoda.`,
+    `Pronunciation debris must be removed: ${cleaned.text}`);
+  assert(cleaned.italicTerms.join("|") === "Velociraptor|Triceratops|V. mongoliensis|Urvogel",
+    "Only the editors' italics (not bold clade names or respellings) become italic terms.");
+  const rendered = renderEncyclopediaHtml(`${cleaned.text} <img src=x> Velociraptorine`, cleaned.italicTerms);
+  assert(rendered.includes("<i>Velociraptor</i> (lit.") && rendered.includes("<i>V. mongoliensis</i>")
+    && rendered.includes("&lt;img src=x&gt;") && rendered.includes(" Velociraptorine") && !rendered.includes("<script"),
+    "Rendering must escape the text and italicize whole terms only.");
+  const plain = cleanEncyclopediaExtract("Correct bird summary");
+  assert(plain.text === "Correct bird summary" && plain.italicTerms.length === 0
+    && renderEncyclopediaHtml("a < b") === "a &lt; b", "Plain text must pass through unchanged and escaped.");
 });
 
 Deno.test("Wikipedia rejects unconfirmed, broader, species and disambiguation articles", async () => {
@@ -1994,13 +2018,16 @@ Deno.test("visual component styles isolate headers, preserve fonts and use defin
     && block(".screen-title").includes("clamp(1.65rem, 4vw, 2.15rem)"),
     "Screen titles must share one continuous responsive size, without competing breakpoint overrides.");
   assert(css.includes("--font-display:         'Playfair Display', 'Georgia', serif")
-    && css.includes("--font-control:         'Georgia', serif")
-    && block("body").includes("font-family: var(--font-display)"),
-    "The existing display and control typefaces must remain unchanged.");
+    && css.includes("--font-text:            'Phylosaur Figures', 'Phylosaur Text', 'Georgia', serif")
+    && css.includes("--font-control:         var(--font-display)")
+    && css.includes("--font-note:            var(--font-text)")
+    && /size-adjust:\s*112%/.test(css)
+    && block("body").includes("font-family: var(--font-text)"),
+    "Two faces only: Playfair for display, the size-matched IM Fell text face for everything read.");
   for (const selector of [".login-field input", "#dino-input", ".museum-search input", ".friend-input"]) {
     const declarations = block(selector);
-    assert(declarations.includes("var(--font-control)") && /(?:16px|1rem)/.test(declarations),
-      `${selector}: text-entry controls must share Georgia and readable input sizing.`);
+    assert(declarations.includes("var(--font-text)") && /(?:16px|1rem)/.test(declarations),
+      `${selector}: text-entry controls must share the text face and readable input sizing.`);
   }
   const defined = new Set([...css.matchAll(/(--[\w-]+)\s*:/g)].map(match => match[1]));
   const inlineVariables = new Set(["--histogram-width", "--difficulty-stat-width"]);
@@ -2194,8 +2221,8 @@ Deno.test("About navigation and primary screen titles share the application shel
     "Shared screen and standalone About typography is missing.");
   assert(aboutSource.includes("A phylogenetic classification challenge"),
     "The standalone About header must preserve the same identity line as the application.");
-  assert(aboutSource.includes('src="js/state.js?v=304"') &&
-    aboutSource.includes('src="js/i18n.js?v=304"') &&
+  assert(aboutSource.includes('src="js/state.js?v=315"') &&
+    aboutSource.includes('src="js/i18n.js?v=315"') &&
     aboutSource.includes("initializeI18n()") &&
     aboutSource.includes('data-i18n="about.foundationsTitle"') &&
     aboutSource.includes('data-i18n="about.foundationsBody1"') &&
@@ -3254,7 +3281,14 @@ Deno.test("Statistics records and SPA navigation use shared responsive accessibi
     !statsScreenSource.includes("sb.from('difficulty_stats')") &&
     statsScreenSource.includes("generateGuessHistogram(achievementHistory)") &&
     histogramMarkup.includes('aria-label="2 guesses: 2 wins"') &&
-    histogramMarkup.includes('aria-label="9+ guesses: 1 win"'),
+    histogramMarkup.includes('aria-label="12 guesses: 1 win"') &&
+    !histogramMarkup.includes('9+') &&
+    // Long games fall into equal-width ranges, with only the outliers in an "N+" bar.
+    ((markup: string) => markup.includes('aria-label="1–2 guesses: 1 win"')
+      && markup.includes('aria-label="21–22 guesses: 2 wins"')
+      && markup.includes('aria-label="27+ guesses: 1 win"')
+      && (markup.match(/stats-histogram-row"/g) || []).length === 14)(histogram(
+        [1, 3, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21, 22, 24, 26, 140].map(guess_count => ({ guess_count })))),
     "Statistics must use the shared profile hierarchy and an accessible winning histogram.");
   assert(styleSource.includes(".stats-insights-grid") &&
     styleSource.includes(".stats-histogram-fill") &&
@@ -5639,7 +5673,7 @@ function buildServiceWorkerRuntime() {
   const fetch = async (request: any) => {
     const url = key(request); counters.fetches.push(url);
     if (failures.network) return await failures.network(request);
-    if (failures.optional && /(?:icon|apple-touch)/.test(url)) throw new Error("Icon unavailable");
+    if (failures.optional && /(?:icon|apple-touch|\/fonts\/)/.test(url)) throw new Error("Optional asset unavailable");
     if (failures.fetchPath && url.endsWith(failures.fetchPath)) {
       if (!failures.fetchStatus) throw new TypeError("Connection lost");
       return new Response("Missing file", { status: failures.fetchStatus });
@@ -5679,7 +5713,7 @@ Deno.test("service worker rejects incomplete essential installs and retains the 
   for (const failure of ["network", "404", "500", "write", "open"]) {
     const runtime = buildServiceWorkerRuntime();
     if (["network", "404", "500"].includes(failure)) {
-      runtime.failures.fetchPath = "js/main.js?v=304";
+      runtime.failures.fetchPath = "js/main.js?v=315";
       runtime.failures.fetchStatus = failure === "network" ? 0 : Number(failure);
     }
     if (failure === "write") runtime.failures.putPath = "style.css";
@@ -5695,8 +5729,8 @@ Deno.test("service worker rejects incomplete essential installs and retains the 
   let resolve!: (value: Response) => void;
   let settled = false;
   const delayed = new Promise<Response>(yes => { resolve = yes; });
-  runtime.failures.network = async (request: any) => request.url.endsWith("js/main.js?v=304") ? delayed
-    : new Response(request.url, { status: request.url.endsWith("style.css?v=304") ? 404 : 200 });
+  runtime.failures.network = async (request: any) => request.url.endsWith("js/main.js?v=315") ? delayed
+    : new Response(request.url, { status: request.url.endsWith("style.css?v=315") ? 404 : 200 });
   const install = runtime.event("install");
   const work = Promise.allSettled(install.work).then(result => { settled = true; return result; });
   for (let index = 0; index < 12; index++) await Promise.resolve();

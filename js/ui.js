@@ -432,7 +432,7 @@ function openImageLightbox(url, name, sourcePage = '', creditHtml = '') {
     <img src="${escapeHtml(url)}" alt="${escapeHtml(name)}"
         style="max-width:90vw; max-height:min(80vh, calc(100dvh - 150px)); border-radius:8px;
                 border:2px solid var(--border-subtle); box-shadow:0 8px 40px rgba(0,0,0,0.8);" />
-    <div style="margin-top:16px; font-family:Georgia,serif; font-style:italic;
+    <div style="margin-top:16px; font-family:var(--font-text); font-style:italic;
                 color:var(--color-accent); font-size:1.1em; letter-spacing:1px;">${escapeHtml(name)}</div>
     <div style="margin-top:8px; font-size:0.82em; color:var(--border-subtle); letter-spacing:1px;">
         ${creditHtml || fallbackCredit}
@@ -603,7 +603,7 @@ async function showCladeInfo(cladeName, options = {}) {
     html += `
     <div class="clade-text">
         ${wikiInfo.description 
-        ? `<p>${escapeChallengeHtml(wikiInfo.description)}</p>`
+        ? `<p>${renderEncyclopediaHtml(wikiInfo.description, wikiInfo.italicTerms)}</p>`
         : `<p class="clade-empty-copy">${t('tree.descriptionUnavailable')}</p>`
         }
         ${wikiInfo.isLanguageFallback
