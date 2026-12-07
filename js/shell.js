@@ -303,3 +303,49 @@ function glideTabMarker(row, fromTab, toTab) {
     };
     tabGlideFrames.set(row, requestAnimationFrame(frame));
 }
+
+// About section list: marks the section being read. The lowest heading that has
+// passed the top third of the window is current; at the very bottom the last one is,
+// so the short final sections can still be reached. Stops itself once the list is
+// gone (the in-app About is replaced by another screen).
+function watchAboutSections(nav) {
+    if (!nav) return;
+    const links = Array.from(nav.querySelectorAll('a[href^="#"]'));
+    const entries = links
+        .map(link => ({ link, heading: document.getElementById(link.getAttribute('href').slice(1)) }))
+        .filter(entry => entry.heading);
+    if (!entries.length) return;
+    let current = null;
+    let frame = 0;
+    const update = () => {
+        frame = 0;
+        if (!nav.isConnected) {
+            window.removeEventListener('scroll', schedule);
+            window.removeEventListener('resize', schedule);
+            return;
+        }
+        const line = window.innerHeight * 0.32;
+        let next = entries[0];
+        for (const entry of entries) {
+            if (entry.heading.getBoundingClientRect().top <= line) next = entry;
+        }
+        const atBottom = window.innerHeight + window.scrollY
+            >= document.documentElement.scrollHeight - 4;
+        if (atBottom) next = entries[entries.length - 1];
+        if (next === current) return;
+        current?.link.classList.remove('is-current');
+        current?.link.removeAttribute('aria-current');
+        current = next;
+        current.link.classList.add('is-current');
+        current.link.setAttribute('aria-current', 'location');
+        // Phone layout: the list is one swipeable row, keep the current link in view.
+        if (nav.scrollWidth > nav.clientWidth) {
+            const link = current.link;
+            nav.scrollTo({ left: link.offsetLeft - (nav.clientWidth - link.offsetWidth) / 2, behavior: 'smooth' });
+        }
+    };
+    const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    update();
+}

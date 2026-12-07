@@ -1072,6 +1072,9 @@ async function showAbout() {
             </div>`;
         aboutCard = appContent.firstElementChild;
         focusAppScreenHeading();
+        if (typeof watchAboutSections === 'function') {
+            watchAboutSections(aboutCard.querySelector('.info-nav'));
+        }
     } catch (error) {
         if (!isCurrentRequest()) return;
         console.warn('About page could not be loaded:', error);

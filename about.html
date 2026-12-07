@@ -58,7 +58,7 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
-  <link rel="stylesheet" href="style.css?v=315">
+  <link rel="stylesheet" href="style.css?v=316">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -67,15 +67,15 @@
   <meta name="theme-color" content="#2d2318">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
-  <script defer src="js/state.js?v=315"></script>
-  <script defer src="js/locales/en.js?v=315"></script>
-  <script defer src="js/locales/pt-BR.js?v=315"></script>
-  <script defer src="js/locales/es.js?v=315"></script>
-  <script defer src="js/locales/ja.js?v=315"></script>
-  <script defer src="js/locales/fr.js?v=315"></script>
-  <script defer src="js/locales/de.js?v=315"></script>
-  <script defer src="js/i18n.js?v=315"></script>
-  <script defer src="js/shell.js?v=315"></script>
+  <script defer src="js/state.js?v=316"></script>
+  <script defer src="js/locales/en.js?v=316"></script>
+  <script defer src="js/locales/pt-BR.js?v=316"></script>
+  <script defer src="js/locales/es.js?v=316"></script>
+  <script defer src="js/locales/ja.js?v=316"></script>
+  <script defer src="js/locales/fr.js?v=316"></script>
+  <script defer src="js/locales/de.js?v=316"></script>
+  <script defer src="js/i18n.js?v=316"></script>
+  <script defer src="js/shell.js?v=316"></script>
 </head>
 <body>
   <div class="container" id="main-container">
@@ -311,6 +311,7 @@
       try { savedTheme = localStorage.getItem(PHYLOSAUR_STORAGE_KEYS.theme) === 'light' ? 'light' : 'dark'; } catch (_error) {}
       applyTheme(savedTheme, { persist: false });
       watchGlassSelects();
+      watchAboutSections(document.querySelector('.info-nav'));
       document.title = t('about.metaTitle');
       const description = document.querySelector('meta[name="description"]');
       if (description) description.setAttribute('content', t('about.metaDescription'));
