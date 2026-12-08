@@ -49,6 +49,7 @@ async function showDifficultySelection() {
     `;
     startCountdown();
     void updateHomeStreak(appContent.firstElementChild);
+    void updateHomeYesterday(appContent.firstElementChild);
     void refreshDifficultySelectionAccountState();
     // The home screen is what search engines index, so it keeps the full localized title.
     focusAppScreenHeading('.screen-title', { documentTitle: t('app.metaTitle') });
@@ -111,6 +112,83 @@ async function updateHomeStreak(homeCard) {
         + `<strong>${t('result.dayStreak', { count: streak.current })}</strong>`
         + (streak.playedToday ? '' : ` <span class="home-streak-note">· ${t('home.streakKeep')}</span>`);
     countdown.insertAdjacentElement('afterend', line);
+}
+
+// Yesterday's Daily answers: a quiet line under the levels. Each name opens a small card
+// with the picture and the encyclopedia summary; it does not unlock the Museum entry.
+const HOME_LEVEL_NUMERALS = Object.freeze({ muito_facil: 'I', facil: 'II', normal: 'III', dificil: 'IV', muito_dificil: 'V' });
+const HOME_LEVEL_KEYS = Object.freeze({ muito_facil: 'level.1', facil: 'level.2', normal: 'level.3', dificil: 'level.4', muito_dificil: 'level.5' });
+let yesterdayAnswersRequest = null;
+
+function loadYesterdayAnswers() {
+    const today = getTodayString();
+    if (!yesterdayAnswersRequest || yesterdayAnswersRequest.day !== today) {
+        const promise = callGameApi('yesterday_answers').then(data => Array.isArray(data?.answers) ? data.answers : []);
+        yesterdayAnswersRequest = { day: today, promise };
+        promise.catch(() => { if (yesterdayAnswersRequest?.promise === promise) yesterdayAnswersRequest = null; });
+    }
+    return yesterdayAnswersRequest.promise;
+}
+
+async function updateHomeYesterday(homeCard) {
+    const levels = homeCard?.querySelector('.difficulty-home-levels');
+    if (!levels) return;
+    let answers = [];
+    try {
+        answers = await loadYesterdayAnswers();
+    } catch (error) {
+        console.warn('Yesterday answers unavailable:', error);
+        return;
+    }
+    if (!homeCard.isConnected || !answers.length) return;
+    homeCard.querySelector('.home-yesterday')?.remove();
+    const order = Object.keys(HOME_LEVEL_NUMERALS);
+    const items = answers
+        .filter(answer => HOME_LEVEL_NUMERALS[answer.difficulty] && answer.name)
+        .sort((a, b) => order.indexOf(a.difficulty) - order.indexOf(b.difficulty))
+        .map(answer => {
+            const name = escapeChallengeHtml(answer.name);
+            const level = t(HOME_LEVEL_KEYS[answer.difficulty]);
+            return `<li style="--level-column: ${order.indexOf(answer.difficulty) + 1}"><button type="button" class="home-yesterday-answer" data-name="${name}"
+                        data-level="${escapeChallengeHtml(level)}" aria-label="${escapeChallengeHtml(level)}: ${name}"
+                        onclick="showYesterdayAnswer(this.dataset.name, this.dataset.level)">
+                    <span class="home-yesterday-level" aria-hidden="true">${HOME_LEVEL_NUMERALS[answer.difficulty]}</span>
+                    <em>${name}</em>
+                </button></li>`;
+        }).join('');
+    if (!items) return;
+    const section = document.createElement('section');
+    section.className = 'home-yesterday';
+    section.setAttribute('aria-label', t('home.yesterday'));
+    section.innerHTML = `<h3 class="home-yesterday-title">${t('home.yesterday')}</h3><ul class="home-yesterday-list">${items}</ul>`;
+    levels.insertAdjacentElement('afterend', section);
+}
+
+async function showYesterdayAnswer(name, levelLabel = '') {
+    if (!name) return;
+    const [media, info] = await Promise.all([
+        getCachedDinoMedia(name).catch(() => null),
+        fetchWikipediaInfo(name).catch(() => null)
+    ]);
+    const summary = typeof summarizeEncyclopediaText === 'function'
+        ? summarizeEncyclopediaText(info?.description) : info?.description;
+    const imageUrl = /^https:\/\//.test(media?.url || '') ? media.url
+        : (/^https:\/\//.test(info?.image || '') ? info.image : '');
+    const credit = media?.url && typeof getMuseumMediaCredit === 'function' ? getMuseumMediaCredit(name, media) : '';
+    await showModal({
+        title: `${levelLabel ? `${escapeChallengeHtml(levelLabel)} · ` : ''}<em>${escapeChallengeHtml(name)}</em>`,
+        message: `
+            ${imageUrl ? `<figure class="yesterday-answer-figure">
+                <img class="curiosity-image" src="${escapeChallengeHtml(imageUrl)}" alt="${escapeChallengeHtml(name)}" loading="lazy" onerror="this.closest('figure').remove()">
+                ${credit ? `<figcaption>${credit}</figcaption>` : ''}
+            </figure>` : ''}
+            ${info?.isLanguageFallback ? `<p class="encyclopedia-language-note">${t('encyclopedia.englishFallback')}</p>` : ''}
+            ${summary ? `<p class="curiosity-text"${info?.language ? ` lang="${escapeChallengeHtml(info.language)}"` : ''}>${renderEncyclopediaHtml(summary, info.italicTerms || [])}</p>`
+                : `<p>${t('museum.noSummary')}</p>`}
+            ${info?.url ? `<a href="${escapeChallengeHtml(info.url)}" target="_blank" rel="noopener" class="clade-link">${t('tree.encyclopedia')}</a>` : ''}
+        `,
+        closeOnOverlay: true
+    });
 }
 
 function readHomeFlag(key) {
@@ -1456,6 +1534,8 @@ function saveMuseumFilters() {
 })();
 
 let museumOverrideCatalogPromise = null;
+// Reviewed extra restorations per genus (phylosaur_media_overrides.json → galleries).
+let museumGalleryCatalog = {};
 const museumCommonsOverrideRequests = new Map();
 let museumFallbackCatalogPromise = null;
 let museumPaleodataCatalogPromise = null;
@@ -1829,12 +1909,15 @@ function renderMuseumPaleodata(record, timeline = {}) {
 
 async function loadMuseumOverrideCatalog() {
     if (!museumOverrideCatalogPromise) {
-        museumOverrideCatalogPromise = fetch('phylosaur_media_overrides.json?v=47')
+        museumOverrideCatalogPromise = fetch('phylosaur_media_overrides.json?v=48')
             .then(response => {
                 if (!response.ok) throw new Error(`Media overrides HTTP ${response.status}`);
                 return response.json();
             })
-            .then(catalog => catalog.taxa || {})
+            .then(catalog => {
+                museumGalleryCatalog = catalog.galleries || {};
+                return catalog.taxa || {};
+            })
             .catch(error => {
                 console.warn('Museum media overrides unavailable:', error);
                 museumOverrideCatalogPromise = null;
@@ -1843,6 +1926,53 @@ async function loadMuseumOverrideCatalog() {
     }
 
     return museumOverrideCatalogPromise;
+}
+
+// Commons thumbnails come at fixed steps; the strip uses the 250px one of the same file.
+function museumThumbUrl(url) {
+    return String(url || '').replace(/\/\d+px-([^/]+)$/, '/250px-$1');
+}
+
+// Under the main picture, when reviewed alternatives exist: small thumbnails that swap the
+// large picture (and the credit the enlarged viewer shows). The main picture comes first.
+function renderMuseumEntryGallery(figure, name, mainMedia) {
+    try {
+        buildMuseumEntryGallery(figure, name, mainMedia);
+    } catch (error) {
+        console.warn('Museum gallery unavailable:', error);
+    }
+}
+
+function buildMuseumEntryGallery(figure, name, mainMedia) {
+    if (typeof figure?.querySelector !== 'function') return;
+    figure.querySelector('.museum-entry-thumbs')?.remove();
+    const button = figure.querySelector('.museum-entry-image-button');
+    if (!button?.insertAdjacentElement || !mainMedia?.url) return;
+    const gallery = typeof museumGalleryCatalog === 'object' && museumGalleryCatalog ? museumGalleryCatalog : {};
+    const extras = (gallery[name] || []).filter(item =>
+        /^https:\/\//.test(item?.url || '') && item.file_title !== mainMedia.file_title);
+    if (!extras.length) return;
+    const items = [mainMedia, ...extras];
+    const strip = document.createElement('div');
+    strip.className = 'museum-entry-thumbs';
+    strip.setAttribute('role', 'group');
+    strip.setAttribute('aria-label', t('museum.otherRestorations'));
+    strip.innerHTML = items.map((item, index) => `
+        <button type="button" class="museum-entry-thumb" data-index="${index}" aria-pressed="${index === 0}"
+                aria-label="${escapeChallengeHtml(t('museum.restorationN', { n: index + 1, total: items.length }))}">
+            <img src="${escapeChallengeHtml(museumThumbUrl(item.url))}" alt="" loading="lazy">
+        </button>`).join('');
+    strip.addEventListener('click', event => {
+        const thumb = event.target.closest('.museum-entry-thumb');
+        const item = thumb && items[Number(thumb.dataset.index)];
+        if (!item) return;
+        const image = button.querySelector('img');
+        if (image) image.src = item.url;
+        activeMuseumEntryMedia = { ...activeMuseumEntryMedia, url: item.url, credit: getMuseumMediaCredit(name, item) };
+        strip.querySelectorAll('.museum-entry-thumb')
+            .forEach(other => other.setAttribute('aria-pressed', String(other === thumb)));
+    });
+    button.insertAdjacentElement('afterend', strip);
 }
 
 async function loadMuseumFallbackCatalog() {
@@ -1892,7 +2022,9 @@ async function resolveMuseumCommonsOverride(override) {
                 throw new Error('Commons image URL, artist or licence unavailable');
             }
             return {
-                ...override, url, artist, license,
+                // A reviewed artist name wins over the raw Commons field (which can carry
+                // e-mail addresses and file names).
+                ...override, url, artist: override.artist || artist, license,
                 license_url: /^https:\/\//.test(metadata.LicenseUrl?.value || '')
                     ? metadata.LicenseUrl.value : '',
                 usage_terms: plainText(metadata.UsageTerms?.value) || license
@@ -2627,6 +2759,7 @@ async function showMuseumEntry(name, { step = 0, ghost = null } = {}) {
             url: media?.url || null,
             credit
         };
+        renderMuseumEntryGallery(figure, name, media);
     }).catch(error => {
         if (!isCurrentEntry()) return;
         console.warn(`Museum illustration unavailable for ${name}:`, error);
@@ -2637,6 +2770,14 @@ async function showMuseumEntry(name, { step = 0, ghost = null } = {}) {
     void wikiPromise.then(wikiInfo => {
         if (!isCurrentEntry()) return;
         const description = overlay.querySelector('.museum-entry-description');
+        if (description && wikiInfo?.description) {
+            // Said where it is read, not in the footer: the text below is in another language.
+            if (wikiInfo.language) description.lang = wikiInfo.language;
+            if (wikiInfo.isLanguageFallback) {
+                description.insertAdjacentHTML('beforebegin',
+                    `<p class="encyclopedia-language-note museum-entry-language-note">${t('encyclopedia.englishFallback')}</p>`);
+            }
+        }
         if (description) {
             // Scientific names keep the italics Wikipedia gave them.
             if (wikiInfo?.description && wikiInfo.italicTerms?.length) {
@@ -2650,8 +2791,6 @@ async function showMuseumEntry(name, { step = 0, ghost = null } = {}) {
         const readMoreSlot = overlay.querySelector('.museum-entry-read-more-slot');
         if (readMoreSlot && wikiInfo?.url) {
             readMoreSlot.innerHTML = `
-                ${wikiInfo.isLanguageFallback
-                    ? `<p class="encyclopedia-language-note">${t('encyclopedia.englishFallback')}</p>` : ''}
                 <a class="museum-entry-read-more" href="${escapeChallengeHtml(wikiInfo.url)}"
                    target="_blank" rel="noopener">
                     <span>${t('museum.readWikipedia')}</span>

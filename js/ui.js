@@ -240,7 +240,8 @@ function showModal(options) {
     overlay.dataset.appModal = 'true';
     overlay.setAttribute('role', 'dialog');
     overlay.setAttribute('aria-modal', 'true');
-    overlay.setAttribute('aria-label', options.title || 'Dialog');
+    // Titles may carry markup (an italic genus); the accessible name is its plain text.
+    overlay.setAttribute('aria-label', String(options.title || 'Dialog').replace(/<[^>]*>/g, ''));
     
     const box = document.createElement('div');
     box.className = 'modal-box';

@@ -551,26 +551,36 @@ function renderTreeSnapshot(treeSnapshot) {
   const animationState = window.treeAnimationState;
   const currentNodeKeys = new Set();
   const currentEdgeKeys = new Set();
+  // A branch belongs to its child: when a guess inserts a clade between two old ones,
+  // the old child's branch is re-attached (and glides), it is not a new branch to draw.
+  const edgeChildKeys = new Map();
 
   nodes.forEach((data, clade) => {
     currentNodeKeys.add(`node:${clade}`);
-    data.children.forEach(child => currentEdgeKeys.add(`edge:${clade}->${child}`));
+    data.children.forEach(child => {
+      const edgeKey = `edge:${clade}->${child}`;
+      currentEdgeKeys.add(edgeKey);
+      edgeChildKeys.set(edgeKey, `node:${child}`);
+    });
   });
   leaves.forEach(leaf => {
+    const edgeKey = `edge:${leaf.parentNode}->${leaf.name}`;
     currentNodeKeys.add(`leaf:${leaf.name}`);
-    currentEdgeKeys.add(`edge:${leaf.parentNode}->${leaf.name}`);
+    currentEdgeKeys.add(edgeKey);
+    edgeChildKeys.set(edgeKey, `leaf:${leaf.name}`);
   });
 
   const animationMode = animationState.mode || 'default';
   const shouldAnimateArrivals = ['guess', 'hint', 'victory', 'reveal'].includes(animationMode);
+  const isNewKey = key => !animationState.nodeKeys.has(key);
   const animation = {
     mode: animationMode,
     focusKey: animationState.focusKey || null,
     newNodeKeys: shouldAnimateArrivals
-      ? new Set([...currentNodeKeys].filter(key => !animationState.nodeKeys.has(key)))
+      ? new Set([...currentNodeKeys].filter(isNewKey))
       : new Set(),
     newEdgeKeys: shouldAnimateArrivals
-      ? new Set([...currentEdgeKeys].filter(key => !animationState.edgeKeys.has(key)))
+      ? new Set([...currentEdgeKeys].filter(key => isNewKey(edgeChildKeys.get(key))))
       : new Set()
   };
 
@@ -605,11 +615,135 @@ function appendTreeSheen(group, x, y, width, height) {
   group.appendChild(sheen);
 }
 
+// ── Continuous tree motion ───────────────────────────────────────────────
+// The SVG is rebuilt on every change, so without help every box would jump to its new
+// place. Before rebuilding, the on-screen centre and width of every box is recorded;
+// afterwards each box starts where it was on screen and glides to its new place, and
+// the branches follow their ends. Only what is genuinely new is drawn in.
+const TREE_MOTION_MS = 520;
+
+function captureTreeGeometry() {
+  const geometry = new Map();
+  const svg = document.getElementById('tree-svg');
+  if (!svg) return geometry;
+  svg.querySelectorAll('[data-tree-key] > .tree-node-rect, [data-tree-key] > .tree-leaf-rect').forEach(rect => {
+    const box = rect.getBoundingClientRect();
+    if (!box.width || !box.height) return;
+    geometry.set(rect.parentNode.dataset.treeKey, {
+      x: box.left + box.width / 2,
+      y: box.top + box.height / 2,
+      width: box.width
+    });
+  });
+  return geometry;
+}
+
+function treeEdgePath(from, to, halfHeight) {
+  const top = from.y + halfHeight * from.scale;
+  const bottom = to.y - halfHeight * to.scale;
+  const midY = (top + bottom) / 2;
+  return `M ${from.x} ${top} C ${from.x} ${midY}, ${to.x} ${midY}, ${to.x} ${bottom}`;
+}
+
+function stopTreeMotion() {
+  if (window.treeMotionFrame) cancelAnimationFrame(window.treeMotionFrame);
+  window.treeMotionFrame = 0;
+}
+
+function startTreeMotion(svg, { centers, parents, previous, nodeWidth, halfHeight, arrivalMode }) {
+  stopTreeMotion();
+  const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  const ctm = svg.getScreenCTM?.();
+  if (reduceMotion || !ctm || !previous.size) return false;
+
+  const inverse = ctm.inverse();
+  const toSvg = (x, y) => new DOMPoint(x, y).matrixTransform(inverse);
+  const finalWidth = nodeWidth * ctm.a;
+  const starts = new Map();
+  const startOf = key => {
+    if (starts.has(key)) return starts.get(key);
+    const end = centers.get(key);
+    const old = previous.get(key);
+    let start;
+    if (old) {
+      const point = toSvg(old.x, old.y);
+      start = { x: point.x, y: point.y, scale: finalWidth ? old.width / finalWidth : 1, moved: true };
+    } else {
+      // Something new comes out of the place its parent is coming from.
+      const parentKey = parents.get(key);
+      const parent = parentKey && centers.has(parentKey) ? startOf(parentKey) : null;
+      start = parent ? { x: parent.x, y: parent.y, scale: arrivalMode ? 1 : 0.6, moved: !arrivalMode }
+        : { x: end.x, y: end.y, scale: 1, moved: false };
+    }
+    starts.set(key, start);
+    return start;
+  };
+  centers.forEach((_end, key) => startOf(key));
+
+  const travel = [...centers].some(([key, end]) => {
+    const start = starts.get(key);
+    return Math.abs(start.x - end.x) > 0.5 || Math.abs(start.y - end.y) > 0.5
+      || Math.abs(start.scale - 1) > 0.01;
+  });
+  if (!travel) return false;
+
+  const movers = [];
+  svg.querySelectorAll('[data-tree-key], [data-tree-follow]').forEach(element => {
+    const key = element.dataset.treeFollow || element.dataset.treeKey;
+    const start = starts.get(key);
+    // New boxes in a guess or hint have their own entrance; they are not slid in.
+    if (start?.moved) movers.push({ element, key });
+  });
+  const edges = Array.from(svg.querySelectorAll('path[data-edge-to]'));
+  const ease = p => (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2);
+  const pointAt = (key, e) => {
+    const start = starts.get(key);
+    const end = centers.get(key);
+    return {
+      x: start.x + (end.x - start.x) * e,
+      y: start.y + (end.y - start.y) * e,
+      scale: start.scale + (1 - start.scale) * e
+    };
+  };
+  const paint = e => {
+    movers.forEach(({ element, key }) => {
+      const end = centers.get(key);
+      const point = pointAt(key, e);
+      element.setAttribute('transform',
+        `translate(${point.x} ${point.y}) scale(${point.scale}) translate(${-end.x} ${-end.y})`);
+    });
+    edges.forEach(path => {
+      path.setAttribute('d', treeEdgePath(pointAt(path.dataset.edgeFrom, e), pointAt(path.dataset.edgeTo, e), halfHeight));
+    });
+  };
+
+  const began = performance.now();
+  const frame = now => {
+    if (!svg.isConnected) return stopTreeMotion();
+    const p = Math.min(1, (now - began) / TREE_MOTION_MS);
+    if (p < 1) {
+      paint(ease(p));
+      window.treeMotionFrame = requestAnimationFrame(frame);
+      return;
+    }
+    movers.forEach(({ element }) => element.removeAttribute('transform'));
+    paint(1);
+    movers.forEach(({ element }) => element.removeAttribute('transform'));
+    window.treeMotionFrame = 0;
+  };
+  paint(0);
+  window.treeMotionFrame = requestAnimationFrame(frame);
+  return true;
+}
+
 function renderTreeModel(nodes, leaves, animation = {}) {
   const container = document.getElementById('tree-container');
   const wrapper = document.getElementById('tree-scroll-wrapper');
   if (!container || !wrapper || !nodes.has('Dinosauria')) return;
 
+  // Where every box is on screen right now (mid-glide included), before the rebuild.
+  const previousGeometry = captureTreeGeometry();
+  stopTreeMotion();
   const savedScrollLeft = container.scrollLeft;
   const savedScrollTop = container.scrollTop;
   const animationMode = animation.mode || 'default';
@@ -823,6 +957,20 @@ function renderTreeModel(nodes, leaves, animation = {}) {
   
   svg.setAttribute('viewBox', `${minX - pad} 0 ${svgW} ${svgH}`);
   svg.setAttribute('preserveAspectRatio', 'xMidYMin meet');
+  // When the existing tree has to make room, the new branch waits for the glide.
+  svg.style.setProperty('--tree-grow-delay', previousGeometry.size ? '0.36s' : '0s');
+
+  const motionCenters = new Map();
+  const motionParents = new Map();
+  nodePositions.forEach((pos, clade) => {
+    motionCenters.set(`node:${clade}`, { x: pos.x, y: pos.y });
+    if (parentMap.has(clade)) motionParents.set(`node:${clade}`, `node:${parentMap.get(clade)}`);
+  });
+  leafPositions.forEach((leaf, name) => {
+    motionCenters.set(`leaf:${name}`, { x: leaf.x, y: leaf.y });
+    motionParents.set(`leaf:${name}`, `node:${leaf.parentNode}`);
+  });
+  const restingPoint = key => ({ ...motionCenters.get(key), scale: 1 });
   svg.innerHTML = '<defs><linearGradient id="tree-sheen-gradient" x1="0" y1="0" x2="0" y2="1">'
     + '<stop offset="0" class="tree-sheen-start"/><stop offset="0.6" class="tree-sheen-end"/>'
     + '</linearGradient></defs>';
@@ -833,10 +981,11 @@ function renderTreeModel(nodes, leaves, animation = {}) {
       const cp = nodePositions.get(child);
       if (!cp) return;
       
-      const midY = (pos.y + nodeHeight / 2 + cp.y - nodeHeight / 2) / 2;
       const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
       const edgeKey = `edge:${clade}->${child}`;
-      path.setAttribute('d', `M ${pos.x} ${pos.y + nodeHeight / 2} C ${pos.x} ${midY}, ${cp.x} ${midY}, ${cp.x} ${cp.y - nodeHeight / 2}`);
+      path.dataset.edgeFrom = `node:${clade}`;
+      path.dataset.edgeTo = `node:${child}`;
+      path.setAttribute('d', treeEdgePath(restingPoint(path.dataset.edgeFrom), restingPoint(path.dataset.edgeTo), nodeHeight / 2));
       path.setAttribute('pathLength', '1');
       path.setAttribute('class', [
         'tree-line',
@@ -922,6 +1071,7 @@ nodes.forEach((data, clade) => {
       const isCollapsed = window.collapsedClades.has(clade);
       toggleG.setAttribute('class', 'tree-collapse-toggle');
       toggleG.dataset.treeToggle = clade;
+      toggleG.dataset.treeFollow = nodeKey;
       toggleG.setAttribute('aria-expanded', String(!isCollapsed));
       toggleG.style.cursor = 'pointer';
       makeTreeElementInteractive(
@@ -973,13 +1123,14 @@ nodes.forEach((data, clade) => {
     const pp = nodePositions.get(leaf.parentNode);
     if (!pp) return;
     
-    const midY = (pp.y + nodeHeight / 2 + leaf.y - nodeHeight / 2) / 2;
     const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
     const edgeKey = `edge:${leaf.parentNode}->${name}`;
     const lineType = leaf.isTarget
       ? 'tree-line-revealed'
       : (leaf.isHint ? 'tree-line-hint' : 'tree-line-guess');
-    path.setAttribute('d', `M ${pp.x} ${pp.y + nodeHeight / 2} C ${pp.x} ${midY}, ${leaf.x} ${midY}, ${leaf.x} ${leaf.y - nodeHeight / 2}`);
+    path.dataset.edgeFrom = `node:${leaf.parentNode}`;
+    path.dataset.edgeTo = `leaf:${name}`;
+    path.setAttribute('d', treeEdgePath(restingPoint(path.dataset.edgeFrom), restingPoint(path.dataset.edgeTo), nodeHeight / 2));
     path.setAttribute('pathLength', '1');
     path.setAttribute('class', [
       'tree-line',
@@ -1102,6 +1253,16 @@ leafPositions.forEach((leaf, name) => {
 
       if (focusTarget) frameTreeFocus(focusTarget);
     }
+
+    // Framing above measured the final layout; now the boxes start from where they were.
+    startTreeMotion(svg, {
+      centers: motionCenters,
+      parents: motionParents,
+      previous: previousGeometry,
+      nodeWidth,
+      halfHeight: nodeHeight / 2,
+      arrivalMode: ['guess', 'hint', 'victory', 'reveal'].includes(animationMode)
+    });
   });
 
   initTreePanning();

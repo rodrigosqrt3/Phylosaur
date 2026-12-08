@@ -2055,7 +2055,8 @@ min-width: 100%;
   stroke-width: 2;
   fill: none;
   stroke-linecap: round;
-  transition: all var(--motion-standard);
+  /* Not "all": the branch shape (d) is driven frame by frame while the tree glides. */
+  transition: stroke var(--motion-standard), stroke-width var(--motion-standard), opacity var(--motion-standard);
 }
 
 .tree-line-revealed {
@@ -2935,7 +2936,12 @@ body:not(.light-mode) .tree-best-destination rect {
   text-align: center;
 }
 
-.guest-account-note-action {
+.guest-account-note .guest-account-note-action {
+  /* An inline link inside a sentence: the 44px button minimum would open a gap in the line. */
+  min-height: 0;
+  min-width: 0;
+  display: inline;
+  line-height: inherit;
   padding: 0;
   border: 0;
   background: none;
@@ -3576,27 +3582,29 @@ body:not(.light-mode) .tree-best-destination rect {
   to   { stroke-dashoffset: 0; opacity: 1; }
 }
 
+/* A new box condenses like a pane of glass: frosted and see-through, then sharp. */
 @keyframes nodeAppear {
-  0%   { opacity: 0; transform: scale(0.82); }
-  70%  { transform: scale(1.025); }
-  100% { opacity: 1; transform: scale(1); }
+  0%   { opacity: 0; transform: translateY(6px) scale(0.95); filter: blur(7px); }
+  55%  { opacity: 0.92; filter: blur(1.5px); }
+  100% { opacity: 1; transform: none; filter: blur(0); }
 }
 
 .new-node {
   transform-box: fill-box;
   transform-origin: center;
-  animation: nodeAppear 0.32s cubic-bezier(0.22, 0.8, 0.35, 1) 0.12s both;
+  animation: nodeAppear 0.5s cubic-bezier(0.22, 0.8, 0.35, 1) calc(var(--tree-grow-delay, 0s) + 0.12s) both;
 }
+
 
 .new-line {
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
-  animation: branchGrow 0.72s cubic-bezier(0.4, 0, 0.2, 1) both;
+  animation: branchGrow 0.72s cubic-bezier(0.4, 0, 0.2, 1) var(--tree-grow-delay, 0s) both;
 }
 
 /* Let the connecting branch finish before the newly guessed genus arrives. */
 .new-node.tree-guess-arrival {
-  animation-delay: 0.72s;
+  animation-delay: calc(var(--tree-grow-delay, 0s) + 0.72s);
 }
 
 @keyframes hintArrivalGlow {
@@ -3625,8 +3633,8 @@ body:not(.light-mode) .tree-best-destination rect {
 }
 
 .new-node.tree-hint-arrival {
-  animation: nodeAppear 0.32s cubic-bezier(0.22, 0.8, 0.35, 1) 0.12s both,
-             hintArrivalGlow 0.75s ease-out 0.12s;
+  animation: nodeAppear 0.5s cubic-bezier(0.22, 0.8, 0.35, 1) calc(var(--tree-grow-delay, 0s) + 0.12s) both,
+             hintArrivalGlow 0.75s ease-out calc(var(--tree-grow-delay, 0s) + 0.12s);
 }
 
 .tree-victory-path,
@@ -3635,18 +3643,18 @@ body:not(.light-mode) .tree-best-destination rect {
 }
 
 .new-line.tree-victory-path {
-  animation: branchGrow 0.72s cubic-bezier(0.4, 0, 0.2, 1) both,
-             victoryPathGlow 0.9s ease-in-out 0.72s 2;
+  animation: branchGrow 0.72s cubic-bezier(0.4, 0, 0.2, 1) var(--tree-grow-delay, 0s) both,
+             victoryPathGlow 0.9s ease-in-out calc(var(--tree-grow-delay, 0s) + 0.72s) 2;
 }
 
 .new-node.tree-victory-node {
-  animation: nodeAppear 0.32s cubic-bezier(0.22, 0.8, 0.35, 1) 0.12s both,
-             victoryPathGlow 0.9s ease-in-out 0.44s 2;
+  animation: nodeAppear 0.5s cubic-bezier(0.22, 0.8, 0.35, 1) calc(var(--tree-grow-delay, 0s) + 0.12s) both,
+             victoryPathGlow 0.9s ease-in-out calc(var(--tree-grow-delay, 0s) + 0.44s) 2;
 }
 
 .new-node.tree-victory-node.tree-guess-arrival {
-  animation: nodeAppear 0.32s cubic-bezier(0.22, 0.8, 0.35, 1) 0.72s both,
-             victoryPathGlow 0.9s ease-in-out 1.08s 2;
+  animation: nodeAppear 0.5s cubic-bezier(0.22, 0.8, 0.35, 1) calc(var(--tree-grow-delay, 0s) + 0.72s) both,
+             victoryPathGlow 0.9s ease-in-out calc(var(--tree-grow-delay, 0s) + 1.08s) 2;
 }
 
 .tree-reveal-target {
@@ -4360,11 +4368,68 @@ body.light-mode .difficulty-btn .tier-indicator.filled {
   }
 }
 
+/* The frame follows the picture's own proportions (a wide restoration no longer sits in a
+   tall black box); 4:3 holds the space while it loads, and tall pictures are capped. */
 .museum-entry-image-button img {
     display: block;
     width: 100%;
-    height: min(58vh, 600px);
+    height: auto;
+    aspect-ratio: auto 4 / 3;
+    max-height: min(58vh, 600px);
     object-fit: contain;
+}
+
+/* Other reviewed restorations: a row of small thumbnails under the main picture. */
+.museum-entry-thumbs {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+    padding: 2px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+}
+
+.museum-entry-thumbs::-webkit-scrollbar {
+    display: none;
+}
+
+.museum-entry-thumb {
+    flex: 0 0 auto;
+    width: 76px;
+    height: 56px;
+    min-height: 0;
+    padding: 0;
+    overflow: hidden;
+    background: var(--bg-darkest);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    box-shadow: none;
+    opacity: 0.62;
+    cursor: pointer;
+    transition: opacity var(--motion-fast, 0.15s) ease, border-color var(--motion-fast, 0.15s) ease;
+}
+
+.museum-entry-thumb::before {
+    display: none;
+}
+
+.museum-entry-thumb img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.museum-entry-thumb[aria-pressed="true"] {
+    opacity: 1;
+    border-color: var(--color-accent);
+}
+
+@media (hover: hover) {
+    .museum-entry-thumb:hover {
+        opacity: 1;
+    }
 }
 
 .museum-entry-image-button span {
@@ -4804,7 +4869,7 @@ body.light-mode .museum-time-range {
     }
 
     .museum-entry-image-button img {
-        height: min(48vh, 460px);
+        max-height: min(48vh, 460px);
     }
 
     .museum-entry-description {
@@ -7013,6 +7078,10 @@ body.light-mode .stat-label {
     line-height: 1.4;
 }
 
+.museum-entry-language-note {
+    margin: 0 0 8px;
+}
+
 .museum-card-related-taxon {
     display: block;
     color: var(--color-secondary);
@@ -9066,6 +9135,108 @@ html[data-theme="light"] body .stats-dashboard .stat {
 .home-streak strong {
   color: var(--color-primary);
   font-weight: 600;
+}
+
+/* Yesterday's answers: a quiet line under the levels (a column under each level on desktop). */
+.home-yesterday {
+  margin: -6px 0 26px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-subtle);
+  text-align: center;
+}
+
+.home-yesterday-title {
+  margin: 0 0 6px;
+  color: var(--color-muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+.home-yesterday-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.home-yesterday-answer {
+  min-height: 36px;
+  padding: 4px 2px;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--color-secondary);
+  font-family: var(--font-text);
+  font-size: 0.98rem;
+  font-weight: 400;
+  letter-spacing: normal;
+  text-transform: none;
+  cursor: pointer;
+}
+
+.home-yesterday-answer em {
+  text-decoration: underline;
+  text-decoration-color: var(--border-subtle);
+  text-underline-offset: 3px;
+}
+
+.home-yesterday-level {
+  margin-right: 6px;
+  color: var(--color-muted);
+  font-family: var(--font-display);
+  font-size: 0.78em;
+  font-weight: 600;
+}
+
+@media (hover: hover) {
+  .home-yesterday-answer:hover {
+    color: var(--color-primary);
+  }
+
+  .home-yesterday-answer:hover em {
+    text-decoration-color: currentColor;
+  }
+}
+
+@media (pointer: coarse) {
+  .home-yesterday-answer {
+    min-height: 44px;
+  }
+}
+
+@media (min-width: 1000px) {
+  .home-yesterday-list {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .home-yesterday-list > li {
+    grid-column: var(--level-column, auto);
+  }
+}
+
+.yesterday-answer-figure {
+  margin: 0 0 14px;
+}
+
+.yesterday-answer-figure .curiosity-image {
+  margin-bottom: 6px;
+}
+
+.yesterday-answer-figure figcaption {
+  color: var(--color-muted);
+  font-size: 0.78em;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.yesterday-answer-figure figcaption a {
+  color: inherit;
 }
 
 .home-streak-mark {
