@@ -9137,89 +9137,66 @@ html[data-theme="light"] body .stats-dashboard .stat {
   font-weight: 600;
 }
 
-/* Yesterday's answers: a quiet line under the levels (a column under each level on desktop). */
-.home-yesterday {
-  margin: -6px 0 26px;
-  padding-top: 12px;
-  border-top: 1px solid var(--border-subtle);
-  text-align: center;
+/* Yesterday's answers: a small round button beside the "?" opens a list of the levels. */
+.home-yesterday-button {
+  margin-left: -4px;
 }
 
-.home-yesterday-title {
-  margin: 0 0 6px;
-  color: var(--color-muted);
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
+.home-yesterday-button svg {
+  display: block;
 }
 
-.home-yesterday-list {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0 18px;
-  margin: 0;
+.yesterday-list {
+  display: grid;
+  gap: 2px;
+  margin: 4px 0 0;
   padding: 0;
   list-style: none;
 }
 
-.home-yesterday-answer {
-  min-height: 36px;
-  padding: 4px 2px;
+.modal-box .yesterday-list-answer {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+  padding: 8px 12px;
   border: 0;
+  border-bottom: 1px solid var(--border-subtle);
+  border-radius: 0;
   background: none;
   box-shadow: none;
   color: var(--color-secondary);
   font-family: var(--font-text);
-  font-size: 0.98rem;
+  font-size: 1rem;
   font-weight: 400;
   letter-spacing: normal;
   text-transform: none;
-  cursor: pointer;
+  transform: none;
 }
 
-.home-yesterday-answer em {
-  text-decoration: underline;
-  text-decoration-color: var(--border-subtle);
-  text-underline-offset: 3px;
+.yesterday-list li:last-child .yesterday-list-answer {
+  border-bottom: 0;
 }
 
-.home-yesterday-level {
-  margin-right: 6px;
+.yesterday-list-level {
   color: var(--color-muted);
-  font-family: var(--font-display);
-  font-size: 0.78em;
-  font-weight: 600;
+  font-size: 0.86em;
+}
+
+.yesterday-list-answer em {
+  color: var(--color-primary);
+  font-size: 1.06em;
 }
 
 @media (hover: hover) {
-  .home-yesterday-answer:hover {
-    color: var(--color-primary);
-  }
-
-  .home-yesterday-answer:hover em {
-    text-decoration-color: currentColor;
+  .modal-box .yesterday-list-answer:hover {
+    background: rgba(255, 255, 255, 0.04);
+    transform: none;
   }
 }
-
-@media (pointer: coarse) {
-  .home-yesterday-answer {
-    min-height: 44px;
-  }
-}
-
-@media (min-width: 1000px) {
-  .home-yesterday-list {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 16px;
-  }
-
-  .home-yesterday-list > li {
-    grid-column: var(--level-column, auto);
-  }
-}
-
 .yesterday-answer-figure {
   margin: 0 0 14px;
 }

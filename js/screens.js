@@ -130,9 +130,16 @@ function loadYesterdayAnswers() {
     return yesterdayAnswersRequest.promise;
 }
 
+// Players still finishing yesterday's game after the reset must not see its answer,
+// so the line stays hidden for a few hours (the server applies the same rule).
+const YESTERDAY_ANSWERS_DELAY_HOURS = 3;
+
+function yesterdayAnswersAvailable(now = new Date()) {
+    return now.getUTCHours() >= YESTERDAY_ANSWERS_DELAY_HOURS;
+}
+
 async function updateHomeYesterday(homeCard) {
-    const levels = homeCard?.querySelector('.difficulty-home-levels');
-    if (!levels) return;
+    if (!homeCard?.querySelector || !yesterdayAnswersAvailable()) return;
     let answers = [];
     try {
         answers = await loadYesterdayAnswers();
@@ -140,28 +147,44 @@ async function updateHomeYesterday(homeCard) {
         console.warn('Yesterday answers unavailable:', error);
         return;
     }
-    if (!homeCard.isConnected || !answers.length) return;
-    homeCard.querySelector('.home-yesterday')?.remove();
+    if (!homeCard.isConnected) return;
     const order = Object.keys(HOME_LEVEL_NUMERALS);
-    const items = answers
+    const list = answers
         .filter(answer => HOME_LEVEL_NUMERALS[answer.difficulty] && answer.name)
-        .sort((a, b) => order.indexOf(a.difficulty) - order.indexOf(b.difficulty))
-        .map(answer => {
-            const name = escapeChallengeHtml(answer.name);
-            const level = t(HOME_LEVEL_KEYS[answer.difficulty]);
-            return `<li style="--level-column: ${order.indexOf(answer.difficulty) + 1}"><button type="button" class="home-yesterday-answer" data-name="${name}"
-                        data-level="${escapeChallengeHtml(level)}" aria-label="${escapeChallengeHtml(level)}: ${name}"
-                        onclick="showYesterdayAnswer(this.dataset.name, this.dataset.level)">
-                    <span class="home-yesterday-level" aria-hidden="true">${HOME_LEVEL_NUMERALS[answer.difficulty]}</span>
-                    <em>${name}</em>
-                </button></li>`;
-        }).join('');
-    if (!items) return;
-    const section = document.createElement('section');
-    section.className = 'home-yesterday';
-    section.setAttribute('aria-label', t('home.yesterday'));
-    section.innerHTML = `<h3 class="home-yesterday-title">${t('home.yesterday')}</h3><ul class="home-yesterday-list">${items}</ul>`;
-    levels.insertAdjacentElement('afterend', section);
+        .sort((a, b) => order.indexOf(a.difficulty) - order.indexOf(b.difficulty));
+    const curiosity = homeCard.querySelector('.home-curiosity');
+    homeCard.querySelector('.home-yesterday-button')?.remove();
+    if (!list.length || !curiosity) return;
+    // A small round button beside the "?", the same family: it opens the list on demand.
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'home-curiosity home-yesterday-button';
+    button.setAttribute('aria-label', t('home.yesterday'));
+    button.title = t('home.yesterday');
+    button.innerHTML = `<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v4h4"/><path d="M12 7.5V12l3 2"/></svg>`;
+    button.addEventListener('click', () => showYesterdayAnswers(list));
+    curiosity.insertAdjacentElement('afterend', button);
+}
+
+async function showYesterdayAnswers(list) {
+    const rows = list.map((answer, index) => {
+        const level = t(HOME_LEVEL_KEYS[answer.difficulty]);
+        return `<li><button type="button" class="modal-btn yesterday-list-answer" data-result="answer:${index}">
+                <span class="yesterday-list-level">${escapeChallengeHtml(level)}</span>
+                <em>${escapeChallengeHtml(answer.name)}</em>
+            </button></li>`;
+    }).join('');
+    const result = await showModal({
+        title: t('home.yesterday'),
+        message: `<ul class="yesterday-list">${rows}</ul>`,
+        buttons: [{ text: t('common.ok'), value: 'ok', primary: true, autofocus: true }],
+        closeOnOverlay: true
+    });
+    const match = /^answer:(\d+)$/.exec(result || '');
+    const answer = match && list[Number(match[1])];
+    if (answer) showYesterdayAnswer(answer.name, t(HOME_LEVEL_KEYS[answer.difficulty]));
 }
 
 async function showYesterdayAnswer(name, levelLabel = '') {
@@ -1909,7 +1932,7 @@ function renderMuseumPaleodata(record, timeline = {}) {
 
 async function loadMuseumOverrideCatalog() {
     if (!museumOverrideCatalogPromise) {
-        museumOverrideCatalogPromise = fetch('phylosaur_media_overrides.json?v=48')
+        museumOverrideCatalogPromise = fetch('phylosaur_media_overrides.json?v=49')
             .then(response => {
                 if (!response.ok) throw new Error(`Media overrides HTTP ${response.status}`);
                 return response.json();
@@ -1930,7 +1953,11 @@ async function loadMuseumOverrideCatalog() {
 
 // Commons thumbnails come at fixed steps; the strip uses the 250px one of the same file.
 function museumThumbUrl(url) {
-    return String(url || '').replace(/\/\d+px-([^/]+)$/, '/250px-$1');
+    const value = String(url || '');
+    if (/\/\d+px-[^/]+$/.test(value)) return value.replace(/\/\d+px-([^/]+)$/, '/250px-$1');
+    // Original uploads (TotalDino art) get the thumbnail path instead of the full file.
+    const original = /^(https:\/\/upload\.wikimedia\.org\/wikipedia\/commons)\/([0-9a-f]\/[0-9a-f]{2})\/([^/]+\.(?:png|jpe?g))$/i.exec(value);
+    return original ? `${original[1]}/thumb/${original[2]}/${original[3]}/250px-${original[3]}` : value;
 }
 
 // Under the main picture, when reviewed alternatives exist: small thumbnails that swap the
