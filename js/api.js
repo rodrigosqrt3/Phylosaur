@@ -402,6 +402,21 @@ function decodeEncyclopediaEntities(text) {
   });
 }
 
+// Some articles carry a doubled bracket left by a removed pronunciation template,
+// e.g. "Carnotaurus ((do latim …)": while the brackets do not balance, merge doubles.
+function collapseUnbalancedBrackets(value) {
+  let text = String(value || '');
+  const count = pattern => (text.match(pattern) || []).length;
+  for (let guard = 0; guard < 5; guard++) {
+    const opens = count(/[(（]/g);
+    const closes = count(/[)）]/g);
+    if (opens > closes && /[(（]\s*[(（]/.test(text)) text = text.replace(/([(（])\s*[(（]/, '$1');
+    else if (closes > opens && /[)）]\s*[)）]/.test(text)) text = text.replace(/([)）])\s*[)）]/, '$1');
+    else break;
+  }
+  return text;
+}
+
 function cleanEncyclopediaExtract(raw) {
   const open = ENCYCLOPEDIA_ITALIC_OPEN;
   const close = ENCYCLOPEDIA_ITALIC_CLOSE;
@@ -444,6 +459,7 @@ function cleanEncyclopediaExtract(raw) {
     .replace(/ *\n[\s]*/g, '\n')
     .replace(/ {2,}/g, ' ')
     .trim();
+  marked = collapseUnbalancedBrackets(marked);
   const text = marked.replace(/[]/g, '').trim();
   const italicTerms = [...new Set([...marked.matchAll(/([^]+)/g)]
     .map(match => match[1].replace(/\s+/g, ' ').trim())

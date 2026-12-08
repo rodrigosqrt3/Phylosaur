@@ -592,13 +592,13 @@
       "source": "wikimedia"
     },
     "Xenoceratops": {
-      "file_title": "File:Xenoceratops environment.jpg",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Xenoceratops_environment.jpg/960px-Xenoceratops_environment.jpg",
-      "file_page": "https://commons.wikimedia.org/wiki/File:Xenoceratops_environment.jpg",
-      "artist": "ABelov2014",
-      "license": "CC BY-SA 3.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
-      "usage_terms": "Creative Commons Attribution-Share Alike 3.0 Unported",
+      "file_title": "File:Xenoceratops NT small.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Xenoceratops_NT_small.jpg",
+      "file_page": "https://commons.wikimedia.org/wiki/File:Xenoceratops_NT_small.jpg",
+      "artist": "Nobu Tamura",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "usage_terms": "Creative Commons Attribution-Share Alike 4.0",
       "source": "wikimedia"
     },
     "Saturnalia": {
@@ -1273,9 +1273,13 @@
       "source": "wikimedia"
     },
     "Wuerhosaurus": {
-      "file_title": "File:Wuerhosaurus homheni.png",
-      "file_page": "https://commons.wikimedia.org/wiki/File:Wuerhosaurus_homheni.png",
-      "resolve_commons_metadata": true,
+      "file_title": "File:Wuerhosaurus sketch2.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Wuerhosaurus_sketch2.jpg/960px-Wuerhosaurus_sketch2.jpg",
+      "file_page": "https://commons.wikimedia.org/wiki/File:Wuerhosaurus_sketch2.jpg",
+      "artist": "Debivort at English Wikipedia",
+      "license": "CC BY-SA 3.0",
+      "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "usage_terms": "Creative Commons Attribution-Share Alike 3.0",
       "source": "wikimedia"
     },
     "Ojoraptorsaurus": {
@@ -1401,21 +1405,33 @@
       "source": "wikimedia"
     },
     "Coahuilaceratops": {
-      "file_title": "File:Life reconstruction of Coahuilaceratops (cropped).png",
-      "file_page": "https://commons.wikimedia.org/wiki/File:Life_reconstruction_of_Coahuilaceratops_(cropped).png",
-      "resolve_commons_metadata": true,
+      "file_title": "File:Coahuilaceratops NT.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/2/29/Coahuilaceratops_NT.jpg",
+      "file_page": "https://commons.wikimedia.org/wiki/File:Coahuilaceratops_NT.jpg",
+      "artist": "Nobu Tamura",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "usage_terms": "Creative Commons Attribution-Share Alike 3.0",
       "source": "wikimedia"
     },
     "Montanoceratops": {
-      "file_title": "File:Montanoceratops BW flipped.jpg",
-      "file_page": "https://commons.wikimedia.org/wiki/File:Montanoceratops_BW_flipped.jpg",
-      "resolve_commons_metadata": true,
+      "file_title": "File:Montanoceratops BW.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/fb/Montanoceratops_BW.jpg",
+      "file_page": "https://commons.wikimedia.org/wiki/File:Montanoceratops_BW.jpg",
+      "artist": "Nobu Tamura",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0",
+      "usage_terms": "Creative Commons Attribution 3.0",
       "source": "wikimedia"
     },
     "Nemegtomaia": {
-      "file_title": "File:Nesting Nemegtomaia.jpg",
-      "file_page": "https://commons.wikimedia.org/wiki/File:Nesting_Nemegtomaia.jpg",
-      "resolve_commons_metadata": true,
+      "file_title": "File:Nemegtomaia Restoration.png",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/Nemegtomaia_Restoration.png/960px-Nemegtomaia_Restoration.png",
+      "file_page": "https://commons.wikimedia.org/wiki/File:Nemegtomaia_Restoration.png",
+      "artist": "PaleoNeolitic",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0",
+      "usage_terms": "Creative Commons Attribution 4.0",
       "source": "wikimedia"
     },
     "Metriacanthosaurus": {
@@ -1479,9 +1495,13 @@
       "source": "wikimedia"
     },
     "Staurikosaurus": {
-      "file_title": "File:Staurikosaurus-mingau-colour.png",
-      "file_page": "https://commons.wikimedia.org/wiki/File:Staurikosaurus-mingau-colour.png",
-      "resolve_commons_metadata": true,
+      "file_title": "File:Staurikosaurus-mingau-blackandwhite.png",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Staurikosaurus-mingau-blackandwhite.png/960px-Staurikosaurus-mingau-blackandwhite.png",
+      "file_page": "https://commons.wikimedia.org/wiki/File:Staurikosaurus-mingau-blackandwhite.png",
+      "artist": "JohnnyMingau",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "usage_terms": "Creative Commons Attribution-Share Alike 4.0",
       "source": "wikimedia"
     },
     "Tazoudasaurus": {
@@ -1759,6 +1779,166 @@
       "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Zupaysaurus.jpg/960px-Zupaysaurus.jpg",
       "file_page": "https://commons.wikimedia.org/wiki/File:Zupaysaurus.jpg",
       "artist": "FunkMonk",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "usage_terms": "Creative Commons Attribution-Share Alike 3.0",
+      "source": "wikimedia"
+    },
+    "Barsboldia": {
+      "file_title": "File:Barsboldia sicinskii (2).jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Barsboldia_sicinskii_%282%29.jpg/960px-Barsboldia_sicinskii_%282%29.jpg",
+      "file_page": "https://commons.wikimedia.org/wiki/File:Barsboldia_sicinskii_(2).jpg",
+      "artist": "Creator:Dmitry Bogdanov",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0",
+      "usage_terms": "Creative Commons Attribution 3.0",
+      "source": "wikimedia"
+    },
+    "Dicraeosaurus": {
+      "file_title": "File:Dicraeosaurus hansemanni22.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/Dicraeosaurus_hansemanni22.jpg/960px-Dicraeosaurus_hansemanni22.jpg",
+      "file_page": "https://commons.wikimedia.org/wiki/File:Dicraeosaurus_hansemanni22.jpg",
+      "artist": "The original uploader was ДиБгд at Russian Wikipedia.",
+      "license": "CC BY-SA 3.0",
+      "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "usage_terms": "Creative Commons Attribution-Share Alike 3.0",
+      "source": "wikimedia"
+    },
+    "Draconyx": {
+      "file_title": "File:Draconyx.png",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Draconyx.png/960px-Draconyx.png",
+      "file_page": "https://commons.wikimedia.org/wiki/File:Draconyx.png",
+      "artist": "Miracusaurs",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "usage_terms": "Creative Commons Attribution-Share Alike 4.0",
+      "source": "wikimedia"
+    },
+    "Dracoraptor": {
+      "file_title": "File:Dracoraptor hanigani.PNG",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/Dracoraptor_hanigani.PNG/960px-Dracoraptor_hanigani.PNG",
+      "file_page": "https://commons.wikimedia.org/wiki/File:Dracoraptor_hanigani.PNG",
+      "artist": "Artwork by Bob Nichol.s (paleocreations.com). Published by David M. Martill, Steven U. Vidovic, Cindy Howells, John R. Nudds",
+      "license": "CC BY 2.5",
+      "license_url": "https://creativecommons.org/licenses/by/2.5",
+      "usage_terms": "Creative Commons Attribution 2.5",
+      "source": "wikimedia"
+    },
+    "Eolambia": {
+      "file_title": "File:Eolambia restoration.png",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Eolambia_restoration.png/960px-Eolambia_restoration.png",
+      "file_page": "https://commons.wikimedia.org/wiki/File:Eolambia_restoration.png",
+      "artist": "Audrey.m.horn",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "usage_terms": "Creative Commons Attribution-Share Alike 4.0",
+      "source": "wikimedia"
+    },
+    "Euhelopus": {
+      "file_title": "File:EuhelopusDB2.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/EuhelopusDB2.jpg/960px-EuhelopusDB2.jpg",
+      "file_page": "https://commons.wikimedia.org/wiki/File:EuhelopusDB2.jpg",
+      "artist": "DiBgd at English Wikipedia",
+      "license": "CC BY-SA 3.0",
+      "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "usage_terms": "Creative Commons Attribution-Share Alike 3.0",
+      "source": "wikimedia"
+    },
+    "Nemegtosaurus": {
+      "file_title": "File:Nemegtosaurus3.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Nemegtosaurus3.jpg/960px-Nemegtosaurus3.jpg",
+      "file_page": "https://commons.wikimedia.org/wiki/File:Nemegtosaurus3.jpg",
+      "artist": "Josep Asensi",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "usage_terms": "Creative Commons Attribution-Share Alike 4.0",
+      "source": "wikimedia"
+    },
+    "Qiaowanlong": {
+      "file_title": "File:Qiaowanlong NT.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/1/13/Qiaowanlong_NT.jpg",
+      "file_page": "https://commons.wikimedia.org/wiki/File:Qiaowanlong_NT.jpg",
+      "artist": "Nobu Tamura",
+      "license": "GFDL",
+      "license_url": "http://www.gnu.org/copyleft/fdl.html",
+      "usage_terms": "GNU Free Documentation License",
+      "source": "wikimedia"
+    },
+    "Rinchenia": {
+      "file_title": "File:Rinchenia Restoration.png",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Rinchenia_Restoration.png/960px-Rinchenia_Restoration.png",
+      "file_page": "https://commons.wikimedia.org/wiki/File:Rinchenia_Restoration.png",
+      "artist": "PaleoNeolitic",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0",
+      "usage_terms": "Creative Commons Attribution 4.0",
+      "source": "wikimedia"
+    },
+    "Agujaceratops": {
+      "file_title": "File:Agujaceratops BW.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/5/52/Agujaceratops_BW.jpg",
+      "file_page": "https://commons.wikimedia.org/wiki/File:Agujaceratops_BW.jpg",
+      "artist": "Nobu Tamura",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0",
+      "usage_terms": "Creative Commons Attribution 3.0",
+      "source": "wikimedia"
+    },
+    "Arackar": {
+      "file_title": "File:Arackar.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/Arackar.jpg/960px-Arackar.jpg",
+      "file_page": "https://commons.wikimedia.org/wiki/File:Arackar.jpg",
+      "artist": "SpinoDragon145",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "usage_terms": "Creative Commons Attribution-Share Alike 4.0",
+      "source": "wikimedia"
+    },
+    "Brontomerus": {
+      "file_title": "File:Brontomerus.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Brontomerus.jpg/960px-Brontomerus.jpg",
+      "file_page": "https://commons.wikimedia.org/wiki/File:Brontomerus.jpg",
+      "artist": "Ferahgo the Assassin",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "usage_terms": "Creative Commons Attribution-Share Alike 3.0",
+      "source": "wikimedia"
+    },
+    "Fukuivenator": {
+      "file_title": "File:Fukuivenator (Therizinosauria).png",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/Fukuivenator_%28Therizinosauria%29.png/960px-Fukuivenator_%28Therizinosauria%29.png",
+      "file_page": "https://commons.wikimedia.org/wiki/File:Fukuivenator_(Therizinosauria).png",
+      "artist": "Petr Menshikov",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "usage_terms": "Creative Commons Attribution-Share Alike 4.0",
+      "source": "wikimedia"
+    },
+    "Kamuysaurus": {
+      "file_title": "File:Kamuysaurus japonicus.png",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/Kamuysaurus_japonicus.png/960px-Kamuysaurus_japonicus.png",
+      "file_page": "https://commons.wikimedia.org/wiki/File:Kamuysaurus_japonicus.png",
+      "artist": "Connor Ashbridge",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "usage_terms": "Creative Commons Attribution-Share Alike 4.0",
+      "source": "wikimedia"
+    },
+    "Minotaurasaurus": {
+      "file_title": "File:Minotaurasaurus BW.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/8/83/Minotaurasaurus_BW.jpg",
+      "file_page": "https://commons.wikimedia.org/wiki/File:Minotaurasaurus_BW.jpg",
+      "artist": "Nobu Tamura",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0",
+      "usage_terms": "Creative Commons Attribution 3.0",
+      "source": "wikimedia"
+    },
+    "Turanoceratops": {
+      "file_title": "File:Turanoceratops tardabilis life restoration.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/Turanoceratops_tardabilis_life_restoration.jpg/960px-Turanoceratops_tardabilis_life_restoration.jpg",
+      "file_page": "https://commons.wikimedia.org/wiki/File:Turanoceratops_tardabilis_life_restoration.jpg",
+      "artist": "Lineart by Teratophoneus of Deviant Art , colour by User:Paleocolour",
       "license": "CC BY-SA 3.0",
       "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
       "usage_terms": "Creative Commons Attribution-Share Alike 3.0",
@@ -4105,6 +4285,1470 @@
         "license": "CC BY-SA 3.0",
         "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
         "usage_terms": "Creative Commons Attribution-Share Alike 3.0",
+        "source": "wikimedia"
+      }
+    ],
+    "Aeolosaurus": [
+      {
+        "file_title": "File:Aeolosaurus copia.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/62/Aeolosaurus_copia.jpg/960px-Aeolosaurus_copia.jpg",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Aeolosaurus_copia.jpg",
+        "artist": "Karkemish",
+        "license": "CC BY 3.0",
+        "license_url": "https://creativecommons.org/licenses/by/3.0",
+        "usage_terms": "Creative Commons Attribution 3.0",
+        "source": "wikimedia"
+      }
+    ],
+    "Afrovenator": [
+      {
+        "file_title": "File:Afrovenator Abakensis by PaleoGeek.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Afrovenator_Abakensis_by_PaleoGeek.jpg/960px-Afrovenator_Abakensis_by_PaleoGeek.jpg",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Afrovenator_Abakensis_by_PaleoGeek.jpg",
+        "artist": "PaleoGeekSquared",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "usage_terms": "Creative Commons Attribution-Share Alike 4.0",
+        "source": "wikimedia"
+      }
+    ],
+    "Albertaceratops": [
+      {
+        "file_title": "File:Albertaceratops BW2.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/0/04/Albertaceratops_BW2.jpg",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Albertaceratops_BW2.jpg",
+        "artist": "Nobu Tamura",
+        "license": "CC BY 3.0",
+        "license_url": "https://creativecommons.org/licenses/by/3.0",
+        "usage_terms": "Creative Commons Attribution 3.0",
+        "source": "wikimedia"
+      },
+      {
+        "file_title": "File:Albertaceratops BW.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Albertaceratops_BW.jpg",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Albertaceratops_BW.jpg",
+        "artist": "Nobu Tamura",
+        "license": "CC BY 2.5",
+        "license_url": "https://creativecommons.org/licenses/by/2.5",
+        "usage_terms": "Creative Commons Attribution 2.5",
+        "source": "wikimedia"
+      }
+    ],
+    "Alxasaurus": [
+      {
+        "file_title": "File:Alxasaurus YWRA 400.JPG",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/Alxasaurus_YWRA_400.JPG/960px-Alxasaurus_YWRA_400.JPG",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Alxasaurus_YWRA_400.JPG",
+        "artist": "Conty",
+        "license": "CC BY 3.0",
+        "license_url": "https://creativecommons.org/licenses/by/3.0",
+        "usage_terms": "Creative Commons Attribution 3.0",
+        "source": "wikimedia"
+      }
+    ],
+    "Anchiceratops": [
+      {
+        "file_title": "File:Anchiceratops BW.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/3/32/Anchiceratops_BW.jpg",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Anchiceratops_BW.jpg",
+        "artist": "Nobu Tamura",
+        "license": "CC BY 3.0",
+        "license_url": "https://creativecommons.org/licenses/by/3.0",
+        "usage_terms": "Creative Commons Attribution 3.0",
+        "source": "wikimedia"
+      },
+      {
+        "file_title": "File:Anchiceratops ornatus life reconstruction.png",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/Anchiceratops_ornatus_life_reconstruction.png/960px-Anchiceratops_ornatus_life_reconstruction.png",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Anchiceratops_ornatus_life_reconstruction.png",
+        "artist": "Connor Ashbridge",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "usage_terms": "Creative Commons Attribution-Share Alike 4.0",
+        "source": "wikimedia"
+      }
+    ],
+    "Anzu": [
+      {
+        "file_title": "File:Anzu wyliei.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Anzu_wyliei.jpg/960px-Anzu_wyliei.jpg",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Anzu_wyliei.jpg",
+        "artist": "Fred Wierum",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "usage_terms": "Creative Commons Attribution-Share Alike 4.0",
+        "source": "wikimedia"
+      }
+    ],
+    "Aorun": [
+      {
+        "file_title": "File:Aorun zhaoi Final.png",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Aorun_zhaoi_Final.png/960px-Aorun_zhaoi_Final.png",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Aorun_zhaoi_Final.png",
+        "artist": "TheNanotyrant",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+        "usage_terms": "Creative Commons Attribution-Share Alike 3.0",
+        "source": "wikimedia"
+      }
+    ],
+    "Arrhinoceratops": [
+      {
+        "file_title": "File:Arrhinoceratops BW.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/5/58/Arrhinoceratops_BW.jpg",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Arrhinoceratops_BW.jpg",
+        "artist": "Nobu Tamura",
+        "license": "CC BY 3.0",
+        "license_url": "https://creativecommons.org/licenses/by/3.0",
+        "usage_terms": "Creative Commons Attribution 3.0",
+        "source": "wikimedia"
+      },
+      {
+        "file_title": "File:Arrhinoceratops.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Arrhinoceratops.jpg/960px-Arrhinoceratops.jpg",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Arrhinoceratops.jpg",
+        "artist": "No machine-readable author provided. ArthurWeasley~commonswiki assumed (based on copyright claims).",
+        "license": "CC BY 2.5",
+        "license_url": "https://creativecommons.org/licenses/by/2.5",
+        "usage_terms": "Creative Commons Attribution 2.5",
+        "source": "wikimedia"
+      }
+    ],
+    "Asiatyrannus": [
+      {
+        "file_title": "File:Asiatyrannus xui.png",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Asiatyrannus_xui.png/960px-Asiatyrannus_xui.png",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Asiatyrannus_xui.png",
+        "artist": "Ddinodan",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0",
+        "usage_terms": "Creative Commons Attribution 4.0",
+        "source": "wikimedia"
+      },
+      {
+        "file_title": "File:Asiatyrannus.png",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Asiatyrannus.png/960px-Asiatyrannus.png",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Asiatyrannus.png",
+        "artist": "SpinoDragon145",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0",
+        "usage_terms": "Creative Commons Attribution 4.0",
+        "source": "wikimedia"
+      }
+    ],
+    "Avaceratops": [
+      {
+        "file_title": "File:Avaceratops BW.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/1/1e/Avaceratops_BW.jpg",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Avaceratops_BW.jpg",
+        "artist": "Nobu Tamura",
+        "license": "CC BY 3.0",
+        "license_url": "https://creativecommons.org/licenses/by/3.0",
+        "usage_terms": "Creative Commons Attribution 3.0",
+        "source": "wikimedia"
+      },
+      {
+        "file_title": "File:Avaceratops 7032.JPG",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Avaceratops_7032.JPG/960px-Avaceratops_7032.JPG",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Avaceratops_7032.JPG",
+        "artist": "Conty",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "usage_terms": "Creative Commons Attribution-Share Alike 4.0",
+        "source": "wikimedia"
+      }
+    ],
+    "Bonapartenykus": [
+      {
+        "file_title": "File:Bonapartenykus (life restoration).png",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Bonapartenykus_%28life_restoration%29.png/960px-Bonapartenykus_%28life_restoration%29.png",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Bonapartenykus_(life_restoration).png",
+        "artist": "Abel G. Montes",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0",
+        "usage_terms": "Creative Commons Attribution 4.0",
+        "source": "wikimedia"
+      }
+    ],
+    "Brachylophosaurus": [
+      {
+        "file_title": "File:Brachylophosaurus NT.png",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/0/01/Brachylophosaurus_NT.png",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Brachylophosaurus_NT.png",
+        "artist": "Nobu Tamura",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "usage_terms": "Creative Commons Attribution-Share Alike 4.0",
+        "source": "wikimedia"
+      }
+    ],
+    "Brachytrachelopan": [
+      {
+        "file_title": "File:Brachytrachelopan BW2.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/0/08/Brachytrachelopan_BW2.jpg",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Brachytrachelopan_BW2.jpg",
+        "artist": "Nobu Tamura",
+        "license": "CC BY 3.0",
+        "license_url": "https://creativecommons.org/licenses/by/3.0",
+        "usage_terms": "Creative Commons Attribution 3.0",
+        "source": "wikimedia"
+      },
+      {
+        "file_title": "File:Brachytrachelopan BW.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/0/00/Brachytrachelopan_BW.jpg",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Brachytrachelopan_BW.jpg",
+        "artist": "No machine-readable author provided. ArthurWeasley~commonswiki assumed (based on copyright claims).",
+        "license": "CC BY 2.5",
+        "license_url": "https://creativecommons.org/licenses/by/2.5",
+        "usage_terms": "Creative Commons Attribution 2.5",
+        "source": "wikimedia"
+      }
+    ],
+    "Charonosaurus": [
+      {
+        "file_title": "File:Charonosaurus-v3 transparent.png",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/Charonosaurus-v3_transparent.png/960px-Charonosaurus-v3_transparent.png",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Charonosaurus-v3_transparent.png",
+        "artist": "Debivort at English Wikipedia",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+        "usage_terms": "Creative Commons Attribution-Share Alike 3.0",
+        "source": "wikimedia"
+      },
+      {
+        "file_title": "File:Life reconstruction of Charonosaurus jiayinensis.png",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Life_reconstruction_of_Charonosaurus_jiayinensis.png/960px-Life_reconstruction_of_Charonosaurus_jiayinensis.png",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Life_reconstruction_of_Charonosaurus_jiayinensis.png",
+        "artist": "Connor Ashbridge",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "usage_terms": "Creative Commons Attribution-Share Alike 4.0",
+        "source": "wikimedia"
+      }
+    ],
+    "Dacentrurus": [
+      {
+        "file_title": "File:Dacentrurus armatus.png",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/Dacentrurus_armatus.png/960px-Dacentrurus_armatus.png",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Dacentrurus_armatus.png",
+        "artist": "Connor Ashbridge",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "usage_terms": "Creative Commons Attribution-Share Alike 4.0",
+        "source": "wikimedia"
+      },
+      {
+        "file_title": "File:DacentrurusBlázquez.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/0/06/DacentrurusBl%C3%A1zquez.jpg",
+        "file_page": "https://commons.wikimedia.org/wiki/File:DacentrurusBl%C3%A1zquez.jpg",
+        "artist": "A. Blázquez",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0",
+        "usage_terms": "Creative Commons Attribution 4.0",
+        "source": "wikimedia"
+      }
+    ],
+    "Diabloceratops": [
+      {
+        "file_title": "File:Diabloceratops BW.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/5/5b/Diabloceratops_BW.jpg",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Diabloceratops_BW.jpg",
+        "artist": "Nobu Tamura",
+        "license": "CC BY 3.0",
+        "license_url": "https://creativecommons.org/licenses/by/3.0",
+        "usage_terms": "Creative Commons Attribution 3.0",
+        "source": "wikimedia"
+      },
+      {
+        "file_title": "File:Diabloceratops NT.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/a/ae/Diabloceratops_NT.jpg",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Diabloceratops_NT.jpg",
+        "artist": "Nobu Tamura",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+        "usage_terms": "Creative Commons Attribution-Share Alike 3.0",
+        "source": "wikimedia"
+      }
+    ],
+    "Dicraeosaurus": [
+      {
+        "file_title": "File:Dicreosaurus headDB.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Dicreosaurus_headDB.jpg/960px-Dicreosaurus_headDB.jpg",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Dicreosaurus_headDB.jpg",
+        "artist": "The original uploader was ДиБгд at Russian Wikipedia.",
+        "license": "CC BY-SA 3.0",
+        "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "usage_terms": "Creative Commons Attribution-Share Alike 3.0",
+        "source": "wikimedia"
+      }
+    ],
+    "Dilong": [
+      {
+        "file_title": "File:Dilong TJV 50.JPG",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/Dilong_TJV_50.JPG/960px-Dilong_TJV_50.JPG",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Dilong_TJV_50.JPG",
+        "artist": "Conty",
+        "license": "CC BY 3.0",
+        "license_url": "https://creativecommons.org/licenses/by/3.0",
+        "usage_terms": "Creative Commons Attribution 3.0",
+        "source": "wikimedia"
+      },
+      {
+        "file_title": "File:Dilong paradoxus scratching the head 01.JPG",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Dilong_paradoxus_scratching_the_head_01.JPG/960px-Dilong_paradoxus_scratching_the_head_01.JPG",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Dilong_paradoxus_scratching_the_head_01.JPG",
+        "artist": "Conty",
+        "license": "CC BY 3.0",
+        "license_url": "https://creativecommons.org/licenses/by/3.0",
+        "usage_terms": "Creative Commons Attribution 3.0",
+        "source": "wikimedia"
+      }
+    ],
+    "Dracoraptor": [
+      {
+        "file_title": "File:Dracoraptor.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/Dracoraptor.jpg/960px-Dracoraptor.jpg",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Dracoraptor.jpg",
+        "artist": "Levi bernardo",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+        "usage_terms": "Creative Commons Attribution-Share Alike 3.0",
+        "source": "wikimedia"
+      }
+    ],
+    "Einiosaurus": [
+      {
+        "file_title": "File:Einiosaurus.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Einiosaurus.jpg",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Einiosaurus.jpg",
+        "artist": "No machine-readable author provided. ArthurWeasley~commonswiki assumed (based on copyright claims).",
+        "license": "CC BY 2.5",
+        "license_url": "https://creativecommons.org/licenses/by/2.5",
+        "usage_terms": "Creative Commons Attribution 2.5",
+        "source": "wikimedia"
+      },
+      {
+        "file_title": "File:Einiosaurus procurvicornis.png",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Einiosaurus_procurvicornis.png/960px-Einiosaurus_procurvicornis.png",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Einiosaurus_procurvicornis.png",
+        "artist": "Connor Ashbridge",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0",
+        "usage_terms": "Creative Commons Attribution 4.0",
+        "source": "wikimedia"
+      }
+    ],
+    "Eoabelisaurus": [
+      {
+        "file_title": "File:Eoabelisaurus restoration.png",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Eoabelisaurus_restoration.png/960px-Eoabelisaurus_restoration.png",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Eoabelisaurus_restoration.png",
+        "artist": "Conty",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+        "usage_terms": "Creative Commons Attribution-Share Alike 3.0",
+        "source": "wikimedia"
+      }
+    ],
+    "Eolambia": [
+      {
+        "file_title": "File:Eolambia cropped.png",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Eolambia_cropped.png/960px-Eolambia_cropped.png",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Eolambia_cropped.png",
+        "artist": "Remove cropped from file name and see original file",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "usage_terms": "Creative Commons Attribution-Share Alike 4.0",
+        "source": "wikimedia"
+      }
+    ],
+    "Euoplocephalus": [
+      {
+        "file_title": "File:Euoplocephalus BW.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Euoplocephalus_BW.jpg",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Euoplocephalus_BW.jpg",
+        "artist": "Nobu Tamura",
+        "license": "CC BY 3.0",
+        "license_url": "https://creativecommons.org/licenses/by/3.0",
+        "usage_terms": "Creative Commons Attribution 3.0",
+        "source": "wikimedia"
+      },
+      {
+        "file_title": "File:Euoplocephalus BW transparent.png",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/8/80/Euoplocephalus_BW_transparent.png",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Euoplocephalus_BW_transparent.png",
+        "artist": "Nobu Tamura",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+        "usage_terms": "Creative Commons Attribution-Share Alike 3.0",
+        "source": "wikimedia"
+      }
+    ],
+    "Falcarius": [
+      {
+        "file_title": "File:Falcarius utahensis DWER 500.JPG",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/Falcarius_utahensis_DWER_500.JPG/960px-Falcarius_utahensis_DWER_500.JPG",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Falcarius_utahensis_DWER_500.JPG",
+        "artist": "Conty",
+        "license": "CC BY 3.0",
+        "license_url": "https://creativecommons.org/licenses/by/3.0",
+        "usage_terms": "Creative Commons Attribution 3.0",
+        "source": "wikimedia"
+      },
+      {
+        "file_title": "File:F. utahensis reconstruction (flipped).jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/F._utahensis_reconstruction_%28flipped%29.jpg/960px-F._utahensis_reconstruction_%28flipped%29.jpg",
+        "file_page": "https://commons.wikimedia.org/wiki/File:F._utahensis_reconstruction_(flipped).jpg",
+        "artist": "Dibrangosaurus",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "usage_terms": "Creative Commons Attribution-Share Alike 4.0",
+        "source": "wikimedia"
+      }
+    ],
+    "Gryposaurus": [
+      {
+        "file_title": "File:Gryposaurus? alstasei profile reconstruction.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Gryposaurus%3F_alstasei_profile_reconstruction.jpg/960px-Gryposaurus%3F_alstasei_profile_reconstruction.jpg",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Gryposaurus%3F_alstasei_profile_reconstruction.jpg",
+        "artist": "LancianIdolatry",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "usage_terms": "Creative Commons Attribution-Share Alike 4.0",
+        "source": "wikimedia"
+      },
+      {
+        "file_title": "File:Gryposaurus-notabilis jconway.png",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/7/70/Gryposaurus-notabilis_jconway.png",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Gryposaurus-notabilis_jconway.png",
+        "artist": "John.Conway [1]",
+        "license": "CC BY-SA 3.0",
+        "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "usage_terms": "Creative Commons Attribution-Share Alike 3.0",
+        "source": "wikimedia"
+      }
+    ],
+    "Guaibasaurus": [
+      {
+        "file_title": "File:Guaibasaurus.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Guaibasaurus.jpg/960px-Guaibasaurus.jpg",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Guaibasaurus.jpg",
+        "artist": "Leví Bernardo Martínez",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+        "usage_terms": "Creative Commons Attribution-Share Alike 3.0",
+        "source": "wikimedia"
+      }
+    ],
+    "Hesperosaurus": [
+      {
+        "file_title": "File:Hesperosaurus mjosi.png",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Hesperosaurus_mjosi.png/960px-Hesperosaurus_mjosi.png",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Hesperosaurus_mjosi.png",
+        "artist": "Connor Ashbridge",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "usage_terms": "Creative Commons Attribution-Share Alike 4.0",
+        "source": "wikimedia"
+      },
+      {
+        "file_title": "File:Hesperosaurus NT transparent.png",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/7/7d/Hesperosaurus_NT_transparent.png",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Hesperosaurus_NT_transparent.png",
+        "artist": "Nobu Tamura",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+        "usage_terms": "Creative Commons Attribution-Share Alike 3.0",
+        "source": "wikimedia"
+      }
+    ],
+    "Huayangosaurus": [
+      {
+        "file_title": "File:Huayangosaurus taibaii.png",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Huayangosaurus_taibaii.png/960px-Huayangosaurus_taibaii.png",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Huayangosaurus_taibaii.png",
+        "artist": "Connor Ashbridge",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "usage_terms": "Creative Commons Attribution-Share Alike 4.0",
+        "source": "wikimedia"
+      },
+      {
+        "file_title": "File:Huayangosaurus BW.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/c/cf/Huayangosaurus_BW.jpg",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Huayangosaurus_BW.jpg",
+        "artist": "Nobu Tamura",
+        "license": "CC BY 3.0",
+        "license_url": "https://creativecommons.org/licenses/by/3.0",
+        "usage_terms": "Creative Commons Attribution 3.0",
+        "source": "wikimedia"
+      }
+    ],
+    "Ichthyornis": [
+      {
+        "file_title": "File:Ichthyornis restoration.jpeg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Ichthyornis_restoration.jpeg/960px-Ichthyornis_restoration.jpeg",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Ichthyornis_restoration.jpeg",
+        "artist": "El fosilmaníaco",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "usage_terms": "Creative Commons Attribution-Share Alike 4.0",
+        "source": "wikimedia"
+      }
+    ],
+    "Ichthyovenator": [
+      {
+        "file_title": "File:Ichthyovenator laosensis by PaleoGeek.png",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Ichthyovenator_laosensis_by_PaleoGeek.png/960px-Ichthyovenator_laosensis_by_PaleoGeek.png",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Ichthyovenator_laosensis_by_PaleoGeek.png",
+        "artist": "PaleoGeekSquared",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "usage_terms": "Creative Commons Attribution-Share Alike 4.0",
+        "source": "wikimedia"
+      },
+      {
+        "file_title": "File:Life reconstruction of Ichthyovenator laosensis.png",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/Life_reconstruction_of_Ichthyovenator_laosensis.png/960px-Life_reconstruction_of_Ichthyovenator_laosensis.png",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Life_reconstruction_of_Ichthyovenator_laosensis.png",
+        "artist": "Connor Ashbridge",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "usage_terms": "Creative Commons Attribution-Share Alike 4.0",
+        "source": "wikimedia"
+      }
+    ],
+    "Juravenator": [
+      {
+        "file_title": "File:Juravenator by Tom Parker.png",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/Juravenator_by_Tom_Parker.png/960px-Juravenator_by_Tom_Parker.png",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Juravenator_by_Tom_Parker.png",
+        "artist": "Tom Parker",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "usage_terms": "Creative Commons Attribution-Share Alike 4.0",
+        "source": "wikimedia"
+      }
+    ],
+    "Kosmoceratops": [
+      {
+        "file_title": "File:Kosmoceratops NT small.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/8/86/Kosmoceratops_NT_small.jpg",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Kosmoceratops_NT_small.jpg",
+        "artist": "Nobu Tamura",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "usage_terms": "Creative Commons Attribution-Share Alike 4.0",
+        "source": "wikimedia"
+      },
+      {
+        "file_title": "File:Kosmoceratops NT.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Kosmoceratops_NT.jpg",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Kosmoceratops_NT.jpg",
+        "artist": "Nobu Tamura",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+        "usage_terms": "Creative Commons Attribution-Share Alike 3.0",
+        "source": "wikimedia"
+      }
+    ],
+    "Kritosaurus": [
+      {
+        "file_title": "File:Kritosaurus1.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/8/80/Kritosaurus1.jpg",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Kritosaurus1.jpg",
+        "artist": "Ryanz720",
+        "license": "Public domain",
+        "license_url": "",
+        "usage_terms": "Public domain",
+        "source": "wikimedia"
+      },
+      {
+        "file_title": "File:Kritosaurus navajovius.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Kritosaurus_navajovius.jpg/960px-Kritosaurus_navajovius.jpg",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Kritosaurus_navajovius.jpg",
+        "artist": "Петр Меньшиков",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "usage_terms": "Creative Commons Attribution-Share Alike 4.0",
+        "source": "wikimedia"
+      }
+    ],
+    "Leaellynasaura": [
+      {
+        "file_title": "File:Leaellynasaura EF“”.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/Leaellynasaura_EF%E2%80%9C%E2%80%9D.jpg/960px-Leaellynasaura_EF%E2%80%9C%E2%80%9D.jpg",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Leaellynasaura_EF%E2%80%9C%E2%80%9D.jpg",
+        "artist": "El fosilmaníaco",
+        "license": "CC BY 3.0",
+        "license_url": "https://creativecommons.org/licenses/by/3.0",
+        "usage_terms": "Creative Commons Attribution 3.0",
+        "source": "wikimedia"
+      },
+      {
+        "file_title": "File:Leaellynasaura.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Leaellynasaura.jpg/960px-Leaellynasaura.jpg",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Leaellynasaura.jpg",
+        "artist": "Danny Cicchetti",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+        "usage_terms": "Creative Commons Attribution-Share Alike 3.0",
+        "source": "wikimedia"
+      }
+    ],
+    "Lesothosaurus": [
+      {
+        "file_title": "File:Lesothosaurus diagnosticus.png",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/Lesothosaurus_diagnosticus.png/960px-Lesothosaurus_diagnosticus.png",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Lesothosaurus_diagnosticus.png",
+        "artist": "Jack Wood",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "usage_terms": "Creative Commons Attribution-Share Alike 4.0",
+        "source": "wikimedia"
+      },
+      {
+        "file_title": "File:Stormbergia.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/Stormbergia.jpg/960px-Stormbergia.jpg",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Stormbergia.jpg",
+        "artist": "Danny Cicchetti",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+        "usage_terms": "Creative Commons Attribution-Share Alike 3.0",
+        "source": "wikimedia"
+      }
+    ],
+    "Lythronax": [
+      {
+        "file_title": "File:Lythronax from Hartman.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Lythronax_from_Hartman.jpg/960px-Lythronax_from_Hartman.jpg",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Lythronax_from_Hartman.jpg",
+        "artist": "Mariomassone",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "usage_terms": "Creative Commons Attribution-Share Alike 4.0",
+        "source": "wikimedia"
+      },
+      {
+        "file_title": "File:Lythronax by Tomopteryx.png",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Lythronax_by_Tomopteryx.png/960px-Lythronax_by_Tomopteryx.png",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Lythronax_by_Tomopteryx.png",
+        "artist": "Tomopteryx",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+        "usage_terms": "Creative Commons Attribution-Share Alike 3.0",
+        "source": "wikimedia"
+      }
+    ],
+    "Mantellisaurus": [
+      {
+        "file_title": "File:Mantellisaurus atherfieldensis Steveoc.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Mantellisaurus_atherfieldensis_Steveoc.jpg/960px-Mantellisaurus_atherfieldensis_Steveoc.jpg",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Mantellisaurus_atherfieldensis_Steveoc.jpg",
+        "artist": "Steveoc 86",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+        "usage_terms": "Creative Commons Attribution-Share Alike 3.0",
+        "source": "wikimedia"
+      },
+      {
+        "file_title": "File:Dollodon bampingi Steveoc86.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/Dollodon_bampingi_Steveoc86.jpg/960px-Dollodon_bampingi_Steveoc86.jpg",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Dollodon_bampingi_Steveoc86.jpg",
+        "artist": "Steveoc 86",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+        "usage_terms": "Creative Commons Attribution-Share Alike 3.0",
+        "source": "wikimedia"
+      }
+    ],
+    "Massospondylus": [
+      {
+        "file_title": "File:Massospondylus BW.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/2/29/Massospondylus_BW.jpg",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Massospondylus_BW.jpg",
+        "artist": "Nobu Tamura",
+        "license": "CC BY 3.0",
+        "license_url": "https://creativecommons.org/licenses/by/3.0",
+        "usage_terms": "Creative Commons Attribution 3.0",
+        "source": "wikimedia"
+      },
+      {
+        "file_title": "File:Massospondylus baby BW.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/d/db/Massospondylus_baby_BW.jpg",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Massospondylus_baby_BW.jpg",
+        "artist": "Nobu Tamura",
+        "license": "CC BY 3.0",
+        "license_url": "https://creativecommons.org/licenses/by/3.0",
+        "usage_terms": "Creative Commons Attribution 3.0",
+        "source": "wikimedia"
+      }
+    ],
+    "Medusaceratops": [
+      {
+        "file_title": "File:Medusaceratops NT.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/8/87/Medusaceratops_NT.jpg",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Medusaceratops_NT.jpg",
+        "artist": "Nobu Tamura",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+        "usage_terms": "Creative Commons Attribution-Share Alike 3.0",
+        "source": "wikimedia"
+      }
+    ],
+    "Mussaurus": [
+      {
+        "file_title": "File:Mussaurus2.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Mussaurus2.jpg/960px-Mussaurus2.jpg",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Mussaurus2.jpg",
+        "artist": "Levi Martínez-Reza",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+        "usage_terms": "Creative Commons Attribution-Share Alike 3.0",
+        "source": "wikimedia"
+      }
+    ],
+    "Nothronychus": [
+      {
+        "file_title": "File:Nothronychus BW.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/5/54/Nothronychus_BW.jpg",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Nothronychus_BW.jpg",
+        "artist": "Nobu Tamura",
+        "license": "CC BY 3.0",
+        "license_url": "https://creativecommons.org/licenses/by/3.0",
+        "usage_terms": "Creative Commons Attribution 3.0",
+        "source": "wikimedia"
+      },
+      {
+        "file_title": "File:Nothronychus illustration by Ritterbush.svg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Nothronychus_illustration_by_Ritterbush.svg/960px-Nothronychus_illustration_by_Ritterbush.svg.png",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Nothronychus_illustration_by_Ritterbush.svg",
+        "artist": "Kathleen A. Ritterbush",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "usage_terms": "Creative Commons Attribution-Share Alike 4.0",
+        "source": "wikimedia"
+      }
+    ],
+    "Paralititan": [
+      {
+        "file_title": "File:Paralititan 63844.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/Paralititan_63844.jpg/960px-Paralititan_63844.jpg",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Paralititan_63844.jpg",
+        "artist": "Conty",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "usage_terms": "Creative Commons Attribution-Share Alike 4.0",
+        "source": "wikimedia"
+      },
+      {
+        "file_title": "File:Paralititan BW.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/5/52/Paralititan_BW.jpg",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Paralititan_BW.jpg",
+        "artist": "user:ArthurWeasley",
+        "license": "CC BY 2.5",
+        "license_url": "https://creativecommons.org/licenses/by/2.5",
+        "usage_terms": "Creative Commons Attribution 2.5",
+        "source": "wikimedia"
+      }
+    ],
+    "Parksosaurus": [
+      {
+        "file_title": "File:Parksosaurus Steveoc86 transparent.png",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Parksosaurus_Steveoc86_transparent.png",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Parksosaurus_Steveoc86_transparent.png",
+        "artist": "Steveoc 86",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+        "usage_terms": "Creative Commons Attribution-Share Alike 3.0",
+        "source": "wikimedia"
+      }
+    ],
+    "Pelecanimimus": [
+      {
+        "file_title": "File:Pelecanimimus restoration.jpeg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/Pelecanimimus_restoration.jpeg/960px-Pelecanimimus_restoration.jpeg",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Pelecanimimus_restoration.jpeg",
+        "artist": "El fosilmaníaco",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "usage_terms": "Creative Commons Attribution-Share Alike 4.0",
+        "source": "wikimedia"
+      },
+      {
+        "file_title": "File:Pelecanimimus 0486.JPG",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/Pelecanimimus_0486.JPG/960px-Pelecanimimus_0486.JPG",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Pelecanimimus_0486.JPG",
+        "artist": "Conty",
+        "license": "Public domain",
+        "license_url": "",
+        "usage_terms": "Public domain",
+        "source": "wikimedia"
+      }
+    ],
+    "Pisanosaurus": [
+      {
+        "file_title": "File:Pisanosaurus.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Pisanosaurus.jpg/960px-Pisanosaurus.jpg",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Pisanosaurus.jpg",
+        "artist": "FunkMonk",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+        "usage_terms": "Creative Commons Attribution-Share Alike 3.0",
+        "source": "wikimedia"
+      },
+      {
+        "file_title": "File:Pisanosaurus NT small.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Pisanosaurus_NT_small.jpg/960px-Pisanosaurus_NT_small.jpg",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Pisanosaurus_NT_small.jpg",
+        "artist": "Nobu Tamura",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "usage_terms": "Creative Commons Attribution-Share Alike 4.0",
+        "source": "wikimedia"
+      }
+    ],
+    "Podokesaurus": [
+      {
+        "file_title": "File:Podokesaurus model.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Podokesaurus_model.jpg/960px-Podokesaurus_model.jpg",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Podokesaurus_model.jpg",
+        "artist": "Richard Swann Lull",
+        "license": "Public domain",
+        "license_url": "",
+        "usage_terms": "Public domain",
+        "source": "wikimedia"
+      }
+    ],
+    "Prenocephale": [
+      {
+        "file_title": "File:Prenocephale bickering (cropped + fix).jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Prenocephale_bickering_%28cropped_%2B_fix%29.jpg/960px-Prenocephale_bickering_%28cropped_%2B_fix%29.jpg",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Prenocephale_bickering_(cropped_%2B_fix).jpg",
+        "artist": "AntoninJury",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "usage_terms": "Creative Commons Attribution-Share Alike 4.0",
+        "source": "wikimedia"
+      },
+      {
+        "file_title": "File:Prenocephale prenesNV.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Prenocephale_prenesNV.jpg/960px-Prenocephale_prenesNV.jpg",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Prenocephale_prenesNV.jpg",
+        "artist": "Foolp",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "usage_terms": "Creative Commons Attribution-Share Alike 4.0",
+        "source": "wikimedia"
+      }
+    ],
+    "Riojasaurus": [
+      {
+        "file_title": "File:Riojasaurus.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/Riojasaurus.jpg/960px-Riojasaurus.jpg",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Riojasaurus.jpg",
+        "artist": "Ornitholestes",
+        "license": "Public domain",
+        "license_url": "",
+        "usage_terms": "Public domain",
+        "source": "wikimedia"
+      }
+    ],
+    "Saltasaurus": [
+      {
+        "file_title": "File:Saltasaurus loricatus.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/7/7a/Saltasaurus_loricatus.jpg",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Saltasaurus_loricatus.jpg",
+        "artist": "Nobu Tamura",
+        "license": "CC BY 3.0",
+        "license_url": "https://creativecommons.org/licenses/by/3.0",
+        "usage_terms": "Creative Commons Attribution 3.0",
+        "source": "wikimedia"
+      },
+      {
+        "file_title": "File:Saltasaurus dinosaur.png",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/Saltasaurus_dinosaur.png/960px-Saltasaurus_dinosaur.png",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Saltasaurus_dinosaur.png",
+        "artist": "LadyofHats Altered by Steveoc 86 and FunkMonk",
+        "license": "Public domain",
+        "license_url": "",
+        "usage_terms": "Public domain",
+        "source": "wikimedia"
+      }
+    ],
+    "Scansoriopteryx": [
+      {
+        "file_title": "File:Epidendrosaurus ningchingensis.png",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/Epidendrosaurus_ningchingensis.png/960px-Epidendrosaurus_ningchingensis.png",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Epidendrosaurus_ningchingensis.png",
+        "artist": "Audrey.m.horn",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "usage_terms": "Creative Commons Attribution-Share Alike 4.0",
+        "source": "wikimedia"
+      },
+      {
+        "file_title": "File:Scansoriopteryx restoration.png",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Scansoriopteryx_restoration.png/960px-Scansoriopteryx_restoration.png",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Scansoriopteryx_restoration.png",
+        "artist": "Cornhead",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+        "usage_terms": "Creative Commons Attribution-Share Alike 3.0",
+        "source": "wikimedia"
+      }
+    ],
+    "Siats": [
+      {
+        "file_title": "File:Siats reconstruction.png",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Siats_reconstruction.png/960px-Siats_reconstruction.png",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Siats_reconstruction.png",
+        "artist": "PaleoNeolitic",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0",
+        "usage_terms": "Creative Commons Attribution 4.0",
+        "source": "wikimedia"
+      }
+    ],
+    "Sinoceratops": [
+      {
+        "file_title": "File:Sinoceratops NT.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Sinoceratops_NT.jpg",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Sinoceratops_NT.jpg",
+        "artist": "Nobu Tamura",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+        "usage_terms": "Creative Commons Attribution-Share Alike 3.0",
+        "source": "wikimedia"
+      },
+      {
+        "file_title": "File:Sinoceratops zhuchengensis.png",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/Sinoceratops_zhuchengensis.png/960px-Sinoceratops_zhuchengensis.png",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Sinoceratops_zhuchengensis.png",
+        "artist": "Connor Ashbridge",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0",
+        "usage_terms": "Creative Commons Attribution 4.0",
+        "source": "wikimedia"
+      }
+    ],
+    "Skorpiovenator": [
+      {
+        "file_title": "File:Skorpiovenator.JPG",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ed/Skorpiovenator.JPG/960px-Skorpiovenator.JPG",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Skorpiovenator.JPG",
+        "artist": "Dinosauria-Freak",
+        "license": "Public domain",
+        "license_url": "",
+        "usage_terms": "Public domain",
+        "source": "wikimedia"
+      }
+    ],
+    "Spinostropheus": [
+      {
+        "file_title": "File:Spinostropheus.png",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Spinostropheus.png/960px-Spinostropheus.png",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Spinostropheus.png",
+        "artist": "UniverseScienceItaly",
+        "license": "CC0",
+        "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "usage_terms": "Creative Commons Zero, Public Domain Dedication",
+        "source": "wikimedia"
+      }
+    ],
+    "Staurikosaurus": [
+      {
+        "file_title": "File:Staurikosaurus pricei Paleoart by Caetano Soares.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/Staurikosaurus_pricei_Paleoart_by_Caetano_Soares.jpg/960px-Staurikosaurus_pricei_Paleoart_by_Caetano_Soares.jpg",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Staurikosaurus_pricei_Paleoart_by_Caetano_Soares.jpg",
+        "artist": "CaetaMS",
+        "license": "CC0",
+        "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "usage_terms": "Creative Commons Zero, Public Domain Dedication",
+        "source": "wikimedia"
+      }
+    ],
+    "Stegoceras": [
+      {
+        "file_title": "File:Stegoceras validum.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Stegoceras_validum.jpg/960px-Stegoceras_validum.jpg",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Stegoceras_validum.jpg",
+        "artist": "FunkMonk",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "usage_terms": "Creative Commons Attribution-Share Alike 4.0",
+        "source": "wikimedia"
+      },
+      {
+        "file_title": "File:Stegoceras' in environment.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Stegoceras%27_in_environment.jpg/960px-Stegoceras%27_in_environment.jpg",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Stegoceras%27_in_environment.jpg",
+        "artist": "ABelov2014",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+        "usage_terms": "Creative Commons Attribution-Share Alike 3.0",
+        "source": "wikimedia"
+      }
+    ],
+    "Talarurus": [
+      {
+        "file_title": "File:Talarurus (update).png",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Talarurus_%28update%29.png/960px-Talarurus_%28update%29.png",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Talarurus_(update).png",
+        "artist": "Conty",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "usage_terms": "Creative Commons Attribution-Share Alike 4.0",
+        "source": "wikimedia"
+      },
+      {
+        "file_title": "File:Talarurus and Achillobator.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Talarurus_and_Achillobator.jpg/960px-Talarurus_and_Achillobator.jpg",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Talarurus_and_Achillobator.jpg",
+        "artist": "ABelov2014",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+        "usage_terms": "Creative Commons Attribution-Share Alike 3.0",
+        "source": "wikimedia"
+      }
+    ],
+    "Tarchia": [
+      {
+        "file_title": "File:Tarchia 6497.JPG",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/Tarchia_6497.JPG/960px-Tarchia_6497.JPG",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Tarchia_6497.JPG",
+        "artist": "Conty",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "usage_terms": "Creative Commons Attribution-Share Alike 4.0",
+        "source": "wikimedia"
+      }
+    ],
+    "Telmatosaurus": [
+      {
+        "file_title": "File:Telmatosaurus transsylvanicus reconstruction.png",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/Telmatosaurus_transsylvanicus_reconstruction.png/960px-Telmatosaurus_transsylvanicus_reconstruction.png",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Telmatosaurus_transsylvanicus_reconstruction.png",
+        "artist": "He who needs to be silenced",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0",
+        "usage_terms": "Creative Commons Attribution 4.0",
+        "source": "wikimedia"
+      },
+      {
+        "file_title": "File:Telmatosaurus1 transparent.png",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/Telmatosaurus1_transparent.png/960px-Telmatosaurus1_transparent.png",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Telmatosaurus1_transparent.png",
+        "artist": "User:Ghedo",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+        "usage_terms": "Creative Commons Attribution-Share Alike 3.0",
+        "source": "wikimedia"
+      }
+    ],
+    "Titanoceratops": [
+      {
+        "file_title": "File:Titanoceratops life restoration.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Titanoceratops_life_restoration.jpg/960px-Titanoceratops_life_restoration.jpg",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Titanoceratops_life_restoration.jpg",
+        "artist": "Danny Cicchetti",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+        "usage_terms": "Creative Commons Attribution-Share Alike 3.0",
+        "source": "wikimedia"
+      },
+      {
+        "file_title": "File:Titanoceratops ouranos life restoration.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Titanoceratops_ouranos_life_restoration.jpg/960px-Titanoceratops_ouranos_life_restoration.jpg",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Titanoceratops_ouranos_life_restoration.jpg",
+        "artist": "Lineart by Robinson Kunz Colour by Rebecca Slater",
+        "license": "CC BY 3.0",
+        "license_url": "https://creativecommons.org/licenses/by/3.0",
+        "usage_terms": "Creative Commons Attribution 3.0",
+        "source": "wikimedia"
+      }
+    ],
+    "Tsintaosaurus": [
+      {
+        "file_title": "File:Tsintaosaurus-spinorhinus-steveoc86.png",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Tsintaosaurus-spinorhinus-steveoc86.png/960px-Tsintaosaurus-spinorhinus-steveoc86.png",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Tsintaosaurus-spinorhinus-steveoc86.png",
+        "artist": "Steveoc 86",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "usage_terms": "Creative Commons Attribution-Share Alike 4.0",
+        "source": "wikimedia"
+      },
+      {
+        "file_title": "File:A life reconstruction of Tsintaosaurus spinorhinus.png",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/A_life_reconstruction_of_Tsintaosaurus_spinorhinus.png/960px-A_life_reconstruction_of_Tsintaosaurus_spinorhinus.png",
+        "file_page": "https://commons.wikimedia.org/wiki/File:A_life_reconstruction_of_Tsintaosaurus_spinorhinus.png",
+        "artist": "Connor Ashbridge",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "usage_terms": "Creative Commons Attribution-Share Alike 4.0",
+        "source": "wikimedia"
+      }
+    ],
+    "Udanoceratops": [
+      {
+        "file_title": "File:Udanoceratops BW.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/f/fd/Udanoceratops_BW.jpg",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Udanoceratops_BW.jpg",
+        "artist": "Nobu Tamura",
+        "license": "CC BY 3.0",
+        "license_url": "https://creativecommons.org/licenses/by/3.0",
+        "usage_terms": "Creative Commons Attribution 3.0",
+        "source": "wikimedia"
+      },
+      {
+        "file_title": "File:Udanoceratops Restoration.png",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Udanoceratops_Restoration.png/960px-Udanoceratops_Restoration.png",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Udanoceratops_Restoration.png",
+        "artist": "PaleoNeolitic",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0",
+        "usage_terms": "Creative Commons Attribution 4.0",
+        "source": "wikimedia"
+      }
+    ],
+    "Unenlagia": [
+      {
+        "file_title": "File:Unenlagia BW.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/3/38/Unenlagia_BW.jpg",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Unenlagia_BW.jpg",
+        "artist": "Nobu Tamura",
+        "license": "CC BY 3.0",
+        "license_url": "https://creativecommons.org/licenses/by/3.0",
+        "usage_terms": "Creative Commons Attribution 3.0",
+        "source": "wikimedia"
+      },
+      {
+        "file_title": "File:Unenlagia comahuensis.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Unenlagia_comahuensis.jpg",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Unenlagia_comahuensis.jpg",
+        "artist": "Nobu Tamura",
+        "license": "CC BY 3.0",
+        "license_url": "https://creativecommons.org/licenses/by/3.0",
+        "usage_terms": "Creative Commons Attribution 3.0",
+        "source": "wikimedia"
+      }
+    ],
+    "Wuerhosaurus": [
+      {
+        "file_title": "File:Wuerhosaurus.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/e/e5/Wuerhosaurus.jpg",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Wuerhosaurus.jpg",
+        "artist": "Pavel Riha = user Pavel.Riha.CB (e-mail)",
+        "license": "CC BY-SA 3.0",
+        "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "usage_terms": "Creative Commons Attribution-Share Alike 3.0",
+        "source": "wikimedia"
+      }
+    ],
+    "Yanornis": [
+      {
+        "file_title": "File:Aberratiodontus 01.JPG",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Aberratiodontus_01.JPG/960px-Aberratiodontus_01.JPG",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Aberratiodontus_01.JPG",
+        "artist": "Conty",
+        "license": "CC BY 3.0",
+        "license_url": "https://creativecommons.org/licenses/by/3.0",
+        "usage_terms": "Creative Commons Attribution 3.0",
+        "source": "wikimedia"
+      }
+    ],
+    "Zuniceratops": [
+      {
+        "file_title": "File:Zuniceratops BW.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/5/51/Zuniceratops_BW.jpg",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Zuniceratops_BW.jpg",
+        "artist": "Nobu Tamura",
+        "license": "CC BY 3.0",
+        "license_url": "https://creativecommons.org/licenses/by/3.0",
+        "usage_terms": "Creative Commons Attribution 3.0",
+        "source": "wikimedia"
+      },
+      {
+        "file_title": "File:Zuniceratops 800.JPG",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Zuniceratops_800.JPG/960px-Zuniceratops_800.JPG",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Zuniceratops_800.JPG",
+        "artist": "Conty",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "usage_terms": "Creative Commons Attribution-Share Alike 4.0",
+        "source": "wikimedia"
+      }
+    ],
+    "Agujaceratops": [
+      {
+        "file_title": "File:Agujaceratops 035.JPG",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Agujaceratops_035.JPG/960px-Agujaceratops_035.JPG",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Agujaceratops_035.JPG",
+        "artist": "Conty",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "usage_terms": "Creative Commons Attribution-Share Alike 4.0",
+        "source": "wikimedia"
+      },
+      {
+        "file_title": "File:Agujaceratops life restoration.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Agujaceratops_life_restoration.jpg/960px-Agujaceratops_life_restoration.jpg",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Agujaceratops_life_restoration.jpg",
+        "artist": "Lineart by Robinson Kunz Color by Rebecca Slater",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+        "usage_terms": "Creative Commons Attribution-Share Alike 3.0",
+        "source": "wikimedia"
+      }
+    ],
+    "Animantarx": [
+      {
+        "file_title": "File:Animantarx 04829.JPG",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/Animantarx_04829.JPG/960px-Animantarx_04829.JPG",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Animantarx_04829.JPG",
+        "artist": "Conty",
+        "license": "CC BY 3.0",
+        "license_url": "https://creativecommons.org/licenses/by/3.0",
+        "usage_terms": "Creative Commons Attribution 3.0",
+        "source": "wikimedia"
+      },
+      {
+        "file_title": "File:Animantarx 50.JPG",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Animantarx_50.JPG/960px-Animantarx_50.JPG",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Animantarx_50.JPG",
+        "artist": "Conty",
+        "license": "CC BY 3.0",
+        "license_url": "https://creativecommons.org/licenses/by/3.0",
+        "usage_terms": "Creative Commons Attribution 3.0",
+        "source": "wikimedia"
+      }
+    ],
+    "Cerasinops": [
+      {
+        "file_title": "File:Cerasinops BW flipped transparent.png",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/a/a1/Cerasinops_BW_flipped_transparent.png",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Cerasinops_BW_flipped_transparent.png",
+        "artist": "Nobu Tamura",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+        "usage_terms": "Creative Commons Attribution-Share Alike 3.0",
+        "source": "wikimedia"
+      }
+    ],
+    "Cumnoria": [
+      {
+        "file_title": "File:Cumnoria NT flipped transparent.png",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Cumnoria_NT_flipped_transparent.png",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Cumnoria_NT_flipped_transparent.png",
+        "artist": "Nobu Tamura",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "usage_terms": "Creative Commons Attribution-Share Alike 4.0",
+        "source": "wikimedia"
+      }
+    ],
+    "Iberomesornis": [
+      {
+        "file_title": "File:Iberomesornis-modelB.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/5/53/Iberomesornis-modelB.jpg",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Iberomesornis-modelB.jpg",
+        "artist": "José-Manuel Benito Álvarez (España) —&gt; Locutus Borg, modified by Rajoch",
+        "license": "CC BY-SA 3.0",
+        "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "usage_terms": "Creative Commons Attribution-Share Alike 3.0",
+        "source": "wikimedia"
+      },
+      {
+        "file_title": "File:Iberomesornis-model-2.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Iberomesornis-model-2.jpg",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Iberomesornis-model-2.jpg",
+        "artist": "José-Manuel Benito Álvarez (España) —&gt; Locutus Borg",
+        "license": "Public domain",
+        "license_url": "",
+        "usage_terms": "Public domain",
+        "source": "wikimedia"
+      }
+    ],
+    "Kamuysaurus": [
+      {
+        "file_title": "File:Mukawaryu NT2.png",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/e/ee/Mukawaryu_NT2.png",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Mukawaryu_NT2.png",
+        "artist": "Nobu Tamura",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "usage_terms": "Creative Commons Attribution-Share Alike 4.0",
+        "source": "wikimedia"
+      }
+    ],
+    "Linheraptor": [
+      {
+        "file_title": "File:Linheraptor exquisitus.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/Linheraptor_exquisitus.jpg/960px-Linheraptor_exquisitus.jpg",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Linheraptor_exquisitus.jpg",
+        "artist": "Smokeybjb",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+        "usage_terms": "Creative Commons Attribution-Share Alike 3.0",
+        "source": "wikimedia"
+      },
+      {
+        "file_title": "File:Linheraptor.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/Linheraptor.jpg/960px-Linheraptor.jpg",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Linheraptor.jpg",
+        "artist": "Ornitholestes",
+        "license": "Public domain",
+        "license_url": "",
+        "usage_terms": "Public domain",
+        "source": "wikimedia"
+      }
+    ],
+    "Montanoceratops": [
+      {
+        "file_title": "File:Montanoceratops BW flipped transparent.png",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/3/39/Montanoceratops_BW_flipped_transparent.png",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Montanoceratops_BW_flipped_transparent.png",
+        "artist": "Nobu Tamura",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+        "usage_terms": "Creative Commons Attribution-Share Alike 3.0",
+        "source": "wikimedia"
+      }
+    ],
+    "Neuquenraptor": [
+      {
+        "file_title": "File:Neuquenraptor argentinus PaleoGeek W1.png",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/Neuquenraptor_argentinus_PaleoGeek_W1.png/960px-Neuquenraptor_argentinus_PaleoGeek_W1.png",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Neuquenraptor_argentinus_PaleoGeek_W1.png",
+        "artist": "PaleoGeekSquared",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "usage_terms": "Creative Commons Attribution-Share Alike 4.0",
+        "source": "wikimedia"
+      }
+    ],
+    "Ojoceratops": [
+      {
+        "file_title": "File:Ojoceratops NT.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/d/df/Ojoceratops_NT.jpg",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Ojoceratops_NT.jpg",
+        "artist": "Nobu Tamura",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+        "usage_terms": "Creative Commons Attribution-Share Alike 3.0",
+        "source": "wikimedia"
+      }
+    ],
+    "Tlatolophus": [
+      {
+        "file_title": "File:Tlatolophus.png",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Tlatolophus.png/960px-Tlatolophus.png",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Tlatolophus.png",
+        "artist": "Joaquin Eng Ponce",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "usage_terms": "Creative Commons Attribution-Share Alike 4.0",
+        "source": "wikimedia"
+      },
+      {
+        "file_title": "File:Life reconstruction of Tlatolophus galorum.png",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Life_reconstruction_of_Tlatolophus_galorum.png/960px-Life_reconstruction_of_Tlatolophus_galorum.png",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Life_reconstruction_of_Tlatolophus_galorum.png",
+        "artist": "Connor Ashbridge",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "usage_terms": "Creative Commons Attribution-Share Alike 4.0",
+        "source": "wikimedia"
+      }
+    ],
+    "Turanoceratops": [
+      {
+        "file_title": "File:Turanoceratops.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Turanoceratops.jpg/960px-Turanoceratops.jpg",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Turanoceratops.jpg",
+        "artist": "FunkMonk",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+        "usage_terms": "Creative Commons Attribution-Share Alike 3.0",
+        "source": "wikimedia"
+      },
+      {
+        "file_title": "File:Turanoceratops tardabilis life restoration flipped transparent.png",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Turanoceratops_tardabilis_life_restoration_flipped_transparent.png/960px-Turanoceratops_tardabilis_life_restoration_flipped_transparent.png",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Turanoceratops_tardabilis_life_restoration_flipped_transparent.png",
+        "artist": "Lineart by Teratophoneus of Deviant Art , colour by User:Paleocolour",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+        "usage_terms": "Creative Commons Attribution-Share Alike 3.0",
+        "source": "wikimedia"
+      }
+    ],
+    "Utahceratops": [
+      {
+        "file_title": "File:Utahceratops BW.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Utahceratops_BW.jpg",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Utahceratops_BW.jpg",
+        "artist": "Nobu Tamura",
+        "license": "CC BY 3.0",
+        "license_url": "https://creativecommons.org/licenses/by/3.0",
+        "usage_terms": "Creative Commons Attribution 3.0",
+        "source": "wikimedia"
+      },
+      {
+        "file_title": "File:Utahceratops gettyi.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/4/4d/Utahceratops_gettyi.jpg",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Utahceratops_gettyi.jpg",
+        "artist": "Nobu Tamura",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+        "usage_terms": "Creative Commons Attribution-Share Alike 3.0",
+        "source": "wikimedia"
+      }
+    ],
+    "Zephyrosaurus": [
+      {
+        "file_title": "File:Deinonychus (Raptor Prey Restraint).jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/Deinonychus_%28Raptor_Prey_Restraint%29.jpg/960px-Deinonychus_%28Raptor_Prey_Restraint%29.jpg",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Deinonychus_(Raptor_Prey_Restraint).jpg",
+        "artist": "Emily Willoughby",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+        "usage_terms": "Creative Commons Attribution-Share Alike 3.0",
+        "source": "wikimedia"
+      }
+    ],
+    "Qianjiangsaurus": [
+      {
+        "file_title": "File:Qianjiangsaurus changshengi.png",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Qianjiangsaurus_changshengi.png/960px-Qianjiangsaurus_changshengi.png",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Qianjiangsaurus_changshengi.png",
+        "artist": "Ddinodan",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0",
+        "usage_terms": "Creative Commons Attribution 4.0",
+        "source": "wikimedia"
+      }
+    ],
+    "Tawa": [
+      {
+        "file_title": "File:Tawa hallae dino 01.JPG",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Tawa_hallae_dino_01.JPG/960px-Tawa_hallae_dino_01.JPG",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Tawa_hallae_dino_01.JPG",
+        "artist": "Conty",
+        "license": "CC BY 3.0",
+        "license_url": "https://creativecommons.org/licenses/by/3.0",
+        "usage_terms": "Creative Commons Attribution 3.0",
+        "source": "wikimedia"
+      },
+      {
+        "file_title": "File:Tawa hallae Martz.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Tawa_hallae_Martz.jpg/960px-Tawa_hallae_Martz.jpg",
+        "file_page": "https://commons.wikimedia.org/wiki/File:Tawa_hallae_Martz.jpg",
+        "artist": "Jeffrey Martz",
+        "license": "CC0",
+        "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "usage_terms": "Creative Commons Zero, Public Domain Dedication",
         "source": "wikimedia"
       }
     ]
