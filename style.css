@@ -9138,8 +9138,11 @@ html[data-theme="light"] body .stats-dashboard .stat {
 }
 
 /* Yesterday's answers: a small round button beside the "?" opens a list of the levels. */
-.home-yesterday-button {
-  margin-left: -4px;
+/* The "?" and the yesterday button wrap together, never one per line. */
+.home-date-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
 }
 
 .home-yesterday-button svg {
