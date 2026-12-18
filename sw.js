@@ -1,6 +1,6 @@
 /// <reference lib="webworker" />
 
-const CACHE_VERSION = "phylosaur-shell-v324";
+const CACHE_VERSION = "phylosaur-shell-v325";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -9,27 +9,27 @@ const CORE_ASSETS = [
   "./manifest.webmanifest",
   "./phylosaur_media_overrides.json?v=47",
   "./phylosaur_paleodata.json?v=19",
-  "./style.css?v=324",
-  "./js/config.js?v=324",
-  "./js/state.js?v=324",
-  "./js/locales/en.js?v=324",
-  "./js/locales/pt-BR.js?v=324",
-  "./js/locales/es.js?v=324",
-  "./js/locales/ja.js?v=324",
-  "./js/locales/fr.js?v=324",
-  "./js/locales/de.js?v=324",
-  "./js/i18n.js?v=324",
-  "./js/shell.js?v=324",
-  "./js/api.js?v=324",
-  "./js/autocomplete.js?v=324",
-  "./js/db.js?v=324",
-  "./js/auth.js?v=324",
-  "./js/ui.js?v=324",
-  "./js/screens.js?v=324",
-  "./js/cladogram.js?v=324",
-  "./js/tree.js?v=324",
-  "./js/game.js?v=324",
-  "./js/main.js?v=324"
+  "./style.css?v=325",
+  "./js/config.js?v=325",
+  "./js/state.js?v=325",
+  "./js/locales/en.js?v=325",
+  "./js/locales/pt-BR.js?v=325",
+  "./js/locales/es.js?v=325",
+  "./js/locales/ja.js?v=325",
+  "./js/locales/fr.js?v=325",
+  "./js/locales/de.js?v=325",
+  "./js/i18n.js?v=325",
+  "./js/shell.js?v=325",
+  "./js/api.js?v=325",
+  "./js/autocomplete.js?v=325",
+  "./js/db.js?v=325",
+  "./js/auth.js?v=325",
+  "./js/ui.js?v=325",
+  "./js/screens.js?v=325",
+  "./js/cladogram.js?v=325",
+  "./js/tree.js?v=325",
+  "./js/game.js?v=325",
+  "./js/main.js?v=325"
 ];
 
 // Decorative/install icons must not invalidate an otherwise complete shell.
