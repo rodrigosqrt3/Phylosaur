@@ -850,6 +850,8 @@ window.PHYLOSAUR_CATALOGS['ja'] = {
   'museum.placeKazakhstan': 'カザフスタン',
   'museum.ageLateTuronianEarlyConiacian': '後期チューロニアン～前期コニアシアン',
   'result.fieldNotes': 'フィールドノート',
+  'result.lessonMissed': '見逃したグループ：{clade}',
+  'result.lessonGroup': '{clade}について',
   'result.fieldGroup': '最も細かいグループ',
   'result.fieldClosest': '最も近かった推測',
   'result.fieldClosestCopy': '正解と{clade}を共有：経路上の{total}個のクレードのうち{matches}個が一致。',

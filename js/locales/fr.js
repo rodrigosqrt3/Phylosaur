@@ -331,6 +331,8 @@ window.PHYLOSAUR_CATALOGS['fr'] = {
   'museum.placeKazakhstan': 'Kazakhstan',
   'museum.ageLateTuronianEarlyConiacian': 'Turonien supérieur–Coniacien inférieur',
   'result.fieldNotes': 'Carnet de terrain',
+  'result.lessonMissed': 'Le groupe qui vous a échappé : {clade}',
+  'result.lessonGroup': 'À propos du groupe {clade}',
   'result.fieldGroup': 'Groupe le plus précis',
   'result.fieldClosest': 'Votre proposition la plus proche',
   'result.fieldClosestCopy': 'Partage {clade} avec la réponse : {matches} clades sur {total} de son parcours.',

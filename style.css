@@ -2520,6 +2520,29 @@ body:not(.light-mode) .tree-best-destination rect {
   gap: 14px 20px;
 }
 
+/* Something to learn: the start of the encyclopedia entry for a group of the answer. */
+.result-lesson {
+  margin-top: 16px;
+  padding: 18px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  text-align: left;
+  animation: museumDiscoveryReveal 0.55s cubic-bezier(0.22, 0.8, 0.35, 1) both;
+}
+
+.result-lesson .victory-field-notes-kicker {
+  margin-bottom: 8px;
+}
+
+/* Same reading face as the daily curiosity, at regular weight: it is prose, not a value. */
+.result-lesson-text {
+  margin: 0 0 10px;
+  font-family: var(--font-text);
+  font-weight: 400;
+  line-height: 1.65;
+}
+
 .victory-field-note {
   min-width: 0;
 }

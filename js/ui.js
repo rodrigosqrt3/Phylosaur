@@ -507,17 +507,17 @@ function formatTaxonName(name) {
 }
 
 // During a game the client only holds genus names (no lineages) and the Museum catalog is
-// not loaded, so the ancestors of a clade are read from the published catalog file, once
-// and only when a clade has no entry of its own. Its lineages are the same ones the
-// Museum uses; a clade's ancestors never depend on what the player has discovered.
+// not loaded, so the ancestors of a clade are read from the server catalog, once and only
+// when a clade has no entry of its own. (phylosaur_db.json is not published, so it cannot
+// be used here.) Its lineages are the same ones the Museum uses; a clade's ancestors never
+// depend on what the player has discovered.
 let cladeLineageCatalogPromise = null;
 
 function loadCladeLineageCatalog() {
-    if (typeof fetch !== 'function') return Promise.resolve([]);
+    if (typeof callGameApi !== 'function') return Promise.resolve([]);
     if (!cladeLineageCatalogPromise) {
-        cladeLineageCatalogPromise = fetch('phylosaur_db.json?v=atlas-3')
-            .then(response => (response.ok ? response.json() : []))
-            .then(list => (Array.isArray(list) ? list : []))
+        cladeLineageCatalogPromise = callGameApi('catalog')
+            .then(catalog => (Array.isArray(catalog?.dinosaurs) ? catalog.dinosaurs : []))
             .catch(() => { cladeLineageCatalogPromise = null; return []; });
     }
     return cladeLineageCatalogPromise;

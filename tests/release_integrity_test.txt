@@ -762,14 +762,14 @@ Deno.test("About page reuses the game's header, theme switch and glass language 
   const worker = Deno.readTextFileSync(localSourceLayout ? "game/sw_service_worker.txt" : "sw.js");
   for (const [name, html] of [["About", about], ["game", index]]) {
     assert(html.includes('class="site-header"') && html.includes('id="language-select"')
-        && html.includes('id="theme-toggle"') && html.includes('src="js/shell.js?v=326"')
-        && html.indexOf('src="js/i18n.js?v=326"') < html.indexOf('src="js/shell.js?v=326"'),
+        && html.includes('id="theme-toggle"') && html.includes('src="js/shell.js?v=327"')
+        && html.indexOf('src="js/i18n.js?v=327"') < html.indexOf('src="js/shell.js?v=327"'),
       `${name} must share the header controls and load shell.js after i18n.js.`);
   }
   assert(about.includes("watchGlassSelects()") && about.includes("applyTheme(savedTheme"),
     "The About page must initialise the shared theme and glass select code.");
   assert(!about.includes('class="info-header"'), "The About page must not keep its own header design.");
-  assert(worker.includes('"./js/shell.js?v=326"'), "shell.js must be precached for offline use.");
+  assert(worker.includes('"./js/shell.js?v=327"'), "shell.js must be precached for offline use.");
 });
 
 Deno.test("a missing or incomplete locale falls back to English instead of showing keys", () => {
@@ -1327,8 +1327,8 @@ const germanAnalyticsKeys = ["analytics.daily", "analytics.practice", "analytics
     "Language changes must explicitly reload while preserving the current hash route.");
   assert(!styleSource.includes('html[lang="ja"] body'),
     "Japanese typography must remain on the shared stylesheet defaults.");
-  assert(htmlSource.indexOf('src="js/state.js?v=326"') < htmlSource.indexOf('src="js/i18n.js?v=326"') &&
-    htmlSource.indexOf('src="js/i18n.js?v=326"') < htmlSource.indexOf('src="js/api.js?v=326"') &&
+  assert(htmlSource.indexOf('src="js/state.js?v=327"') < htmlSource.indexOf('src="js/i18n.js?v=327"') &&
+    htmlSource.indexOf('src="js/i18n.js?v=327"') < htmlSource.indexOf('src="js/api.js?v=327"') &&
     htmlSource.includes('id="language-select"') &&
     htmlSource.includes('value="pt-BR"') && htmlSource.includes('value="es"')
     && htmlSource.includes('value="ja"') && htmlSource.includes('value="fr"')
@@ -1344,21 +1344,21 @@ const germanAnalyticsKeys = ["analytics.daily", "analytics.practice", "analytics
     htmlSource.includes("document.documentElement.dataset.theme = 'light'") &&
     htmlSource.includes("document.body.classList.add('light-mode')") &&
     htmlSource.indexOf("localStorage.getItem('phylosaur-theme')") <
-      htmlSource.indexOf('rel="stylesheet" href="style.css?v=326"'),
+      htmlSource.indexOf('rel="stylesheet" href="style.css?v=327"'),
     "The saved light theme must be applied before the stylesheet can paint the page.");
   assert(htmlSource.includes('<select id="language-select" data-localization-ignore') &&
     !htmlSource.includes('translate="no"'),
     "The app localizer must leave language names in the selector unchanged.");
-  assert(workerSource.includes('"./js/i18n.js?v=326"'),
+  assert(workerSource.includes('"./js/i18n.js?v=327"'),
     "The localization module must be available offline.");
   const aboutShell = Deno.readTextFileSync(localSourceLayout ? "game/about_html.txt" : "about.html");
   for (const code of localeNames) {
-    const tag = `src="js/locales/${code}.js?v=326"`;
+    const tag = `src="js/locales/${code}.js?v=327"`;
     assert(htmlSource.includes(tag) && aboutShell.includes(tag)
-        && htmlSource.indexOf(tag) < htmlSource.indexOf('src="js/i18n.js?v=326"')
-        && aboutShell.indexOf(tag) < aboutShell.indexOf('src="js/i18n.js?v=326"'),
+        && htmlSource.indexOf(tag) < htmlSource.indexOf('src="js/i18n.js?v=327"')
+        && aboutShell.indexOf(tag) < aboutShell.indexOf('src="js/i18n.js?v=327"'),
       `Locale ${code} must load before i18n.js on both pages.`);
-    assert(workerSource.includes(`"./js/locales/${code}.js?v=326"`),
+    assert(workerSource.includes(`"./js/locales/${code}.js?v=327"`),
       `Locale ${code} must be precached for offline play.`);
   }
   assert(styleSource.includes(".header-theme-switch") &&
@@ -1580,6 +1580,28 @@ Deno.test("Wikipedia summaries drop pronunciation debris and keep scientific nam
   const doubled = cleanEncyclopediaExtract(`<p><i><b>Carnotaurus</b></i> ((do latim "touro carnívoro") é um gênero (de terópode).</p>`);
   assert(doubled.text === "Carnotaurus (do latim “touro carnívoro”) é um gênero (de terópode).",
     `A doubled bracket left by the source must collapse: ${doubled.text}`);
+  const phonetic = cleanEncyclopediaExtract(`<p><b>Eudromaeosauria</b> (/ˌjuːdrəʊˈmiːəˌsɔːriə/; "true dromaeosaurs") is a subgroup, and/or a clade.</p>`);
+  assert(phonetic.text === "Eudromaeosauria (“true dromaeosaurs”) is a subgroup, and/or a clade.",
+    `A plain-text IPA transcription must be removed, ordinary slashes kept: ${phonetic.text}`);
+});
+
+Deno.test("result lesson teaches the first group of the answer the player missed", () => {
+  const source = Deno.readTextFileSync(`${javascriptRoot}/game.${javascriptExtension}`);
+  const start = source.indexOf("function pickResultLessonClade(");
+  const end = source.indexOf("async function findResultLesson(");
+  assert(start >= 0 && end > start, "The result lesson clade picker is missing.");
+  const pick = new Function(`${source.slice(start, end)}; return pickResultLessonClade;`)();
+  const lineage = ["Dinosauria", "Ornithischia", "Ornithopoda", "Hadrosauridae", "Saurolophinae"];
+  const missed = pick(lineage, { matches: 2 });
+  assert(missed?.clade === "Ornithopoda" && missed.missed === true,
+    "The first clade below the deepest shared one is the group the player missed.");
+  const firstTry = pick(lineage, null);
+  assert(firstTry?.clade === "Saurolophinae" && firstTry.missed === false,
+    "A first-try win presents the answer's most specific group.");
+  const sameGroup = pick(lineage, { matches: 5 });
+  assert(sameGroup?.clade === "Saurolophinae" && sameGroup.missed === false,
+    "A guess inside the most specific group presents that group.");
+  assert(pick(lineage, { matches: 0 })?.clade === "Ornithischia", "Dinosauria is never taught.");
 });
 
 Deno.test("Wikipedia rejects unconfirmed, broader, species and disambiguation articles", async () => {
@@ -2224,8 +2246,8 @@ Deno.test("About navigation and primary screen titles share the application shel
     "Shared screen and standalone About typography is missing.");
   assert(aboutSource.includes("A phylogenetic classification challenge"),
     "The standalone About header must preserve the same identity line as the application.");
-  assert(aboutSource.includes('src="js/state.js?v=326"') &&
-    aboutSource.includes('src="js/i18n.js?v=326"') &&
+  assert(aboutSource.includes('src="js/state.js?v=327"') &&
+    aboutSource.includes('src="js/i18n.js?v=327"') &&
     aboutSource.includes("initializeI18n()") &&
     aboutSource.includes('data-i18n="about.foundationsTitle"') &&
     aboutSource.includes('data-i18n="about.foundationsBody1"') &&
@@ -4327,6 +4349,7 @@ Deno.test("guess, hint and give-up actions serialize and discard obsolete result
       const buildResultMediaSlotMarkup = () => "";
       const hydrateResultMedia = () => {};
       const hydrateFieldNotes = () => {};
+      const hydrateResultLesson = () => {};
       const redrawGameTree = () => {};
       const revealResultPanel = () => {};
       ${hintState}
@@ -5723,7 +5746,7 @@ Deno.test("service worker rejects incomplete essential installs and retains the 
   for (const failure of ["network", "404", "500", "write", "open"]) {
     const runtime = buildServiceWorkerRuntime();
     if (["network", "404", "500"].includes(failure)) {
-      runtime.failures.fetchPath = "js/main.js?v=326";
+      runtime.failures.fetchPath = "js/main.js?v=327";
       runtime.failures.fetchStatus = failure === "network" ? 0 : Number(failure);
     }
     if (failure === "write") runtime.failures.putPath = "style.css";
@@ -5739,8 +5762,8 @@ Deno.test("service worker rejects incomplete essential installs and retains the 
   let resolve!: (value: Response) => void;
   let settled = false;
   const delayed = new Promise<Response>(yes => { resolve = yes; });
-  runtime.failures.network = async (request: any) => request.url.endsWith("js/main.js?v=326") ? delayed
-    : new Response(request.url, { status: request.url.endsWith("style.css?v=326") ? 404 : 200 });
+  runtime.failures.network = async (request: any) => request.url.endsWith("js/main.js?v=327") ? delayed
+    : new Response(request.url, { status: request.url.endsWith("style.css?v=327") ? 404 : 200 });
   const install = runtime.event("install");
   const work = Promise.allSettled(install.work).then(result => { settled = true; return result; });
   for (let index = 0; index < 12; index++) await Promise.resolve();

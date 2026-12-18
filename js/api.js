@@ -443,6 +443,9 @@ function cleanEncyclopediaExtract(raw) {
     .replace(new RegExp(`${open}\\s*${close}`, 'g'), '')
     .replace(new RegExp(` +${close}`, 'g'), `${close} `)
     .replace(new RegExp(`${open} +`, 'g'), ` ${open}`)
+    // An IPA transcription that survived as plain text, e.g. "/ˌjuːdrəʊˈmiːə/". Only
+    // slashes around phonetic symbols go: "and/or" or "km/h" are left alone.
+    .replace(/\/[^\/\n]{1,80}\//g, span => (/[ˈˌːəɪʊʌɒɔɛæθðŋʃʒɑɜ]/.test(span) ? '' : span))
     // The pronunciation (IPA and audio) is dropped from extracts, leaving "()",
     // "( ; lit. ...)" or "(；…)": remove empty brackets and dangling separators.
     .replace(/[(（][\s;；,，:、]*[)）]/g, '')

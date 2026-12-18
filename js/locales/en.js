@@ -607,6 +607,8 @@ window.PHYLOSAUR_CATALOGS['en'] = {
   'museum.placeKazakhstan': 'Kazakhstan',
   'museum.ageLateTuronianEarlyConiacian': 'Late Turonian–Early Coniacian',
   'result.fieldNotes': 'Field notes',
+  'result.lessonMissed': 'The group you missed: {clade}',
+  'result.lessonGroup': 'About the group {clade}',
   'result.fieldGroup': 'Most specific group',
   'result.fieldClosest': 'Your closest guess',
   'result.fieldClosestCopy': 'Shares {clade} with the answer: {matches} of the {total} clades on its path.',

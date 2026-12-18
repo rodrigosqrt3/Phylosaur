@@ -1331,6 +1331,7 @@ async function giveUp() {
 
             ${buildResultMediaSlotMarkup()}
             <div class="victory-field-notes-slot" hidden></div>
+            <div class="result-lesson-slot" aria-live="polite" hidden></div>
 
             ${currentGameMode === 'challenge' && currentChallengePlacement ? `
             <div class="race-placement-card">
@@ -1360,6 +1361,7 @@ async function giveUp() {
         hydrateResultMedia(v, targetDino.nome, resultMediaPromise);
         isGiveUpMode = true;
         hydrateFieldNotes(v);
+        hydrateResultLesson(v);
         gameWon = true;
         setTreeAnimationMode('reveal');
         redrawGameTree();
@@ -1913,6 +1915,79 @@ async function hydrateFieldNotes(panel) {
     slot.hidden = false;
 }
 
+// Something to learn on the result screen: the first group of the answer that the player
+// never entered, just below the deepest clade their closest guess shared with it. A
+// first-try win, or a guess already inside the answer's most specific group, teaches that
+// group instead. Dinosauria is never taught: every genus in the game belongs to it.
+function pickResultLessonClade(lineage, closest) {
+    const teachable = clade => Boolean(clade) && clade !== 'Dinosauria';
+    if (closest && closest.matches < lineage.length) {
+        const missed = lineage.slice(closest.matches).find(teachable);
+        if (missed) return { clade: missed, missed: true };
+    }
+    const group = [...lineage].reverse().find(teachable);
+    return group ? { clade: group, missed: false } : null;
+}
+
+// The lesson's text is the start of the clade's encyclopedia entry, in the player's
+// language when it exists. A missed clade without an entry gives way to the next missed
+// group below it (all of them were missed); after those, and for a presented group, the
+// nearest ancestor with an entry is described as a group, not as the one the player missed.
+async function findResultLesson(lineage, choice) {
+    const index = Math.max(lineage.indexOf(choice.clade), 0);
+    const missedBelow = choice.missed ? lineage.slice(index + 1, index + 3) : [];
+    const ancestors = lineage.slice(0, index).reverse()
+        .filter(clade => clade !== 'Dinosauria').slice(0, 2);
+    const candidates = [
+        ...[choice.clade, ...missedBelow].map(clade => ({ clade, missed: choice.missed })),
+        ...ancestors.map(clade => ({ clade, missed: false }))
+    ];
+    for (const candidate of candidates) {
+        const info = await fetchWikipediaInfo(candidate.clade);
+        const summary = summarizeEncyclopediaText(info?.description);
+        if (summary) return { ...candidate, info, summary };
+    }
+    return null;
+}
+
+function buildResultLessonMarkup(lesson) {
+    const kicker = t(lesson.missed ? 'result.lessonMissed' : 'result.lessonGroup',
+        { clade: escapeHtml(lesson.clade) });
+    const link = /^https:\/\//.test(lesson.info?.url || '')
+        ? `<a href="${escapeHtml(lesson.info.url)}" target="_blank" rel="noopener" class="clade-link">${t('tree.encyclopedia')}</a>`
+        : '';
+    return `
+        <section class="result-lesson" aria-label="${kicker}">
+            <div class="victory-field-notes-kicker">${kicker}</div>
+            <p class="result-lesson-text">${renderEncyclopediaHtml(lesson.summary, lesson.info?.italicTerms)}</p>
+            ${lesson.info?.isLanguageFallback ? `<p class="encyclopedia-language-note">${t('encyclopedia.englishFallback')}</p>` : ''}
+            ${link}
+        </section>
+    `;
+}
+
+async function hydrateResultLesson(panel) {
+    const slot = panel.querySelector('.result-lesson-slot');
+    if (!slot || !targetDino) return;
+    const lineage = Array.isArray(targetDino.linhagem) ? targetDino.linhagem : [];
+    const choice = pickResultLessonClade(lineage, findClosestFieldGuess());
+    // "The group you missed" is for a revealed answer; a win just presents the group.
+    if (choice && !isGiveUpMode) choice.missed = false;
+    let lesson = null;
+    try {
+        if (choice) lesson = await findResultLesson(lineage, choice);
+    } catch (error) {
+        console.warn('Result lesson unavailable:', error);
+    }
+    if (!slot.isConnected) return;
+    if (!lesson) {
+        slot.remove();
+        return;
+    }
+    slot.innerHTML = buildResultLessonMarkup(lesson);
+    slot.hidden = false;
+}
+
 async function showVictory() {
     const discovery = registerDiscovery(targetDino.nome, currentMuseumProof);
     const persistencePromise = persistVictoryResult();
@@ -1961,6 +2036,7 @@ async function showVictory() {
 
             ${buildResultMediaSlotMarkup()}
             <div class="victory-field-notes-slot" hidden></div>
+            <div class="result-lesson-slot" aria-live="polite" hidden></div>
 
             ${buildVictoryDiscoveryMarkup(discovery)}
             <p class="victory-goal-slot" hidden></p>
@@ -1992,6 +2068,7 @@ async function showVictory() {
     hydrateVictoryDiscoveryCount(v, targetDino.nome, discovery.isFirstDiscovery, discovery.discoveryCount);
     hydrateResultMedia(v, targetDino.nome, resultMediaPromise);
     hydrateFieldNotes(v);
+    hydrateResultLesson(v);
     hydrateVictoryMetadata(v, persistencePromise);
     revealResultPanel(container, v);
 }
