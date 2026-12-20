@@ -10191,3 +10191,222 @@ html:has(.museum-entry-overlay),
 html:has(.museum-entry-overlay) body {
   overscroll-behavior-x: none;
 }
+/* ── Floating dock (renderAppDock in ui.js) ────────────────────────────────────
+   The header's destinations in a pill floating over the content, in a sepia "museum vitrine"
+   material: the card colour, translucent, with the content blurred behind it. Phones: always
+   at the bottom and the header keeps only Back; scrolling down shrinks it to icons. Wider
+   screens: it rises from the bottom once the header has scrolled away. */
+.app-dock {
+  --dock-ease: cubic-bezier(0.32, 0.72, 0, 1);
+  position: fixed;
+  z-index: 950;
+  left: 50%;
+  bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  max-width: calc(100vw - 20px);
+  padding: 6px;
+  background: var(--bg-card);
+  background: color-mix(in srgb, var(--bg-card) 74%, transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(1.25);
+  backdrop-filter: blur(18px) saturate(1.25);
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  transform: translate(-50%, calc(100% + 30px));
+  opacity: 0;
+  visibility: hidden;
+  transition: transform 0.5s var(--dock-ease), opacity 0.3s ease, padding 0.35s var(--dock-ease),
+              visibility 0s linear 0.5s;
+}
+
+body.light-mode .app-dock,
+html[data-theme="light"] body .app-dock {
+  box-shadow: 0 10px 28px rgba(74, 56, 41, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.app-dock[hidden] {
+  display: none;
+}
+
+.app-dock.is-shown {
+  transform: translate(-50%, 0);
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.app-dock-brand {
+  padding: 0 10px 0 14px;
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--color-primary);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.app-dock-items {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.app-dock-buttons {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.app-dock-indicator {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  opacity: 0;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-accent) 16%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-accent) 34%, transparent);
+  transition: transform 0.5s var(--dock-ease), width 0.5s var(--dock-ease), opacity 0.2s ease;
+  pointer-events: none;
+}
+
+.app-dock .btn-header {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 8px 14px;
+  color: var(--color-muted);
+  background: transparent;
+  border: 0;
+  border-radius: 999px;
+  box-shadow: none;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.app-dock .btn-header[aria-current="page"] {
+  color: var(--color-primary);
+}
+
+@media (hover: hover) {
+  .app-dock .btn-header:hover:not(:disabled) {
+    color: var(--color-primary);
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+  }
+}
+
+.app-dock .header-glyph {
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+}
+
+.app-dock .header-btn-label,
+.app-dock .btn-with-icon > span {
+  display: block;
+  white-space: nowrap;
+  transition: max-height 0.35s var(--dock-ease), opacity 0.25s ease;
+}
+
+/* Home is for phones (the dock is their whole navigation); Back is for wider screens (phones
+   keep Back in the header). */
+.app-dock .btn-header-home {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .app-dock {
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    transform: translate(-50%, 0);
+    opacity: 1;
+    visibility: visible;
+    transition-delay: 0s;
+  }
+
+  .app-dock.is-typing {
+    transform: translate(-50%, calc(100% + 30px));
+    opacity: 0;
+    visibility: hidden;
+    transition-delay: 0s, 0s, 0s, 0.5s;
+  }
+
+  .app-dock-brand,
+  .app-dock .btn-header-back {
+    display: none;
+  }
+
+  .app-dock .btn-header-home {
+    display: inline-flex;
+  }
+
+  .app-dock .btn-header {
+    flex-direction: column;
+    gap: 3px;
+    padding: 7px 12px 6px;
+    font-size: 11px;
+  }
+
+  .app-dock .header-glyph,
+  .app-dock .header-avatar {
+    width: 22px;
+    height: 22px;
+  }
+
+  .app-dock .header-btn-label,
+  .app-dock .btn-with-icon > span {
+    max-height: 16px;
+    overflow: hidden;
+  }
+
+  .app-dock.is-compact {
+    padding: 4px;
+  }
+
+  .app-dock.is-compact .btn-header {
+    gap: 0;
+    padding: 7px 12px;
+  }
+
+  .app-dock.is-compact .header-btn-label,
+  .app-dock.is-compact .btn-with-icon > span {
+    max-height: 0;
+    opacity: 0;
+  }
+
+  /* The destinations live in the dock: the header keeps only Back. */
+  body.has-app-dock #header-controls .header-controls-reserve,
+  body.has-app-dock #header-controls .header-controls-visible > .btn-header:not(.btn-header-back),
+  body.has-app-dock .header-glide {
+    display: none;
+  }
+
+  body.has-app-dock {
+    padding-bottom: calc(86px + env(safe-area-inset-bottom, 0px));
+  }
+
+  /* The update notice sits above the dock instead of on it. */
+  body.has-app-dock .update-toast {
+    bottom: calc(92px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-dock,
+  .app-dock-indicator,
+  .app-dock .header-btn-label {
+    transition-duration: 0.01ms;
+  }
+}

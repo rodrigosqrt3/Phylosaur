@@ -24,6 +24,7 @@ function setHeaderControls(screen) {
       account: '<circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/>',
       back: '<path d="M14.5 5.5 8 12l6.5 6.5"/>',
       about: '<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.2"/><path d="M12 7.6v.2" stroke-width="2.4"/>',
+      home: '<path d="M4 11.5 12 5l8 6.5"/><path d="M6.5 10v9.5h11V10"/>',
     };
     const glyph = name => `<svg class="header-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${glyphs[name]}</svg>`;
     // Every shortcut also carries a visible name. On phones only the button for the screen being
@@ -84,6 +85,74 @@ function setHeaderControls(screen) {
         controls.removeAttribute?.('data-gliding');
         controls.innerHTML = markup;
     }
+    // The dock carries the same buttons, plus a way home for phones (where it is the navigation).
+    const dockHome = iconBtn('home', t('nav.levels'), "navigateToAppRoute('/')", current('difficulty'));
+    renderAppDock(dockHome + (map[screen] || ''), Boolean(map[screen]));
+}
+
+// ── Floating dock ──────────────────────────────────────────────────────────────
+// The header's destinations in a pill that floats over the content. On phones it is the
+// navigation (the header keeps only Back) and scrolling down shrinks it to icons; on wider
+// screens it appears once the header has scrolled away. Home shows on phones and Back on
+// wider screens only (CSS). The highlight is never rebuilt, so it glides between destinations.
+let appDockReady = false;
+
+function renderAppDock(markup, visible) {
+    const dock = typeof document.getElementById === 'function' ? document.getElementById('app-dock') : null;
+    const buttons = dock?.querySelector?.('.app-dock-buttons');
+    if (!buttons) return;
+    dock.hidden = !visible;
+    document.body?.classList?.toggle('has-app-dock', visible);
+    buttons.innerHTML = visible ? markup : '';
+    initAppDock(dock);
+    if (typeof requestAnimationFrame === 'function') requestAnimationFrame(() => placeAppDockIndicator(dock));
+}
+
+function placeAppDockIndicator(dock) {
+    const indicator = dock?.querySelector?.('.app-dock-indicator');
+    if (!indicator) return;
+    const current = [...dock.querySelectorAll('.app-dock-buttons > .btn-header[aria-current="page"]')]
+        .find(button => button.offsetParent !== null);
+    if (!current) {
+        indicator.style.opacity = '0';
+        return;
+    }
+    indicator.style.opacity = '1';
+    indicator.style.transform = `translateX(${current.offsetLeft}px)`;
+    indicator.style.width = `${current.offsetWidth}px`;
+}
+
+function initAppDock(dock) {
+    if (appDockReady || typeof window === 'undefined' || typeof window.addEventListener !== 'function') return;
+    appDockReady = true;
+    const header = document.querySelector?.('.site-header');
+    if (header && typeof IntersectionObserver === 'function') {
+        new IntersectionObserver(([entry]) => dock.classList.toggle('is-shown', !entry.isIntersecting)).observe(header);
+    }
+    let lastY = window.scrollY;
+    window.addEventListener('scroll', () => {
+        const y = window.scrollY;
+        if (y > lastY + 6 && y > 60) dock.classList.add('is-compact');
+        else if (y < lastY - 6 || y < 20) dock.classList.remove('is-compact');
+        lastY = y;
+    }, { passive: true });
+    // An on-screen keyboard would lift the dock over the field being typed in: step it aside while
+    // one is open. Focus alone is not enough (the game focuses its field with no keyboard shown,
+    // and a computer has none), so the keyboard is recognised by the visible area shrinking.
+    const viewport = window.visualViewport;
+    let fullHeight = window.innerHeight;
+    const typingField = () => document.activeElement?.matches?.('input, textarea');
+    const updateTyping = () => {
+        if (!typingField()) fullHeight = Math.max(window.innerHeight, viewport?.height || 0);
+        const visible = viewport ? viewport.height : window.innerHeight;
+        dock.classList.toggle('is-typing', Boolean(typingField()) && fullHeight - visible > 150);
+    };
+    viewport?.addEventListener?.('resize', updateTyping);
+    window.addEventListener('resize', updateTyping);
+    document.addEventListener('focusin', updateTyping);
+    document.addEventListener('focusout', () => setTimeout(updateTyping, 0));
+    dock.addEventListener('transitionend', () => placeAppDockIndicator(dock));
+    window.addEventListener('resize', () => placeAppDockIndicator(dock));
 }
 
 // Describes the shortcut buttons (not Back) so two renders can be compared.
