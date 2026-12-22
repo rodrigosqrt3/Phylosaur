@@ -708,7 +708,7 @@ async function showChallengeStandings() {
                 })
                 : status;
             return `<div class="standing-row ${participant.isYou ? 'is-you' : ''}">
-                <span class="standing-rank">${data.requesterComplete ? (participant.placement ? `#${participant.placement}` : '…') : '◆'}</span>
+                <span class="standing-rank">${data.requesterComplete ? (participant.placement ? `#${participant.placement}` : '…') : '–'}</span>
                 <span class="standing-name">${escapeChallengeHtml(participant.name)}${participant.isYou ? ` ${t('friends.you')}` : ''}</span>
                 <span class="standing-result">${escapeChallengeHtml(details)}</span>
             </div>`;
@@ -1383,7 +1383,7 @@ function buildVictoryStreakMarkup(streakData, milestone) {
     if (milestone) {
         return `
             <div class="streak-celebration streak-celebration--milestone">
-            <div class="streak-milestone-title">◆ ${t('result.dayMilestone', { count: milestone })} ◆</div>
+            <div class="streak-milestone-title">${t('result.dayMilestone', { count: milestone })}</div>
             <div class="streak-current">${t(streakData.current === 1 ? 'result.currentStreakDayOne' : 'result.currentStreakDays', { count: streakData.current })}</div>
             <div class="streak-best">${t(streakData.best === 1 ? 'result.bestStreakDayOne' : 'result.bestStreakDays', { count: streakData.best })}</div>
             </div>
@@ -1392,7 +1392,7 @@ function buildVictoryStreakMarkup(streakData, milestone) {
 
     return `
         <div class="streak-celebration">
-        <div class="streak-title">◆ ${t(streakData.current === 1 ? 'result.dayStreakOne' : 'result.dayStreak', { count: streakData.current })}</div>
+        <div class="streak-title">${t(streakData.current === 1 ? 'result.dayStreakOne' : 'result.dayStreak', { count: streakData.current })}</div>
         <div class="streak-best">${t(streakData.best === 1 ? 'result.bestStreakDayOne' : 'result.bestStreakDays', { count: streakData.best })}</div>
         </div>
     `;
@@ -1407,7 +1407,7 @@ function buildGuestStreakMarkup(streak) {
     if (streak < 2) return '';
     return `
         <div class="streak-celebration">
-        <div class="streak-title">◆ ${t('result.dayStreak', { count: streak })}</div>
+        <div class="streak-title">${t('result.dayStreak', { count: streak })}</div>
         <div class="streak-account-prompt">${t('result.streakGuestPrompt')}
             <button type="button" class="streak-account-action" onclick="showLoginModal()">${t('home.guestNoteAction')}</button>
         </div>
@@ -1991,6 +1991,9 @@ async function hydrateResultLesson(panel) {
 async function showVictory() {
     const discovery = registerDiscovery(targetDino.nome, currentMuseumProof);
     const persistencePromise = persistVictoryResult();
+    void Promise.resolve(persistencePromise)
+        .then(() => (typeof updateStreakMarker === 'function' ? updateStreakMarker() : null))
+        .catch(() => {});
 
     document.getElementById('dino-input').disabled = true;
     document.querySelector('.btn-guess').disabled = true;
@@ -2141,7 +2144,7 @@ function buildShareResultText(result = getShareResultData()) {
         result.rows.join('\n'),
         '',
         `${result.outcomeLabel} • ${result.hintLabel}${result.placementLabel}`,
-        ...(result.streakLabel ? [`◆ ${result.streakLabel}`] : []),
+        ...(result.streakLabel ? [result.streakLabel] : []),
         '',
         result.url
     ].join('\n');

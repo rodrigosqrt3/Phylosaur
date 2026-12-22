@@ -88,6 +88,7 @@ function setHeaderControls(screen) {
     // The dock carries the same buttons, plus a way home for phones (where it is the navigation).
     const dockHome = iconBtn('home', t('nav.levels'), "navigateToAppRoute('/')", current('difficulty'));
     renderAppDock(dockHome + (map[screen] || ''), Boolean(map[screen]));
+    if (typeof updateStreakMarker === 'function') void updateStreakMarker();
 }
 
 // ── Floating dock ──────────────────────────────────────────────────────────────

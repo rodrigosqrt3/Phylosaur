@@ -4495,12 +4495,6 @@ body.light-mode .difficulty-btn .tier-indicator.filled {
     padding: 4px 4px 10px;
 }
 
-.museum-entry-ornament {
-    margin-bottom: 17px;
-    color: var(--color-muted);
-    text-align: center;
-    letter-spacing: 8px;
-}
 
 .museum-entry-description {
     color: var(--color-text-light);
@@ -9147,18 +9141,7 @@ html[data-theme="light"] body .stats-dashboard .stat {
 }
 
 /* Daily streak: a quiet line under the countdown, and the account offer on the result. */
-.home-streak {
-  margin: 10px 0 0;
-  color: var(--color-text-dim);
-  font-size: 0.9em;
-  letter-spacing: 0.4px;
-  text-align: center;
-}
 
-.home-streak strong {
-  color: var(--color-primary);
-  font-weight: 600;
-}
 
 /* Yesterday's answers: a small round button beside the "?" opens a list of the levels. */
 /* The "?" and the yesterday button wrap together, never one per line. */
@@ -9242,15 +9225,7 @@ html[data-theme="light"] body .stats-dashboard .stat {
   color: inherit;
 }
 
-.home-streak-mark {
-  color: var(--color-accent);
-  font-size: 0.8em;
-}
 
-.home-streak-note {
-  font-family: var(--font-note);
-  font-style: normal;
-}
 
 .streak-account-prompt {
   margin-top: 6px;
@@ -10433,4 +10408,105 @@ html[data-theme="light"] body .app-dock {
   align-items: center;
   justify-content: center;
   text-align: center;
+}
+
+/* The Daily streak in the header: words, not a symbol. */
+.streak-marker {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  height: 38px;
+  min-height: 0;
+  margin: 0;
+  padding: 0 13px;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0;
+  white-space: nowrap;
+  text-transform: none;
+  color: var(--color-muted);
+  background: transparent;
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  box-shadow: none;
+}
+
+.streak-marker[hidden] {
+  display: none;
+}
+
+.streak-marker.is-done {
+  color: var(--color-primary);
+  border-color: var(--color-accent);
+  background: color-mix(in srgb, var(--color-accent) 18%, transparent);
+}
+
+.streak-card-number {
+  font-family: var(--font-display);
+  font-size: 46px;
+  line-height: 1.1;
+  color: var(--color-primary);
+}
+
+.streak-week {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.streak-day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-size: 13px;
+  color: var(--color-muted);
+}
+
+.streak-day.is-today {
+  color: var(--color-primary);
+}
+
+.streak-dot {
+  width: 12px;
+  height: 12px;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+}
+
+.streak-day.is-on .streak-dot {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+/* A genus without art: the whole silhouette, with room around it. */
+img.museum-art-silhouette {
+  object-fit: contain !important;
+  padding: 12px;
+}
+
+.museum-entry-image-button:disabled:has(.museum-art-silhouette) {
+  opacity: 1;
+}
+
+/* Phones: the header has room only on the home screen (inner screens show Back there). */
+@media (max-width: 768px) {
+  .streak-marker {
+    height: 34px;
+    padding: 0 10px;
+    font-size: 13px;
+  }
+
+  html:has(#header-controls:not([data-screen="difficulty"])) .streak-marker {
+    display: none;
+  }
+}
+
+@media (max-width: 360px) {
+  .site-brand .subtitle {
+    margin-top: 10px;
+  }
 }

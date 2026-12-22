@@ -48,7 +48,7 @@ async function showDifficultySelection() {
         </div>
     `;
     startCountdown();
-    void updateHomeStreak(appContent.firstElementChild);
+    void updateStreakMarker();
     void updateHomeYesterday(appContent.firstElementChild);
     void refreshDifficultySelectionAccountState();
     // The home screen is what search engines index, so it keeps the full localized title.
@@ -85,33 +85,67 @@ function updateDifficultyCompletionStatus(status) {
     });
 }
 
-// A quiet line under the countdown: the length of the player's Daily run, and a nudge
-// when today's win is still needed to keep it. Shown from two days on.
-async function updateHomeStreak(homeCard) {
-    const countdown = homeCard?.querySelector('.difficulty-home-countdown');
-    if (!countdown) return;
+// The Daily run, shown in the header from the first day on. Filled once today's game is won,
+// outlined while it is still to be played; a press shows the last seven days.
+let streakRequest = 0;
+
+async function readDailyStreak() {
+    const dayGap = day => Math.round((Date.parse(`${getTodayString()}T00:00:00Z`) - Date.parse(`${day}T00:00:00Z`)) / 86400000);
+    if (!currentUserId) {
+        const streak = getCurrentGuestDailyStreak();
+        return { ...streak, best: streak.current, lastGap: streak.playedToday ? 0 : 1 };
+    }
+    const { data } = await sb.from('statistics').select('*').eq('user_id', currentUserId).maybeSingle();
+    const streak = getEffectiveAccountStreak(data);
+    return {
+        ...streak,
+        best: Math.max(Number(data?.best_streak) || 0, streak.current),
+        lastGap: data?.last_played ? Math.max(0, dayGap(data.last_played)) : 1
+    };
+}
+
+async function updateStreakMarker() {
+    const marker = typeof document.getElementById === 'function' ? document.getElementById('streak-marker') : null;
+    if (!marker) return;
+    const request = ++streakRequest;
     let streak;
     try {
-        if (currentUserId) {
-            const ownerId = currentUserId;
-            const { data } = await sb.from('statistics').select('*').eq('user_id', ownerId).maybeSingle();
-            if (currentUserId !== ownerId || !homeCard.isConnected) return;
-            streak = getEffectiveAccountStreak(data);
-        } else {
-            streak = getCurrentGuestDailyStreak();
-        }
+        streak = await readDailyStreak();
     } catch (error) {
-        console.warn('Home streak unavailable:', error);
+        console.warn('Streak unavailable:', error);
         return;
     }
-    homeCard.querySelector('.home-streak')?.remove();
-    if (streak.current < 2) return;
-    const line = document.createElement('p');
-    line.className = 'home-streak';
-    line.innerHTML = `<span class="home-streak-mark" aria-hidden="true">◆</span> `
-        + `<strong>${t('result.dayStreak', { count: streak.current })}</strong>`
-        + (streak.playedToday ? '' : ` <span class="home-streak-note">· ${t('home.streakKeep')}</span>`);
-    countdown.insertAdjacentElement('afterend', line);
+    if (request !== streakRequest) return;
+    marker.hidden = !(streak.current >= 1);
+    if (marker.hidden) return;
+    marker.classList.toggle('is-done', Boolean(streak.playedToday));
+    marker.textContent = t(streak.current === 1 ? 'streak.day' : 'streak.days', { count: streak.current });
+    const label = t(streak.current === 1 ? 'result.dayStreakOne' : 'result.dayStreak', { count: streak.current });
+    marker.title = label;
+    marker.setAttribute('aria-label', label);
+}
+
+async function showStreakCard() {
+    let streak;
+    try {
+        streak = await readDailyStreak();
+    } catch (error) {
+        console.warn('Streak unavailable:', error);
+        return;
+    }
+    const today = Date.parse(`${getTodayString()}T12:00:00Z`);
+    const weekday = new Intl.DateTimeFormat(getPhylosaurLocaleTag(), { weekday: 'narrow', timeZone: 'UTC' });
+    const days = [6, 5, 4, 3, 2, 1, 0].map(back => {
+        const on = back >= streak.lastGap && back < streak.lastGap + streak.current;
+        return `<span class="streak-day${on ? ' is-on' : ''}${back === 0 ? ' is-today' : ''}"><span class="streak-dot"></span>${weekday.format(new Date(today - back * 86400000))}</span>`;
+    }).join('');
+    await showModal({
+        title: t('stats.currentStreak'),
+        message: `<div class="streak-card-number">${streak.current}</div>
+            <div class="streak-week" aria-hidden="true">${days}</div>
+            <p>${streak.playedToday ? '' : `${t('home.streakKeep')}<br>`}${t(streak.best === 1 ? 'stats.bestDayOne' : 'stats.bestDayMany', { count: streak.best })}</p>`,
+        closeOnOverlay: true
+    });
 }
 
 // Yesterday's Daily answers: a quiet line under the levels. Each name opens a small card
@@ -317,7 +351,7 @@ async function refreshDifficultySelectionAccountState() {
         ]);
         if (!isCurrentRequest()) return;
         updateDifficultyCompletionStatus(completionStatus);
-        if (typeof updateHomeStreak === 'function') void updateHomeStreak(homeCard);
+        if (typeof updateStreakMarker === 'function') void updateStreakMarker();
         if (typeof updateGuestAccountNote === 'function') updateGuestAccountNote(homeCard);
         setHeaderControls('difficulty');
     } catch (error) {
@@ -920,7 +954,7 @@ function generateStreakDisplay(streakData) {
 
     return `
     <div class="streak-card streak-card-active">
-        <div class="streak-value">◆ ${streakData.current}</div>
+        <div class="streak-value">${streakData.current}</div>
         <div class="streak-heading">${t('stats.currentStreak')}</div>
         ${bestLine}
         <div class="streak-meta">${t('stats.lastPlayed', { date: formatStatsDate(streakData.lastPlayed) })}</div>
@@ -1971,6 +2005,21 @@ async function loadMuseumOverrideCatalog() {
 }
 
 // Commons thumbnails come at fixed steps; the strip uses the 250px one of the same file.
+// Silhouettes from PhyloPic (public domain), most specific group first.
+const MUSEUM_SILHOUETTE_GROUPS = Object.freeze([
+    'Avialae', 'Ankylosauria', 'Stegosauria', 'Ceratopsia', 'Ornithopoda',
+    'Sauropoda', 'Sauropodomorpha', 'Theropoda', 'Ornithischia'
+]);
+
+function museumSilhouetteGroup(lineage) {
+    const clades = Array.isArray(lineage) ? lineage : [];
+    return MUSEUM_SILHOUETTE_GROUPS.find(group => clades.includes(group)) || null;
+}
+
+function museumSilhouetteUrl(group) {
+    return group ? `silhouettes/${group.toLowerCase()}.svg` : 'dinosaur-footprint-1-svgrepo-com.svg';
+}
+
 function museumThumbUrl(url) {
     const value = String(url || '').split('?')[0];
     if (/\/\d+px-[^/]+$/.test(value)) return value.replace(/\/\d+px-([^/]+)$/, '/250px-$1');
@@ -2233,7 +2282,10 @@ async function loadMuseumCardMedia({ card, generation }) {
         else image.src = fallback;
     });
     if (media?.url) image.src = media.url;
-    else image.classList.add('loaded');
+    else if (image.dataset.museumSilhouette) {
+        image.classList.add('museum-art-silhouette');
+        image.src = museumSilhouetteUrl(image.dataset.museumSilhouette);
+    } else image.classList.add('loaded');
     card.dataset.museumMediaState = 'loaded';
 
 }
@@ -2763,7 +2815,6 @@ async function showMuseumEntry(name, { step = 0, ghost = null } = {}) {
             </figure>
 
             <section class="museum-entry-copy">
-                <div class="museum-entry-ornament">◆</div>
                 <p class="museum-entry-description">
                     ${t('museum.loadingOverview')}
                 </p>
@@ -2792,12 +2843,16 @@ async function showMuseumEntry(name, { step = 0, ghost = null } = {}) {
         if (!button || !image || !caption) return;
 
         const hasImage = Boolean(media?.url);
+        const silhouette = hasImage ? null : museumSilhouetteGroup(dino.linhagem);
         const credit = hasImage
             ? getMuseumMediaCredit(name, media)
             : t('museum.noIllustration');
-        image.src = media?.url || 'dinosaur-footprint-1-svgrepo-com.svg';
+        image.src = media?.url || museumSilhouetteUrl(silhouette);
+        image.classList?.toggle('museum-art-silhouette', Boolean(silhouette));
         button.disabled = !hasImage;
-        caption.textContent = hasImage ? t('museum.clickEnlarge') : t('museum.noIllustration');
+        caption.textContent = hasImage ? t('museum.clickEnlarge')
+            : silhouette ? t('museum.silhouetteNote', { clade: silhouette })
+            : t('museum.noIllustration');
         activeMuseumEntryMedia = {
             ...activeMuseumEntryMedia,
             name,
@@ -2981,6 +3036,7 @@ function renderMuseumSpecimenCard(dino, unlockedSet) {
             <div class="museum-card-art-container">
                 <img class="museum-card-art"
                      data-museum-media-name="${safeName}"
+                     data-museum-silhouette="${museumSilhouetteGroup(dino.linhagem) || ''}"
                      src="dinosaur-footprint-1-svgrepo-com.svg"
                      alt="${safeName}" loading="lazy" decoding="async" />
             </div>
@@ -3414,7 +3470,7 @@ async function showAnalyticsDashboard(days = 30) {
             analyticsLabel(event.difficulty)
         ].filter(value => value && value !== t('analytics.unknown')).join(' · ');
         return `<div class="analytics-activity-row">
-            <span>◆</span>
+            <span></span>
             <div><strong>${escapeChallengeHtml(analyticsLabel(event.type))}</strong>${context ? `<small>${escapeChallengeHtml(context)}</small>` : ''}</div>
             <time>${escapeChallengeHtml(when)}</time>
         </div>`;
