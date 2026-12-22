@@ -435,6 +435,7 @@ function cleanEncyclopediaExtract(raw) {
     });
   if (depth > 0) marked += close;
   marked = decodeEncyclopediaEntities(marked)
+    .replace(/([^\s<])<(?=[(（])/g, '$1 ')
     .replace(/[​‌‍⁠﻿]/g, '')
     .replace(/[ \t  -   ]+/g, ' ')
     // English respelled pronunciations, e.g. "try-SERR-ə-tops".
@@ -501,13 +502,15 @@ async function fetchWikimediaImage(taxonName) {
   const request = (async () => {
     try {
     const fileName = `${taxonName} TD.png`;
-    const url = `https://commons.wikimedia.org/w/api.php?action=query&titles=File:${encodeURIComponent(fileName)}&prop=imageinfo&iiprop=url&format=json&origin=*`;
+    const url = `https://commons.wikimedia.org/w/api.php?action=query&titles=File:${encodeURIComponent(fileName)}&prop=imageinfo&iiprop=url&iiurlwidth=960&format=json&origin=*`;
     const res = await fetch(url);
     const data = await res.json();
     const pages = data.query.pages;
     const page = pages[Object.keys(pages)[0]];
     if (page['-1']) return null;
-    return page?.imageinfo?.[0]?.url || null;
+    const info = page?.imageinfo?.[0];
+    // The originals are several megabytes; the tracking query would also defeat later resizing.
+    return String(info?.thumburl || info?.url || '').split('?')[0] || null;
     } catch (e) {
       console.error('Wikimedia image error:', e);
       wikimediaImageCache.delete(cacheKey);

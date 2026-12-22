@@ -1976,7 +1976,7 @@ textarea:focus-visible {
 
 .tree-zoom-btn.tree-zoom-value {
   min-height: 26px;
-  font-size: 9px;
+  font-size: 11px;
   font-variant-numeric: tabular-nums;
   border-block: 1px solid var(--glass-edge);
 }
@@ -10409,4 +10409,20 @@ html[data-theme="light"] body .app-dock {
   .app-dock .header-btn-label {
     transition-duration: 0.01ms;
   }
+}
+
+/* Small round buttons keep their look but take a finger-sized press area. */
+.home-curiosity {
+  position: relative;
+}
+
+.home-curiosity::after {
+  content: '';
+  position: absolute;
+  inset: -9px -3px;
+}
+
+/* "Play alone" and "Create code" stack when a column is too narrow for their names. */
+.challenge-create-actions {
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
 }

@@ -1953,7 +1953,7 @@ async function loadMuseumOverrideCatalog() {
 
 // Commons thumbnails come at fixed steps; the strip uses the 250px one of the same file.
 function museumThumbUrl(url) {
-    const value = String(url || '');
+    const value = String(url || '').split('?')[0];
     if (/\/\d+px-[^/]+$/.test(value)) return value.replace(/\/\d+px-([^/]+)$/, '/250px-$1');
     // Original uploads (TotalDino art) get the thumbnail path instead of the full file.
     const original = /^(https:\/\/upload\.wikimedia\.org\/wikipedia\/commons)\/([0-9a-f]\/[0-9a-f]{2})\/([^/]+\.(?:png|jpe?g))$/i.exec(value);
@@ -2091,11 +2091,12 @@ async function getCachedDinoMedia(name) {
 
     const cached = cache[name];
 
-    // Older versions stored exact TotalDino URLs as plain strings.
-    if (typeof cached === 'string') {
-        return { url: cached, source: 'totaldino' };
-    }
-    if (cached?.source === 'totaldino' && cached.url) return cached;
+    // Older versions stored exact TotalDino URLs as plain strings, and pointed at the original
+    // file (several megabytes). A saved thumbnail is used as is; anything else is looked up again.
+    const savedTotalDino = typeof cached === 'string'
+        ? { url: cached, source: 'totaldino' }
+        : (cached?.source === 'totaldino' && cached.url ? cached : null);
+    if (savedTotalDino && savedTotalDino.url.includes('/thumb/')) return savedTotalDino;
 
     // Refresh cached fallback art against the exact TotalDino title before reusing it.
     const totalDinoUrl = await fetchWikimediaImage(name);
@@ -2108,6 +2109,7 @@ async function getCachedDinoMedia(name) {
         scheduleMuseumImageCacheWrite();
         return media;
     }
+    if (savedTotalDino) return savedTotalDino;
 
     // Only taxa without the current image reach the licensed media fallback.
     const fallbackCatalog = await loadMuseumFallbackCatalog();
