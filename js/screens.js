@@ -169,6 +169,7 @@ async function updateHomeYesterday(homeCard) {
 }
 
 async function showYesterdayAnswers(list) {
+    list.forEach(answer => { void loadYesterdayAnswerDetails(answer.name); });
     const rows = list.map((answer, index) => {
         const level = t(HOME_LEVEL_KEYS[answer.difficulty]);
         return `<li><button type="button" class="modal-btn yesterday-list-answer" data-result="answer:${index}">
@@ -187,31 +188,49 @@ async function showYesterdayAnswers(list) {
     if (answer) showYesterdayAnswer(answer.name, t(HOME_LEVEL_KEYS[answer.difficulty]));
 }
 
+// The picture and the summary of one answer. Both are cached, so asking early is free.
+function loadYesterdayAnswerDetails(name) {
+    return Promise.all([
+        Promise.resolve().then(() => getCachedDinoMedia(name)).catch(() => null),
+        Promise.resolve().then(() => fetchWikipediaInfo(name)).catch(() => null)
+    ]);
+}
+
+// The card opens at once and fills in when the picture and summary arrive: waiting for them
+// first made a press look like it did nothing.
 async function showYesterdayAnswer(name, levelLabel = '') {
     if (!name) return;
-    const [media, info] = await Promise.all([
-        getCachedDinoMedia(name).catch(() => null),
-        fetchWikipediaInfo(name).catch(() => null)
-    ]);
+    const details = loadYesterdayAnswerDetails(name);
+    const closed = showModal({
+        title: `${levelLabel ? `${escapeChallengeHtml(levelLabel)} · ` : ''}<em>${escapeChallengeHtml(name)}</em>`,
+        message: `<div class="yesterday-answer-body" data-yesterday-body aria-live="polite">
+            <div class="loading">${t('tree.loadingInfo', { clade: escapeChallengeHtml(name) })}</div>
+        </div>`,
+        closeOnOverlay: true
+    });
+    const bodies = document.querySelectorAll('[data-yesterday-body]');
+    const body = bodies[bodies.length - 1];
+    const [media, info] = await details;
+    if (body?.isConnected) body.innerHTML = buildYesterdayAnswerMarkup(name, media, info);
+    await closed;
+}
+
+function buildYesterdayAnswerMarkup(name, media, info) {
     const summary = typeof summarizeEncyclopediaText === 'function'
         ? summarizeEncyclopediaText(info?.description) : info?.description;
     const imageUrl = /^https:\/\//.test(media?.url || '') ? media.url
         : (/^https:\/\//.test(info?.image || '') ? info.image : '');
     const credit = media?.url && typeof getMuseumMediaCredit === 'function' ? getMuseumMediaCredit(name, media) : '';
-    await showModal({
-        title: `${levelLabel ? `${escapeChallengeHtml(levelLabel)} · ` : ''}<em>${escapeChallengeHtml(name)}</em>`,
-        message: `
+    return `
             ${imageUrl ? `<figure class="yesterday-answer-figure">
-                <img class="curiosity-image" src="${escapeChallengeHtml(imageUrl)}" alt="${escapeChallengeHtml(name)}" loading="lazy" onerror="this.closest('figure').remove()">
+                <img class="curiosity-image" src="${escapeChallengeHtml(imageUrl)}" alt="${escapeChallengeHtml(name)}" onerror="this.closest('figure').remove()">
                 ${credit ? `<figcaption>${credit}</figcaption>` : ''}
             </figure>` : ''}
             ${info?.isLanguageFallback ? `<p class="encyclopedia-language-note">${t('encyclopedia.englishFallback')}</p>` : ''}
             ${summary ? `<p class="curiosity-text"${info?.language ? ` lang="${escapeChallengeHtml(info.language)}"` : ''}>${renderEncyclopediaHtml(summary, info.italicTerms || [])}</p>`
                 : `<p>${t('museum.noSummary')}</p>`}
             ${info?.url ? `<a href="${escapeChallengeHtml(info.url)}" target="_blank" rel="noopener" class="clade-link">${t('tree.encyclopedia')}</a>` : ''}
-        `,
-        closeOnOverlay: true
-    });
+    `;
 }
 
 function readHomeFlag(key) {
