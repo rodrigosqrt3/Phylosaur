@@ -373,7 +373,6 @@ function showFriendChallenges(prefilledCode = '') {
     appContent.innerHTML = `
     <div class="game-card friends-hub">
         <div class="friends-heading">
-            <div class="friends-kicker">${t('friends.kicker')}</div>
             <h2 class="screen-title">${t('home.friends')}</h2>
             <p>${t('friends.intro')}</p>
         </div>
@@ -792,7 +791,6 @@ async function showStatsDashboard() {
             <section class="stats-section stats-histogram-section" aria-labelledby="guess-distribution-title">
                 <div class="stats-section-heading">
                     <div>
-                        <p class="stats-section-kicker">${t('stats.winningPattern')}</p>
                         <h3 class="stats-section-title" id="guess-distribution-title">${t('stats.guessesPerWin')}</h3>
                     </div>
                     <span>${t(gamesWon === 1 ? 'stats.winOne' : 'stats.winMany', { count: gamesWon })}</span>
@@ -805,7 +803,6 @@ async function showStatsDashboard() {
         <div class="stats-section">
             <div class="stats-section-heading">
                 <div>
-                    <p class="stats-section-kicker">${t('stats.difficultyProfile')}</p>
                     <h3 class="stats-section-title">${t('stats.performanceLevel')}</h3>
                 </div>
                 ${renderStatsLevelChips(summary)}
@@ -818,7 +815,6 @@ async function showStatsDashboard() {
         <div class="stats-section">
             <div class="stats-section-heading">
                 <div>
-                    <p class="stats-section-kicker">${t('stats.latestActivity')}</p>
                     <h3 class="stats-section-title">${t('stats.recentGames')}</h3>
                 </div>
             </div>
@@ -1017,7 +1013,6 @@ function generateActivityHeatmap(dailyRows) {
         <section class="stats-section stats-activity-section" aria-labelledby="activity-title">
             <div class="stats-section-heading">
                 <div>
-                    <p class="stats-section-kicker">${t('stats.activityKicker')}</p>
                     <h3 class="stats-section-title" id="activity-title">${t('stats.activityTitle', { weeks: WEEKS })}</h3>
                 </div>
                 <span>${t('stats.activityDays', { count: daysPlayed })}</span>
@@ -1059,7 +1054,6 @@ function generateTrendChart(wonRows) {
     const heading = `
             <div class="stats-section-heading">
                 <div>
-                    <p class="stats-section-kicker">${t('stats.trendKicker')}</p>
                     <h3 class="stats-section-title">${t('stats.trendTitle')}</h3>
                 </div>
                 <span>${t('stats.trendLowerBetter')}</span>
@@ -3545,7 +3539,6 @@ async function showAnalyticsDashboard(days = 30) {
     <div class="game-card analytics-dashboard">
         <header class="analytics-header stats-header">
             <div>
-                <p class="stats-section-kicker">${t('analytics.private')}</p>
                 <h2 class="screen-title">${t('analytics.title')}</h2>
                 <p class="screen-subtitle stats-subtitle">${t('analytics.privacyCopy')}</p>
             </div>
