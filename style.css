@@ -10513,3 +10513,55 @@ img.museum-art-silhouette {
     margin-top: 10px;
   }
 }
+
+/* Phones: the language sits under the theme switch, with the streak beside the switch. */
+@media (max-width: 600px) {
+  .site-header .header-theme-row:has(.streak-marker) {
+    display: grid;
+    grid-template-columns: auto 40px;
+    grid-template-rows: 34px 34px;
+    gap: 6px 10px;
+    align-items: center;
+    justify-items: center;
+  }
+
+  .header-theme-row .streak-marker {
+    grid-area: 1 / 1;
+  }
+
+  .header-theme-row .header-theme-switch {
+    grid-area: 1 / 2;
+  }
+
+  .site-header .header-theme-row:has(.streak-marker) .language-picker {
+    grid-area: 2 / 2;
+  }
+
+  .site-header .header-theme-row:has(.streak-marker) .language-picker .glass-select-trigger {
+    width: 34px;
+    min-width: 34px;
+    height: 32px;
+    min-height: 32px;
+  }
+
+  .site-header:has(.streak-marker) .site-brand,
+  .site-header:has(.streak-marker) .site-brand h1 {
+    text-align: left;
+  }
+
+  #main-container .site-header:has(.streak-marker) .site-brand .subtitle {
+    max-width: calc(100% - 50px);
+    margin-top: 10px;
+    margin-right: auto;
+    margin-left: 0;
+    text-align: left;
+  }
+}
+
+/* Narrow phones wrap the subtitle instead of letting it run under the language button. */
+@media (max-width: 420px) {
+  #main-container .site-header:has(.streak-marker) .site-brand .subtitle {
+    white-space: normal;
+    text-wrap: balance;
+  }
+}
