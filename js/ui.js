@@ -293,8 +293,9 @@ function focusAppScreenHeading(selector = '.screen-title', { documentTitle = '' 
         }
 
         const label = heading.textContent?.replace(/\s+/g, ' ').trim();
+        // false keeps the title the HTML came with.
         if (documentTitle) document.title = documentTitle;
-        else if (label) document.title = `${label} - Phylosaur`;
+        else if (documentTitle !== false && label) document.title = `${label} - Phylosaur`;
     });
 }
 

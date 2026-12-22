@@ -52,7 +52,10 @@ async function showDifficultySelection() {
     void updateHomeYesterday(appContent.firstElementChild);
     void refreshDifficultySelectionAccountState();
     // The home screen is what search engines index, so it keeps the full localized title.
-    focusAppScreenHeading('.screen-title', { documentTitle: t('app.metaTitle') });
+    // Never write an internal key as the title: a search engine that rendered the page without the
+    // translation file indexed "app.metaTitle" as the site's name. Without it, the HTML title stays.
+    const metaTitle = t('app.metaTitle');
+    focusAppScreenHeading('.screen-title', { documentTitle: metaTitle === 'app.metaTitle' ? false : metaTitle });
 }
 
 function emptyDailyCompletionStatus() {
