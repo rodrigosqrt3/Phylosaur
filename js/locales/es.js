@@ -464,7 +464,7 @@ window.PHYLOSAUR_CATALOGS['es'] = {
   'museum.loadingOverview': 'Cargando resumen enciclopédico…',
   'museum.loadingFossils': 'Cargando registro fósil…',
   'museum.noIllustration': 'No hay ninguna ilustración disponible para esta entrada.',
-  'museum.silhouetteNote': 'Sin ilustración disponible. La silueta representa el grupo {clade}, no este género.',
+  'museum.silhouetteNote': 'Sin reconstrucción disponible. La silueta representa el grupo {clade}, no este género.',
   'streak.day': '{count} día',
   'streak.days': '{count} días',
   'museum.noReviewedIllustration': 'Aún no hay una ilustración revisada disponible.',

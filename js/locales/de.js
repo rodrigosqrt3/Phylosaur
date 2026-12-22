@@ -709,7 +709,7 @@ window.PHYLOSAUR_CATALOGS['de'] = {
   'museum.loadingOverview': 'Enzyklopädieübersicht wird geladen…',
   'museum.loadingFossils': 'Fossilfunde werden geladen…',
   'museum.noIllustration': 'Für diesen Eintrag ist derzeit keine Illustration verfügbar.',
-  'museum.silhouetteNote': 'Keine Illustration verfügbar. Die Silhouette steht für die Gruppe {clade}, nicht für diese Gattung.',
+  'museum.silhouetteNote': 'Keine Lebendrekonstruktion verfügbar. Die Silhouette steht für die Gruppe {clade}, nicht für diese Gattung.',
   'streak.day': '{count} Tag',
   'streak.days': '{count} Tage',
   'museum.noReviewedIllustration': 'Noch liegt keine geprüfte Illustration vor.',

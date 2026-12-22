@@ -1112,6 +1112,7 @@ async function loadResultMedia(dinoName) {
 
         if (typeof getCachedDinoMedia === 'function') {
             media = await getCachedDinoMedia(dinoName);
+            if (typeof withMuseumSilhouette === 'function') media = await withMuseumSilhouette(dinoName, media);
         } else {
             const url = await fetchWikimediaImage(dinoName);
             if (url) media = { url, source: 'totaldino' };

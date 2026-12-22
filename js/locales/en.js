@@ -464,7 +464,7 @@ window.PHYLOSAUR_CATALOGS['en'] = {
   'museum.loadingOverview': 'Loading encyclopedia overview…',
   'museum.loadingFossils': 'Loading fossil record…',
   'museum.noIllustration': 'No illustration is currently available for this entry.',
-  'museum.silhouetteNote': 'No illustration available. The silhouette represents the group {clade}, not this genus.',
+  'museum.silhouetteNote': 'No life restoration available. The silhouette represents the group {clade}, not this genus.',
   'streak.day': '{count} day',
   'streak.days': '{count} days',
   'museum.noReviewedIllustration': 'No reviewed illustration is available yet.',

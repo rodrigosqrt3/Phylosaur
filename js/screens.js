@@ -228,7 +228,9 @@ async function showYesterdayAnswers(list) {
 // The picture and the summary of one answer. Both are cached, so asking early is free.
 function loadYesterdayAnswerDetails(name) {
     return Promise.all([
-        Promise.resolve().then(() => getCachedDinoMedia(name)).catch(() => null),
+        Promise.resolve().then(() => getCachedDinoMedia(name))
+            .then(media => (typeof withMuseumSilhouette === 'function' ? withMuseumSilhouette(name, media) : media))
+            .catch(() => null),
         Promise.resolve().then(() => fetchWikipediaInfo(name)).catch(() => null)
     ]);
 }
@@ -255,7 +257,7 @@ async function showYesterdayAnswer(name, levelLabel = '') {
 function buildYesterdayAnswerMarkup(name, media, info) {
     const summary = typeof summarizeEncyclopediaText === 'function'
         ? summarizeEncyclopediaText(info?.description) : info?.description;
-    const imageUrl = /^https:\/\//.test(media?.url || '') ? media.url
+    const imageUrl = media?.silhouette || /^https:\/\//.test(media?.url || '') ? media.url
         : (/^https:\/\//.test(info?.image || '') ? info.image : '');
     const credit = media?.url && typeof getMuseumMediaCredit === 'function' ? getMuseumMediaCredit(name, media) : '';
     return `
@@ -1980,15 +1982,35 @@ function renderMuseumPaleodata(record, timeline = {}) {
     `;
 }
 
+// Genera shown as a silhouette: those without art, and those whose only picture is of bones.
+// Each entry names the closest clade of its lineage that PhyloPic has a public-domain figure for.
+let museumSilhouetteCatalog = {};
+
+// What the game shows for a genus. The picture of the fossil, when there is one, stays
+// available as `fossil` (a thumbnail in the Museum entry).
+async function withMuseumSilhouette(name, media) {
+    await loadMuseumOverrideCatalog();
+    const entry = museumSilhouetteCatalog[name];
+    if (!entry) return media;
+    return {
+        url: `silhouettes/${entry.file}`,
+        source: 'silhouette',
+        silhouette: entry.clade,
+        file_title: entry.file,
+        fossil: media?.url ? media : null
+    };
+}
+
 async function loadMuseumOverrideCatalog() {
     if (!museumOverrideCatalogPromise) {
-        museumOverrideCatalogPromise = fetch('phylosaur_media_overrides.json?v=54')
+        museumOverrideCatalogPromise = fetch('phylosaur_media_overrides.json?v=55')
             .then(response => {
                 if (!response.ok) throw new Error(`Media overrides HTTP ${response.status}`);
                 return response.json();
             })
             .then(catalog => {
                 museumGalleryCatalog = catalog.galleries || {};
+                museumSilhouetteCatalog = catalog.silhouettes || {};
                 return catalog.taxa || {};
             })
             .catch(error => {
@@ -2041,8 +2063,10 @@ function buildMuseumEntryGallery(figure, name, mainMedia) {
     const button = figure.querySelector('.museum-entry-image-button');
     if (!button?.insertAdjacentElement || !mainMedia?.url) return;
     const gallery = typeof museumGalleryCatalog === 'object' && museumGalleryCatalog ? museumGalleryCatalog : {};
-    const extras = (gallery[name] || []).filter(item =>
-        /^https:\/\//.test(item?.url || '') && item.file_title !== mainMedia.file_title);
+    const extras = [mainMedia.fossil, ...(gallery[name] || [])].filter(item =>
+        /^https:\/\//.test(item?.url || '') && item.file_title !== mainMedia.file_title
+            && item.file_title !== mainMedia.fossil?.file_title);
+    if (mainMedia.fossil) extras.unshift(mainMedia.fossil);
     if (!extras.length) return;
     const items = [mainMedia, ...extras];
     const strip = document.createElement('div');
@@ -2059,8 +2083,22 @@ function buildMuseumEntryGallery(figure, name, mainMedia) {
         const item = thumb && items[Number(thumb.dataset.index)];
         if (!item) return;
         const image = button.querySelector('img');
-        if (image) image.src = item.url;
-        activeMuseumEntryMedia = { ...activeMuseumEntryMedia, url: item.url, credit: getMuseumMediaCredit(name, item) };
+        if (image) {
+            image.src = item.url;
+            image.classList?.toggle('museum-art-silhouette', Boolean(item.silhouette));
+        }
+        button.disabled = Boolean(item.silhouette);
+        const caption = figure.querySelector('figcaption');
+        if (caption) {
+            caption.textContent = item.silhouette
+                ? t('museum.silhouetteNote', { clade: item.silhouette })
+                : t('museum.clickEnlarge');
+        }
+        activeMuseumEntryMedia = {
+            ...activeMuseumEntryMedia,
+            url: item.silhouette ? null : item.url,
+            credit: getMuseumMediaCredit(name, item)
+        };
         strip.querySelectorAll('.museum-entry-thumb')
             .forEach(other => other.setAttribute('aria-pressed', String(other === thumb)));
     });
@@ -2269,8 +2307,10 @@ async function loadMuseumCardMedia({ card, generation }) {
     const name = image?.dataset.museumMediaName || '';
     if (!image || !name) return;
 
-    const media = await getCachedDinoMedia(name);
+    let media = await getCachedDinoMedia(name);
+    if (typeof withMuseumSilhouette === 'function') media = await withMuseumSilhouette(name, media);
     if (!card.isConnected || generation !== museumMediaGeneration) return;
+    if (media?.silhouette) image.classList.add('museum-art-silhouette');
 
     const fallback = 'dinosaur-footprint-1-svgrepo-com.svg';
     image.addEventListener('load', () => image.classList.add('loaded'));
@@ -2359,6 +2399,9 @@ function getMuseumDiscoverySummary(record) {
 function getMuseumMediaCredit(name, media) {
     if (!media) {
         return `<span>${t('museum.noIllustration')}</span>`;
+    }
+    if (media.silhouette) {
+        return `<span>${t('museum.silhouetteNote', { clade: escapeChallengeHtml(media.silhouette) })}</span>`;
     }
 
     if (media.source === 'wikimedia' || media.source === 'dinopedia') {
@@ -2769,7 +2812,8 @@ async function showMuseumEntry(name, { step = 0, ghost = null } = {}) {
 
     if (!isCurrentEntry()) return;
 
-    const mediaPromise = getCachedDinoMedia(name);
+    const mediaPromise = getCachedDinoMedia(name).then(media =>
+        typeof withMuseumSilhouette === 'function' ? withMuseumSilhouette(name, media) : media);
     const wikiPromise = fetchWikipediaInfo(name);
     const paleodataPromise = loadMuseumPaleodataCatalog();
     const lineage = (dino.linhagem || [])
@@ -2839,8 +2883,8 @@ async function showMuseumEntry(name, { step = 0, ghost = null } = {}) {
         const caption = figure?.querySelector('figcaption');
         if (!button || !image || !caption) return;
 
-        const hasImage = Boolean(media?.url);
-        const silhouette = hasImage ? null : museumSilhouetteGroup(dino.linhagem);
+        const hasImage = Boolean(media?.url) && !media.silhouette;
+        const silhouette = hasImage ? null : (media?.silhouette || museumSilhouetteGroup(dino.linhagem));
         const credit = hasImage
             ? getMuseumMediaCredit(name, media)
             : t('museum.noIllustration');
@@ -2856,7 +2900,7 @@ async function showMuseumEntry(name, { step = 0, ghost = null } = {}) {
             family,
             firstDiscovery: discovery.firstLabel,
             discoveryDetails: [discovery.countLabel, discovery.lastLabel].filter(Boolean).join(' · '),
-            url: media?.url || null,
+            url: hasImage ? media.url : null,
             credit
         };
         renderMuseumEntryGallery(figure, name, media);

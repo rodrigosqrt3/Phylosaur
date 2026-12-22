@@ -708,7 +708,7 @@ window.PHYLOSAUR_CATALOGS['ja'] = {
   'museum.loadingOverview': '百科事典の概要を読み込み中…',
   'museum.loadingFossils': '化石記録を読み込み中…',
   'museum.noIllustration': 'この項目のイラストは現在ありません。',
-  'museum.silhouetteNote': 'イラストはありません。このシルエットは属そのものではなく、{clade}というグループを表しています。',
+  'museum.silhouetteNote': '復元画はありません。このシルエットは属そのものではなく、{clade}というグループを表しています。',
   'streak.day': '{count}日',
   'streak.days': '{count}日',
   'museum.noReviewedIllustration': '確認済みのイラストはまだありません。',

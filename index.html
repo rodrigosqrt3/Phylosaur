@@ -89,11 +89,11 @@
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.1/dist/umd/supabase.js"
           integrity="sha384-K1nraABOP/zFehpLIUksXebbs7jMpB8gYMlb+uhVKZcWT/9Vkq1+qhv6ndC+1Yuz"
           crossorigin="anonymous"></script>
-  <link rel="stylesheet" href="style.css?v=336">
+  <link rel="stylesheet" href="style.css?v=337">
   
-  <script defer src="js/config.js?v=336"></script>
-  <script defer src="js/state.js?v=336"></script>
-  <script defer src="js/locales/en.js?v=336"></script>
+  <script defer src="js/config.js?v=337"></script>
+  <script defer src="js/state.js?v=337"></script>
+  <script defer src="js/locales/en.js?v=337"></script>
   <script>
     // Only the interface language in use is downloaded; English, the fallback for any
     // missing text, always is. The choice mirrors detectPhylosaurLocale() in i18n.js:
@@ -109,21 +109,21 @@
       try { saved = localStorage.getItem('phylosaur-language'); } catch (_error) {}
       var locale = normalize(new URLSearchParams(window.location.search).get('lang') || saved
         || (navigator.languages && navigator.languages[0]) || navigator.language);
-      if (locale !== 'en') document.write('<script defer src="js/locales/' + locale + '.js?v=336"><\/script>');
+      if (locale !== 'en') document.write('<script defer src="js/locales/' + locale + '.js?v=337"><\/script>');
     })();
   </script>
-  <script defer src="js/i18n.js?v=336"></script>
-  <script defer src="js/shell.js?v=336"></script>
-  <script defer src="js/api.js?v=336"></script>
-  <script defer src="js/autocomplete.js?v=336"></script>
-  <script defer src="js/db.js?v=336"></script>
-  <script defer src="js/auth.js?v=336"></script>
-  <script defer src="js/ui.js?v=336"></script>
-  <script defer src="js/screens.js?v=336"></script>
-  <script defer src="js/cladogram.js?v=336"></script>
-  <script defer src="js/tree.js?v=336"></script>
-  <script defer src="js/game.js?v=336"></script>
-  <script defer src="js/main.js?v=336"></script>
+  <script defer src="js/i18n.js?v=337"></script>
+  <script defer src="js/shell.js?v=337"></script>
+  <script defer src="js/api.js?v=337"></script>
+  <script defer src="js/autocomplete.js?v=337"></script>
+  <script defer src="js/db.js?v=337"></script>
+  <script defer src="js/auth.js?v=337"></script>
+  <script defer src="js/ui.js?v=337"></script>
+  <script defer src="js/screens.js?v=337"></script>
+  <script defer src="js/cladogram.js?v=337"></script>
+  <script defer src="js/tree.js?v=337"></script>
+  <script defer src="js/game.js?v=337"></script>
+  <script defer src="js/main.js?v=337"></script>
 </head>
 <body>
   <script>

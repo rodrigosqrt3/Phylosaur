@@ -5896,5 +5896,499 @@
         "source": "wikimedia"
       }
     ]
+  },
+  "silhouettes": {
+    "Abavornis": {
+      "file": "46e5e976.svg",
+      "clade": "Alexornithidae"
+    },
+    "Ambiortus": {
+      "file": "73573e37.svg",
+      "clade": "Ornithurae"
+    },
+    "Angaturama": {
+      "file": "4a3eeb5d.svg",
+      "clade": "Spinosaurinae"
+    },
+    "Anoplosaurus": {
+      "file": "3a26d4c4.svg",
+      "clade": "Ankylosauria"
+    },
+    "Apatornis": {
+      "file": "201c6990.svg",
+      "clade": "Carinatae"
+    },
+    "Apsaravis": {
+      "file": "201c6990.svg",
+      "clade": "Ornithuromorpha"
+    },
+    "Asiahesperornis": {
+      "file": "73573e37.svg",
+      "clade": "Ornithurae"
+    },
+    "Baptornis": {
+      "file": "73573e37.svg",
+      "clade": "Ornithurae"
+    },
+    "Barilium": {
+      "file": "296f279a.svg",
+      "clade": "Styracosterna"
+    },
+    "Barrosasaurus": {
+      "file": "3e760e91.svg",
+      "clade": "Titanosauria"
+    },
+    "Becklespinax": {
+      "file": "1671b80d.svg",
+      "clade": "Carnosauria"
+    },
+    "Boluochia": {
+      "file": "46e5e976.svg",
+      "clade": "Euenantiornithes"
+    },
+    "Burianosaurus": {
+      "file": "99794ff6.svg",
+      "clade": "Ornithopoda"
+    },
+    "Camarillasaurus": {
+      "file": "4a3eeb5d.svg",
+      "clade": "Spinosaurinae"
+    },
+    "Canadaga": {
+      "file": "73573e37.svg",
+      "clade": "Ornithurae"
+    },
+    "Catenoleimus": {
+      "file": "46e5e976.svg",
+      "clade": "Euenantiornithes"
+    },
+    "Cathartesaura": {
+      "file": "80596e4b.svg",
+      "clade": "Limaysaurinae"
+    },
+    "Cathayornis": {
+      "file": "46e5e976.svg",
+      "clade": "Euenantiornithes"
+    },
+    "Cetiosauriscus": {
+      "file": "2aef7918.svg",
+      "clade": "Eusauropoda"
+    },
+    "Chaoyangia": {
+      "file": "73573e37.svg",
+      "clade": "Ornithurae"
+    },
+    "Chromogisaurus": {
+      "file": "b6d2f753.svg",
+      "clade": "Sauropodomorpha"
+    },
+    "Chuanqilong": {
+      "file": "294aa46e.svg",
+      "clade": "Ankylosauridae"
+    },
+    "Claosaurus": {
+      "file": "e564cbd6.svg",
+      "clade": "Hadrosauridae"
+    },
+    "Coloradisaurus": {
+      "file": "9651a015.svg",
+      "clade": "Massospondylidae"
+    },
+    "Concornis": {
+      "file": "46e5e976.svg",
+      "clade": "Euenantiornithes"
+    },
+    "Daemonosaurus": {
+      "file": "13cd74e3.svg",
+      "clade": "Theropoda"
+    },
+    "Dahalokely": {
+      "file": "59f28864.svg",
+      "clade": "Abelisauroidea"
+    },
+    "Duriatitan": {
+      "file": "ea4d2a4d.svg",
+      "clade": "Titanosauriformes"
+    },
+    "Dzharatitanis": {
+      "file": "3e760e91.svg",
+      "clade": "Titanosauria"
+    },
+    "Elaltitan": {
+      "file": "3e760e91.svg",
+      "clade": "Lithostrotia"
+    },
+    "Elaphrosaurus": {
+      "file": "585a10c9.svg",
+      "clade": "Elaphrosaurus"
+    },
+    "Elektorornis": {
+      "file": "46e5e976.svg",
+      "clade": "Enantiornithes"
+    },
+    "Enaliornis": {
+      "file": "73573e37.svg",
+      "clade": "Ornithurae"
+    },
+    "Eocathayornis": {
+      "file": "46e5e976.svg",
+      "clade": "Euenantiornithes"
+    },
+    "Eoenantiornis": {
+      "file": "46e5e976.svg",
+      "clade": "Euenantiornithes"
+    },
+    "Epachthosaurus": {
+      "file": "3e760e91.svg",
+      "clade": "Lithostrotia"
+    },
+    "Epichirostenotes": {
+      "file": "0de79605.svg",
+      "clade": "Caenagnathidae"
+    },
+    "Explorornis": {
+      "file": "46e5e976.svg",
+      "clade": "Alexornithidae"
+    },
+    "Fukuipteryx": {
+      "file": "045279d5.svg",
+      "clade": "Avialae"
+    },
+    "Fukuisaurus": {
+      "file": "296f279a.svg",
+      "clade": "Styracosterna"
+    },
+    "Fukuititan": {
+      "file": "ea4d2a4d.svg",
+      "clade": "Titanosauriformes"
+    },
+    "Gallinuloides": {
+      "file": "a93b67a0.svg",
+      "clade": "Galliformes"
+    },
+    "Gansus": {
+      "file": "201c6990.svg",
+      "clade": "Ornithuromorpha"
+    },
+    "Gargantuavis": {
+      "file": "73573e37.svg",
+      "clade": "Gargantuavis"
+    },
+    "Genusaurus": {
+      "file": "59f28864.svg",
+      "clade": "Noasauridae"
+    },
+    "Gobipipus": {
+      "file": "46e5e976.svg",
+      "clade": "Gobipterygidae"
+    },
+    "Guildavis": {
+      "file": "73573e37.svg",
+      "clade": "Ornithurae"
+    },
+    "Halimornis": {
+      "file": "46e5e976.svg",
+      "clade": "Euenantiornithes"
+    },
+    "Iaceornis": {
+      "file": "73573e37.svg",
+      "clade": "Ornithurae"
+    },
+    "Incolornis": {
+      "file": "46e5e976.svg",
+      "clade": "Alexornithidae"
+    },
+    "Itapeuasaurus": {
+      "file": "12788e14.svg",
+      "clade": "Rebbachisaurinae"
+    },
+    "Jianchangosaurus": {
+      "file": "0f195f49.svg",
+      "clade": "Therizinosauroidea"
+    },
+    "Jiangshanosaurus": {
+      "file": "ea4d2a4d.svg",
+      "clade": "Somphospondyli"
+    },
+    "Jobaria": {
+      "file": "2aef7918.svg",
+      "clade": "Eusauropoda"
+    },
+    "Judinornis": {
+      "file": "73573e37.svg",
+      "clade": "Ornithurae"
+    },
+    "Karongasaurus": {
+      "file": "3e760e91.svg",
+      "clade": "Titanosauria"
+    },
+    "Kukufeldia": {
+      "file": "296f279a.svg",
+      "clade": "Styracosterna"
+    },
+    "Kuszholia": {
+      "file": "201c6990.svg",
+      "clade": "Patagopterygiformes"
+    },
+    "Laevisuchus": {
+      "file": "59f28864.svg",
+      "clade": "Noasauridae"
+    },
+    "Laplatasaurus": {
+      "file": "3e760e91.svg",
+      "clade": "Lithostrotia"
+    },
+    "Lapparentosaurus": {
+      "file": "2aef7918.svg",
+      "clade": "Eusauropoda"
+    },
+    "Leshansaurus": {
+      "file": "13d6de32.svg",
+      "clade": "Megalosauria"
+    },
+    "Lessemsaurus": {
+      "file": "2aef7918.svg",
+      "clade": "Sauropoda"
+    },
+    "Leyesaurus": {
+      "file": "9651a015.svg",
+      "clade": "Massospondylidae"
+    },
+    "Limenavis": {
+      "file": "73573e37.svg",
+      "clade": "Ornithurae"
+    },
+    "Lirainosaurus": {
+      "file": "3e760e91.svg",
+      "clade": "Lithostrotia"
+    },
+    "Liubangosaurus": {
+      "file": "ea4d2a4d.svg",
+      "clade": "Somphospondyli"
+    },
+    "Longchengornis": {
+      "file": "46e5e976.svg",
+      "clade": "Euenantiornithes"
+    },
+    "Longirostravis": {
+      "file": "46e5e976.svg",
+      "clade": "Euenantiornithes"
+    },
+    "Lophostropheus": {
+      "file": "13cd74e3.svg",
+      "clade": "Coelophysoidea"
+    },
+    "Luoyanggia": {
+      "file": "f8df3f09.svg",
+      "clade": "Oviraptoridae"
+    },
+    "Lusovenator": {
+      "file": "d5b1a064.svg",
+      "clade": "Carcharodontosauria"
+    },
+    "Mbiresaurus": {
+      "file": "b6d2f753.svg",
+      "clade": "Sauropodomorpha"
+    },
+    "Nambalia": {
+      "file": "bc880efa.svg",
+      "clade": "Bagualosauria"
+    },
+    "Nanantius": {
+      "file": "46e5e976.svg",
+      "clade": "Euenantiornithes"
+    },
+    "Narindasaurus": {
+      "file": "2aef7918.svg",
+      "clade": "Eusauropoda"
+    },
+    "Neuquenornis": {
+      "file": "46e5e976.svg",
+      "clade": "Euenantiornithes"
+    },
+    "Ninjatitan": {
+      "file": "3e760e91.svg",
+      "clade": "Titanosauria"
+    },
+    "Noguerornis": {
+      "file": "46e5e976.svg",
+      "clade": "Enantiornithes"
+    },
+    "Osmakasaurus": {
+      "file": "296f279a.svg",
+      "clade": "Styracosterna"
+    },
+    "Otogornis": {
+      "file": "46e5e976.svg",
+      "clade": "Enantiornithes"
+    },
+    "Pachysauriscus": {
+      "file": "23027ce7.svg",
+      "clade": "Plateosauridae"
+    },
+    "Pampadromaeus": {
+      "file": "b6d2f753.svg",
+      "clade": "Sauropodomorpha"
+    },
+    "Panamericansaurus": {
+      "file": "e79cc5df.svg",
+      "clade": "Aeolosaurini"
+    },
+    "Panguraptor": {
+      "file": "13cd74e3.svg",
+      "clade": "Coelophysidae"
+    },
+    "Panoplosaurus": {
+      "file": "3a26d4c4.svg",
+      "clade": "Ankylosauria"
+    },
+    "Parrosaurus": {
+      "file": "cf30ba08.svg",
+      "clade": "Hadrosauroidea"
+    },
+    "Pasquiaornis": {
+      "file": "73573e37.svg",
+      "clade": "Ornithurae"
+    },
+    "Pellegrinisaurus": {
+      "file": "3e760e91.svg",
+      "clade": "Saltasauridae"
+    },
+    "Phuwiangosaurus": {
+      "file": "ea4d2a4d.svg",
+      "clade": "Somphospondyli"
+    },
+    "Potamornis": {
+      "file": "73573e37.svg",
+      "clade": "Ornithurae"
+    },
+    "Protopteryx": {
+      "file": "46e5e976.svg",
+      "clade": "Enantiornithes"
+    },
+    "Puertasaurus": {
+      "file": "3e760e91.svg",
+      "clade": "Lithostrotia"
+    },
+    "Qiliania": {
+      "file": "46e5e976.svg",
+      "clade": "Enantiornithes"
+    },
+    "Quaesitosaurus": {
+      "file": "3e760e91.svg",
+      "clade": "Lithostrotia"
+    },
+    "Ratchasimasaurus": {
+      "file": "40fb2f32.svg",
+      "clade": "Iguanodontia"
+    },
+    "Rayososaurus": {
+      "file": "80596e4b.svg",
+      "clade": "Limaysaurinae"
+    },
+    "Sarahsaurus": {
+      "file": "4ac3103b.svg",
+      "clade": "Massopoda"
+    },
+    "Sauroniops": {
+      "file": "d5b1a064.svg",
+      "clade": "Carcharodontosauridae"
+    },
+    "Segisaurus": {
+      "file": "13cd74e3.svg",
+      "clade": "Segisaurus"
+    },
+    "Serendipaceratops": {
+      "file": "1e8f0d85.svg",
+      "clade": "Ornithischia"
+    },
+    "Shamosaurus": {
+      "file": "294aa46e.svg",
+      "clade": "Ankylosauridae"
+    },
+    "Siamodon": {
+      "file": "40fb2f32.svg",
+      "clade": "Iguanodontia"
+    },
+    "Songlingornis": {
+      "file": "201c6990.svg",
+      "clade": "Ornithuromorpha"
+    },
+    "Suuwassea": {
+      "file": "c9978e53.svg",
+      "clade": "Dicraeosauridae"
+    },
+    "Tarascosaurus": {
+      "file": "19095cb4.svg",
+      "clade": "Abelisauridae"
+    },
+    "Tatankacephalus": {
+      "file": "3a26d4c4.svg",
+      "clade": "Ankylosauria"
+    },
+    "Tazoudasaurus": {
+      "file": "2aef7918.svg",
+      "clade": "Sauropoda"
+    },
+    "Tianzhenosaurus": {
+      "file": "bf68e21e.svg",
+      "clade": "Ankylosaurinae"
+    },
+    "Triunfosaurus": {
+      "file": "3e760e91.svg",
+      "clade": "Titanosauria"
+    },
+    "Tyrannotitan": {
+      "file": "4bf61905.svg",
+      "clade": "Tyrannotitan"
+    },
+    "Unescoceratops": {
+      "file": "0daeae6c.svg",
+      "clade": "Leptoceratopsidae"
+    },
+    "Vescornis": {
+      "file": "46e5e976.svg",
+      "clade": "Enantiornithes"
+    },
+    "Vitakridrinda": {
+      "file": "19095cb4.svg",
+      "clade": "Abelisauridae"
+    },
+    "Vitakrisaurus": {
+      "file": "59f28864.svg",
+      "clade": "Noasauridae"
+    },
+    "Volkheimeria": {
+      "file": "2aef7918.svg",
+      "clade": "Eusauropoda"
+    },
+    "Vorona": {
+      "file": "201c6990.svg",
+      "clade": "Ornithuromorpha"
+    },
+    "Xenotarsosaurus": {
+      "file": "19095cb4.svg",
+      "clade": "Abelisauridae"
+    },
+    "Xiangornis": {
+      "file": "46e5e976.svg",
+      "clade": "Enantiornithes"
+    },
+    "Yixianornis": {
+      "file": "201c6990.svg",
+      "clade": "Ornithuromorpha"
+    },
+    "Yungavolucris": {
+      "file": "46e5e976.svg",
+      "clade": "Euenantiornithes"
+    },
+    "Zhyraornis": {
+      "file": "46e5e976.svg",
+      "clade": "Zhyraornithidae"
+    },
+    "Zigongosaurus": {
+      "file": "16ad691d.svg",
+      "clade": "Mamenchisauridae"
+    }
   }
 }
