@@ -10419,9 +10419,11 @@ html[data-theme="light"] body .app-dock {
   min-height: 0;
   margin: 0;
   padding: 0 13px;
-  font-family: var(--font-display);
-  font-size: 14px;
-  font-weight: 700;
+  /* The same figures as the date and the countdown. */
+  font-family: var(--font-text);
+  font-variant-numeric: lining-nums;
+  font-size: 15px;
+  font-weight: 600;
   letter-spacing: 0;
   white-space: nowrap;
   text-transform: none;
@@ -10443,7 +10445,8 @@ html[data-theme="light"] body .app-dock {
 }
 
 .streak-card-number {
-  font-family: var(--font-display);
+  font-family: var(--font-text);
+  font-variant-numeric: lining-nums;
   font-size: 46px;
   line-height: 1.1;
   color: var(--color-primary);
