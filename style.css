@@ -10589,3 +10589,12 @@ img.museum-art-silhouette {
     top: 5px;
   }
 }
+
+/* Tell the browser which scheme the page is in, so it does not darken the light theme itself. */
+:root {
+  color-scheme: dark;
+}
+
+html[data-theme="light"] {
+  color-scheme: only light;
+}

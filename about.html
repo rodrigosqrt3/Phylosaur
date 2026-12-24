@@ -58,7 +58,7 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
-  <link rel="stylesheet" href="style.css?v=339">
+  <link rel="stylesheet" href="style.css?v=340">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -67,8 +67,8 @@
   <meta name="theme-color" content="#2d2318">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
-  <script defer src="js/state.js?v=339"></script>
-  <script defer src="js/locales/en.js?v=339"></script>
+  <script defer src="js/state.js?v=340"></script>
+  <script defer src="js/locales/en.js?v=340"></script>
   <script>
     // Only the interface language in use is downloaded; English, the fallback for any
     // missing text, always is. The choice mirrors detectPhylosaurLocale() in i18n.js:
@@ -84,11 +84,11 @@
       try { saved = localStorage.getItem('phylosaur-language'); } catch (_error) {}
       var locale = normalize(new URLSearchParams(window.location.search).get('lang') || saved
         || (navigator.languages && navigator.languages[0]) || navigator.language);
-      if (locale !== 'en') document.write('<script defer src="js/locales/' + locale + '.js?v=339"><\/script>');
+      if (locale !== 'en') document.write('<script defer src="js/locales/' + locale + '.js?v=340"><\/script>');
     })();
   </script>
-  <script defer src="js/i18n.js?v=339"></script>
-  <script defer src="js/shell.js?v=339"></script>
+  <script defer src="js/i18n.js?v=340"></script>
+  <script defer src="js/shell.js?v=340"></script>
 </head>
 <body>
   <div class="container" id="main-container">
