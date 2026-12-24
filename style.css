@@ -10565,3 +10565,27 @@ img.museum-art-silhouette {
     text-wrap: balance;
   }
 }
+
+/* Phone screens without a subtitle are too short for two rows: the language goes beside the switch. */
+@media (max-width: 600px) {
+  #main-container:not(:has(.difficulty-home)) .site-header .header-theme-row:has(.streak-marker) {
+    grid-template-columns: 40px auto;
+    grid-template-rows: 44px;
+  }
+
+  #main-container:not(:has(.difficulty-home)) .site-header .header-theme-row:has(.streak-marker) .language-picker {
+    grid-area: 1 / 1;
+  }
+
+  #main-container:not(:has(.difficulty-home)) .header-theme-row .header-theme-switch {
+    grid-area: 1 / 2;
+  }
+}
+
+/* The smaller title of narrow phones is nudged down to the line of the header buttons. */
+@media (max-width: 360px) {
+  #main-container:not(:has(.difficulty-home)) .site-header:has(.streak-marker) .site-brand h1 {
+    position: relative;
+    top: 5px;
+  }
+}
